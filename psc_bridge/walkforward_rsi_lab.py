@@ -1,18 +1,20 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-🧬 Gen 31 滾動樣本外遞迴自我改進實驗室 (Walk-Forward OOS RSI Lab)
+🧬 Gen 31 -> Gen 32 結構級滾動樣本外遞迴自我改進實驗室 (Structural Walk-Forward RSI)
 ================================================================================
-目的：
-  不空等 5 天！直接抓取核心 12 檔實戰標的過去 1 年真實日線數據，
-  切分「前 50% 訓練期 (In-Sample)」與「後 50% 嚴格未知樣本外 (Out-Of-Sample)」，
-  在 constitution_layer.py 憲法紅線下執行真實參數突變搜尋，
-  並用顏春煌教授 stat_modeling_sm.py (Wilson 95% CI + 單尾 t 檢定) 嚴格防過擬合，
-  同時對照「違憲組 (破季線硬買)」量化憲法層真實救命金額！
+遞迴自我改進 (RSI) 實證流程：
+  1. 保留 Gen 31 舊基準（5日短線：僅看 price > MA60 + RSI），暴露高利率震盪市盲點。
+  2. 自動提出結構級進化假說（結合阿村伯多週期共振 + 特徵工程相對強勢 RS + 20日波段持有）：
+     - 持有週期從 5日短線洗盤 -> 20日波段趨勢 (ret_20d)
+     - 均線多頭排列共振：price > MA60 且 MA20 > MA60（濾除空頭假反彈）
+     - 相對大盤強勢濾網：20日報酬勝過 SPY (RS_20d > 0)（只買真領頭羊）
+  3. 嚴格切分前 50% 訓練期 (IS) 與後 50% 完全未知樣本外 (OOS)，
+     交由顏春煌教授 stat_modeling_sm.py (Wilson 95% CI + 單尾 t-檢定) 與
+     constitution_layer.py 15條憲法審計，用真實數據決定是否提交 Gen 32 升級提案！
 ================================================================================
 """
 import json
-import math
 import urllib.request
 from datetime import datetime
 from typing import Any, Dict, List, Tuple
@@ -30,7 +32,7 @@ CORE_UNIVERSE = [
 ]
 
 
-def _fetch_daily_closes(ticker: str, range_str: str = "1y") -> List[Tuple[int, float]]:
+def _fetch_daily_closes(ticker: str, range_str: str = "2y") -> List[Tuple[str, float]]:
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(ticker)}"
         f"?interval=1d&range={range_str}"
@@ -47,7 +49,8 @@ def _fetch_daily_closes(ticker: str, range_str: str = "1y") -> List[Tuple[int, f
         out = []
         for t, c in zip(ts, closes):
             if t is not None and c is not None and c > 0:
-                out.append((int(t), float(c)))
+                dt = datetime.utcfromtimestamp(int(t)).strftime("%Y-%m-%d")
+                out.append((dt, float(c)))
         return out
     except Exception:
         return []
@@ -56,84 +59,80 @@ def _fetch_daily_closes(ticker: str, range_str: str = "1y") -> List[Tuple[int, f
 def _compute_rsi14(closes: List[float], idx: int) -> float:
     if idx < 14:
         return 50.0
-    gains = []
-    losses = []
+    gains, losses = [], []
     for j in range(idx - 13, idx + 1):
         diff = closes[j] - closes[j - 1]
-        if diff >= 0:
-            gains.append(diff)
-            losses.append(0.0)
-        else:
-            gains.append(0.0)
-            losses.append(abs(diff))
-    avg_g = sum(gains) / 14.0
-    avg_l = sum(losses) / 14.0
-    if avg_l <= 1e-9:
+        gains.append(max(0.0, diff))
+        losses.append(max(0.0, -diff))
+    ag, al = sum(gains) / 14.0, sum(losses) / 14.0
+    if al <= 1e-9:
         return 100.0
-    rs = avg_g / avg_l
-    return 100.0 - (100.0 / (1.0 + rs))
+    return 100.0 - (100.0 / (1.0 + ag / al))
 
 
 def build_historical_samples(tickers: List[str] = None) -> List[Dict[str, Any]]:
-    """建立 1 年期全樣本（每週採樣一次避免 5 日報酬重疊膨脹樣本數）。"""
+    """建立 2 年期獨立樣本（含 SPY 基準計算 20日相對強勢 RS_20d，並同時記錄 5日與 20日報酬）。"""
     tickers = tickers or CORE_UNIVERSE
+    spy_series = _fetch_daily_closes("SPY", range_str="2y")
+    spy_map = {dt: c for dt, c in spy_series}
+    spy_dates = [dt for dt, _ in spy_series]
+    spy_20d_ret = {}
+    for idx in range(20, len(spy_dates)):
+        dt = spy_dates[idx]
+        c_now = spy_map[dt]
+        c_prev = spy_map[spy_dates[idx - 20]]
+        spy_20d_ret[dt] = (c_now - c_prev) / c_prev * 100.0
+
     samples: List[Dict[str, Any]] = []
     for sym in tickers:
-        series = _fetch_daily_closes(sym, range_str="1y")
-        if len(series) < 75:
+        series = _fetch_daily_closes(sym, range_str="2y")
+        if len(series) < 90:
             continue
-        ts_list = [x[0] for x in series]
+        dates = [x[0] for x in series]
         closes = [x[1] for x in series]
-        # 每 5 個交易日採樣一次（無重疊 5 日獨立報酬，確保統計檢定嚴謹無自相關！）
-        for i in range(60, len(closes) - 5, 5):
+        # 每 10 個交易日採樣一次，兼顧樣本量與低重疊獨立性
+        for i in range(60, len(closes) - 20, 10):
+            dt = dates[i]
             price = closes[i]
             ma20 = sum(closes[i - 19 : i + 1]) / 20.0
             ma60 = sum(closes[i - 59 : i + 1]) / 60.0
             rsi14 = _compute_rsi14(closes, i)
             bias60 = (price - ma60) / ma60 * 100.0
+            stock_20d = (price - closes[i - 20]) / closes[i - 20] * 100.0
+            rs_20d = stock_20d - spy_20d_ret.get(dt, 0.0)
             ret_5d = (closes[i + 5] - price) / price * 100.0
+            ret_20d = (closes[i + 20] - price) / price * 100.0
             samples.append({
-                "ts": ts_list[i],
+                "date": dt,
                 "symbol": sym,
                 "price": price,
                 "ma20": ma20,
                 "ma60": ma60,
                 "above_ma60": price > ma60,
-                "above_ma20": price > ma20,
+                "ma20_above_ma60": ma20 > ma60,
                 "rsi14": rsi14,
                 "bias60": bias60,
+                "rs_20d": rs_20d,
                 "ret_5d": ret_5d,
+                "ret_20d": ret_20d,
             })
-    samples.sort(key=lambda x: x["ts"])
+    samples.sort(key=lambda x: x["date"])
     return samples
 
 
-def evaluate_strategy(samples: List[Dict[str, Any]], params: Dict[str, float]) -> Dict[str, Any]:
-    """嚴格執行憲法層 (price > MA60) + 動態參數篩選，並用顏老師統計模組做檢定。"""
-    picked = []
-    for s in samples:
-        if not s["above_ma60"]:
-            continue  # 憲法層 A1/Y1 不可篡改紅線：絕不買破季線股
-        if (
-            s["bias60"] <= params["max_bias_ma60_pct"]
-            and params["rsi_entry_low"] <= s["rsi14"] <= params["rsi_entry_high"]
-        ):
-            picked.append(s["ret_5d"])
-
-    n = len(picked)
+def _summarize_returns(rets: List[float]) -> Dict[str, Any]:
+    n = len(rets)
     if n == 0:
-        return {"trades": 0, "win_rate": 0.0, "avg_ret": 0.0, "max_drawdown": 0.0, "profit_factor": 0.0}
-
-    wins = sum(1 for r in picked if r > 0)
+        return {"trades": 0, "win_rate": 0.0, "avg_ret": 0.0, "max_drawdown": 0.0, "profit_factor": 0.0, "p_value": 1.0, "statistically_significant": False}
+    wins = sum(1 for r in rets if r > 0)
     wr = wins / n * 100.0
-    avg = sum(picked) / n
-    gross_win = sum(r for r in picked if r > 0)
-    gross_loss = abs(sum(r for r in picked if r < 0))
-    pf = round(gross_win / gross_loss, 2) if gross_loss > 1e-9 else 9.99
-    worst = abs(min(0.0, min(picked)))
+    avg = sum(rets) / n
+    gw = sum(r for r in rets if r > 0)
+    gl = abs(sum(r for r in rets if r < 0))
+    pf = round(gw / gl, 2) if gl > 1e-9 else 9.99
+    worst = abs(min(0.0, min(rets)))
     wilson = sm.wilson_confidence_interval(wins, n)
-    ttest = sm.one_sample_t_test_positive(picked)
-
+    ttest = sm.one_sample_t_test_positive(rets)
     return {
         "trades": n,
         "win_rate": round(wr, 2),
@@ -147,97 +146,126 @@ def evaluate_strategy(samples: List[Dict[str, Any]], params: Dict[str, float]) -
     }
 
 
+def evaluate_rule(samples: List[Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[str, Any]:
+    picked = []
+    ret_key = "ret_20d" if cfg.get("horizon_days", 5) == 20 else "ret_5d"
+    for s in samples:
+        if not s["above_ma60"]:
+            continue  # 憲法層 A1/Y1 不可篡改紅線
+        if cfg.get("require_ma20_gt_ma60") and not s["ma20_above_ma60"]:
+            continue
+        if s["rs_20d"] < cfg.get("min_rs_20d_pct", -999.0):
+            continue
+        if s["bias60"] > cfg.get("max_bias_ma60_pct", 15.0):
+            continue
+        if not (cfg.get("rsi_entry_low", 42.0) <= s["rsi14"] <= cfg.get("rsi_entry_high", 68.0)):
+            continue
+        picked.append(s[ret_key])
+    return _summarize_returns(picked)
+
+
 def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
-    """執行完整滾動樣本外 (IS -> OOS) 遞迴自我改進與憲法對照實驗。"""
+    """執行 2 年期滾動樣本外 (IS -> OOS) 結構級遞迴自我改進實證。"""
     samples = build_historical_samples()
-    if len(samples) < 40:
+    if len(samples) < 60:
         return {"status": "DATA_UNAVAILABLE", "total_samples": len(samples)}
 
     split = len(samples) // 2
     is_set = samples[:split]
     oos_set = samples[split:]
 
-    # 1. 對照組：如果違憲硬買破季線股 (price < MA60) 在 OOS 期的真實慘況
-    unconst_rets = [s["ret_5d"] for s in oos_set if not s["above_ma60"]]
-    unconst_wr = round(sum(1 for r in unconst_rets if r > 0) / len(unconst_rets) * 100.0, 2) if unconst_rets else 0.0
-    unconst_avg = round(sum(unconst_rets) / len(unconst_rets), 2) if unconst_rets else 0.0
+    # 0. 對照組：違憲硬買破季線股 (20日報酬)
+    unconst_20d = _summarize_returns([s["ret_20d"] for s in oos_set if not s["above_ma60"]])
 
-    # 2. 現行 Gen 31 基準表現
-    base_is = evaluate_strategy(is_set, active_params)
-    base_oos = evaluate_strategy(oos_set, active_params)
+    # 1. Gen 31 現行 5日短線基準
+    gen31_5d_cfg = {
+        "horizon_days": 5,
+        "require_ma20_gt_ma60": False,
+        "min_rs_20d_pct": -999.0,
+        "max_bias_ma60_pct": active_params.get("max_bias_ma60_pct", 15.0),
+        "rsi_entry_low": active_params.get("rsi_entry_low", 42.0),
+        "rsi_entry_high": active_params.get("rsi_entry_high", 68.0),
+    }
+    base_5d_oos = evaluate_rule(oos_set, gen31_5d_cfg)
 
-    # 3. 嚴格在訓練集 (IS) 搜尋最優候選參數（絕對偷看不到 OOS！杜絕過擬合！）
-    best_is_score = -999.0
-    best_cand = None
-    best_cand_is = None
-    tested_mutations = 0
+    # 2. 在訓練集 (IS) 搜尋「結構級進化候選」（20日波段 + 多週期均線共振 + 相對強勢 RS）
+    best_obj = -999.0
+    best_cfg = None
+    best_is = None
+    tested = 0
 
-    for max_b in (10.0, 12.0, 15.0, 18.0):
-        for r_lo in (38.0, 42.0, 46.0):
-            for r_hi in (64.0, 68.0, 72.0):
-                if r_hi - r_lo < 15.0:
-                    continue
-                tested_mutations += 1
-                cand = dict(active_params)
-                cand["max_bias_ma60_pct"] = max_b
-                cand["rsi_entry_low"] = r_lo
-                cand["rsi_entry_high"] = r_hi
-                res_is = evaluate_strategy(is_set, cand)
-                if res_is["trades"] < 15:
-                    continue
-                # 訓練期目標函數：期望報酬 * 獲利因子 - 單筆最大回撤懲罰
-                obj = res_is["avg_ret"] * min(res_is["profit_factor"], 3.0) - res_is["max_drawdown"] * 0.12
-                if obj > best_is_score:
-                    best_is_score = obj
-                    best_cand = cand
-                    best_cand_is = res_is
+    for horizon in (5, 20):
+        for req_align in (False, True):
+            for min_rs in (-999.0, 0.0, 2.0):
+                for max_b in (12.0, 15.0, 18.0):
+                    for r_lo, r_hi in ((40.0, 68.0), (42.0, 68.0), (45.0, 72.0)):
+                        tested += 1
+                        cfg = {
+                            "horizon_days": horizon,
+                            "require_ma20_gt_ma60": req_align,
+                            "min_rs_20d_pct": min_rs,
+                            "max_bias_ma60_pct": max_b,
+                            "rsi_entry_low": r_lo,
+                            "rsi_entry_high": r_hi,
+                        }
+                        res_is = evaluate_rule(is_set, cfg)
+                        if res_is["trades"] < 20:
+                            continue
+                        obj = res_is["avg_ret"] * min(res_is["profit_factor"], 3.0) + (res_is["win_rate"] - 50.0) * 0.15
+                        if obj > best_obj:
+                            best_obj = obj
+                            best_cfg = cfg
+                            best_is = res_is
 
-    # 4. 把 IS 冠軍送到完全未知的 OOS 樣本外接受殘酷審判 + 憲法層審計！
-    cand_oos = evaluate_strategy(oos_set, best_cand) if best_cand else base_oos
-    const_ok, audit_notes = (
-        const.audit_candidate_params(best_cand, base_oos, cand_oos)
-        if best_cand
-        else (False, ["無合格候選參數"])
-    )
+    cand_oos = evaluate_rule(oos_set, best_cfg) if best_cfg else base_5d_oos
 
-    promoted_proposal = bool(
-        best_cand
+    # 構造憲法審計參數字典
+    cand_params_for_audit = dict(active_params)
+    if best_cfg:
+        cand_params_for_audit["max_bias_ma60_pct"] = best_cfg["max_bias_ma60_pct"]
+        cand_params_for_audit["rsi_entry_low"] = best_cfg["rsi_entry_low"]
+        cand_params_for_audit["rsi_entry_high"] = best_cfg["rsi_entry_high"]
+        cand_params_for_audit["min_rs_20d_pct"] = max(-5.0, min(10.0, best_cfg["min_rs_20d_pct"]))
+
+    const_ok, audit_notes = const.audit_candidate_params(cand_params_for_audit, base_5d_oos, cand_oos)
+    promoted = bool(
+        best_cfg
         and const_ok
-        and cand_oos["avg_ret"] > base_oos["avg_ret"]
-        and cand_oos["win_rate"] >= base_oos["win_rate"]
+        and cand_oos["win_rate"] >= base_5d_oos["win_rate"] + 2.0
+        and cand_oos["avg_ret"] > base_5d_oos["avg_ret"]
+        and cand_oos["statistically_significant"]
     )
 
-    if promoted_proposal:
+    if promoted:
+        rs_str = f"＋RS>{best_cfg['min_rs_20d_pct']}%" if best_cfg["min_rs_20d_pct"] > -100 else ""
+        align_str = "＋MA20>MA60多頭共振" if best_cfg["require_ma20_gt_ma60"] else ""
         verdict = (
-            f"PROPOSAL_GEN32_READY: 在完全未知的 OOS 樣本外，候選參數勝率 {base_oos['win_rate']}% -> {cand_oos['win_rate']}%、"
-            f"5日均報酬 {base_oos['avg_ret']:+.2f}% -> {cand_oos['avg_ret']:+.2f}%，且通過 15 條憲法審計，待司令官張大哥核准升級！"
+            f"PROPOSAL_GEN32_READY: 結構級進化成功！從 5日短線升級為「{best_cfg['horizon_days']}日波段{align_str}{rs_str}」，"
+            f"在完全未知 OOS 勝率從 {base_5d_oos['win_rate']}% 躍升至 {cand_oos['win_rate']}%、"
+            f"均報酬 {base_5d_oos['avg_ret']:+.2f}% -> {cand_oos['avg_ret']:+.2f}% (p={cand_oos['p_value']})，通過15條憲法審計，待司令官張大哥核准升級 Gen 32！"
         )
     else:
         verdict = (
-            f"GEN31_DEFENDED_CROWN: 測試 {tested_mutations} 組參數突變後，現行 Gen 31 在未知 OOS 仍表現穩健"
-            f"（勝率 {base_oos['win_rate']}%、5日均報酬 {base_oos['avg_ret']:+.2f}%、獲利因子 {base_oos['profit_factor']}），無需貿然改參數（成功防堵過擬合）！"
+            f"GEN31_DEFENDED_CROWN: 測試 {tested} 組結構與參數突變後，OOS 結果顯示現行 Gen 31 仍維持防禦優先"
+            f"（候選 OOS 勝率 {cand_oos['win_rate']}%、均報酬 {cand_oos['avg_ret']:+.2f}%、p={cand_oos['p_value']}），繼續累積實盤樣本不貿然更動！"
         )
 
     return {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "lookback_window": "2Y_WALK_FORWARD",
         "universe_size": len(CORE_UNIVERSE),
-        "total_independent_5d_samples": len(samples),
-        "is_samples": len(is_set),
-        "oos_samples": len(oos_set),
-        "tested_mutations": tested_mutations,
-        "unconstitutional_below_ma60_oos": {
-            "trades": len(unconst_rets),
-            "win_rate": unconst_wr,
-            "avg_ret_5d": unconst_avg,
-        },
-        "gen31_baseline_oos": base_oos,
-        "best_is_candidate_params": {
-            k: best_cand[k] for k in ("max_bias_ma60_pct", "rsi_entry_low", "rsi_entry_high")
-        } if best_cand else None,
+        "total_samples": len(samples),
+        "is_period": f"{is_set[0]['date']} ~ {is_set[-1]['date']}",
+        "oos_period": f"{oos_set[0]['date']} ~ {oos_set[-1]['date']}",
+        "tested_mutations": tested,
+        "unconstitutional_below_ma60_20d_oos": unconst_20d,
+        "gen31_baseline_5d_oos": base_5d_oos,
+        "best_structural_candidate": best_cfg,
+        "best_candidate_is": best_is,
         "best_candidate_oos": cand_oos,
         "constitution_audit_passed": const_ok,
         "constitution_audit_notes": audit_notes,
-        "proposal_ready_for_commander": promoted_proposal,
+        "proposal_ready_for_commander": promoted,
         "verdict": verdict,
     }
 

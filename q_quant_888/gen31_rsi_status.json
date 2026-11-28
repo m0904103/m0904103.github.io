@@ -1,6 +1,6 @@
 {
   "engine": "Gen 31 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-11-29 00:25:11",
+  "updated_at": "2026-11-29 00:32:09",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -45,50 +45,72 @@
     "message": "目前累積 0/15 筆已驗收樣本，達標後自動啟動影子參數遞迴優化並提交司令官核准。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-11-29 00:25:08",
+    "updated_at": "2026-11-29 00:32:05",
+    "lookback_window": "2Y_WALK_FORWARD",
     "universe_size": 12,
-    "total_independent_5d_samples": 456,
-    "is_samples": 228,
-    "oos_samples": 228,
-    "tested_mutations": 36,
-    "unconstitutional_below_ma60_oos": {
-      "trades": 101,
-      "win_rate": 50.5,
-      "avg_ret_5d": 0.14
-    },
-    "gen31_baseline_oos": {
-      "trades": 81,
-      "win_rate": 49.38,
-      "avg_ret": -0.31,
-      "max_drawdown": 12.88,
-      "profit_factor": 0.8,
-      "wilson_95ci_low": 38.8,
+    "total_samples": 504,
+    "is_period": "2025-02-28 ~ 2025-12-15",
+    "oos_period": "2025-12-30 ~ 2026-10-16",
+    "tested_mutations": 108,
+    "unconstitutional_below_ma60_20d_oos": {
+      "trades": 112,
+      "win_rate": 50.89,
+      "avg_ret": 1.79,
+      "max_drawdown": 23.95,
+      "profit_factor": 1.73,
+      "wilson_95ci_low": 41.8,
       "wilson_95ci_high": 60.0,
-      "p_value": 0.7749,
-      "statistically_significant": false
+      "p_value": 0.0244,
+      "statistically_significant": true
     },
-    "best_is_candidate_params": {
-      "max_bias_ma60_pct": 12.0,
-      "rsi_entry_low": 46.0,
-      "rsi_entry_high": 72.0
+    "gen31_baseline_5d_oos": {
+      "trades": 80,
+      "win_rate": 63.75,
+      "avg_ret": 0.8,
+      "max_drawdown": 10.72,
+      "profit_factor": 1.63,
+      "wilson_95ci_low": 52.8,
+      "wilson_95ci_high": 73.4,
+      "p_value": 0.0425,
+      "statistically_significant": true
+    },
+    "best_structural_candidate": {
+      "horizon_days": 20,
+      "require_ma20_gt_ma60": false,
+      "min_rs_20d_pct": 0.0,
+      "max_bias_ma60_pct": 15.0,
+      "rsi_entry_low": 40.0,
+      "rsi_entry_high": 68.0
+    },
+    "best_candidate_is": {
+      "trades": 62,
+      "win_rate": 66.13,
+      "avg_ret": 2.19,
+      "max_drawdown": 13.06,
+      "profit_factor": 2.21,
+      "wilson_95ci_low": 53.7,
+      "wilson_95ci_high": 76.7,
+      "p_value": 0.0133,
+      "statistically_significant": true
     },
     "best_candidate_oos": {
-      "trades": 87,
-      "win_rate": 42.53,
-      "avg_ret": -0.76,
-      "max_drawdown": 12.88,
-      "profit_factor": 0.57,
-      "wilson_95ci_low": 32.7,
-      "wilson_95ci_high": 53.0,
-      "p_value": 0.9757,
-      "statistically_significant": false
+      "trades": 56,
+      "win_rate": 62.5,
+      "avg_ret": 2.11,
+      "max_drawdown": 16.52,
+      "profit_factor": 2.08,
+      "wilson_95ci_low": 49.4,
+      "wilson_95ci_high": 74.0,
+      "p_value": 0.0177,
+      "statistically_significant": true
     },
     "constitution_audit_passed": false,
     "constitution_audit_notes": [
-      "[Y5-未達顯著進步] 候選 OOS 勝率 42.5% vs 舊版 49.4%，進步未達 +2.0%"
+      "[Y5-未達顯著進步] 候選 OOS 勝率 62.5% vs 舊版 63.8%，進步未達 +2.0%",
+      "[Y6-回撤惡化否決] 候選最大回撤 16.5% 較舊版 10.7% 惡化超過 1.0%"
     ],
     "proposal_ready_for_commander": false,
-    "verdict": "GEN31_DEFENDED_CROWN: 測試 36 組參數突變後，現行 Gen 31 在未知 OOS 仍表現穩健（勝率 49.38%、5日均報酬 -0.31%、獲利因子 0.8），無需貿然改參數（成功防堵過擬合）！"
+    "verdict": "GEN31_DEFENDED_CROWN: 測試 108 組結構與參數突變後，OOS 結果顯示現行 Gen 31 仍維持防禦優先（候選 OOS 勝率 62.5%、均報酬 +2.11%、p=0.0177），繼續累積實盤樣本不貿然更動！"
   },
   "feature_engineering": {
     "source_course": "國立空中大學《資料科學的特徵工程》(Ch.3 MI / Ch.4 群組合成 / Ch.9 IQR 異常值 / Ch.11 Robust Scaling)",
@@ -509,7 +531,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方晨教授）",
-    "updated_at": "2026-11-29 00:25:10",
+    "updated_at": "2026-11-29 00:32:07",
     "macro_stress_score": 66.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -708,7 +730,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-11-29 00:25:11",
+    "updated_at": "2026-11-29 00:32:08",
     "liquidity_stress_score": 94.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -744,7 +766,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-11-29 00:25:11",
+    "updated_at": "2026-11-29 00:32:08",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
