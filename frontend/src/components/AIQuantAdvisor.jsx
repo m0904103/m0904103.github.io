@@ -723,7 +723,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
                 <span className="text-xs text-gray-400 font-normal">（點選任一檔可即時聯動技術圖表）</span>
               </h3>
               <p className="text-xs text-gray-400">
-                以限制性等風險貢獻 (Constrained ERC) 橫跨五大低相關板塊（美股 55.9% ＋ 台股 44.1%），兼顧 2027 成長與極致防禦
+                以限制性等風險貢獻 (Constrained ERC) 橫跨五大低相關板塊（{universeMode === 'us' ? '純美股 100%｜Gen 31 紅隊定案' : '美股 75.0% ＋ 台股 25.0%｜Gen 31 紅隊定案'}），兼顧 2027 成長與極致防禦
               </p>
             </div>
           </div>
