@@ -109,6 +109,23 @@ def build_historical_samples(tickers: List[str] = None) -> List[Dict[str, Any]]:
                 if step_ret <= -7.0:
                     ret_20d_sl7 = step_ret  # 真實收盤觸發停損（含隔夜跳空滑價，絕不美化！）
                     break
+
+            # 實證落地《Journal of Finance 2017 Moreira & Muir / 2024 DeMiguel》波動率動態控倉 (Target Vol = 15%, 上限 1.0x 不槓桿)
+            daily_rets = [
+                (closes[j] - closes[j - 1]) / closes[j - 1]
+                for j in range(i - 19, i + 1)
+                if closes[j - 1] > 0
+            ]
+            if len(daily_rets) >= 10:
+                m_r = sum(daily_rets) / len(daily_rets)
+                var_r = sum((x - m_r) ** 2 for x in daily_rets) / max(1, len(daily_rets) - 1)
+                ann_vol_20d = (var_r ** 0.5) * (252.0 ** 0.5) * 100.0
+            else:
+                ann_vol_20d = 20.0
+            vol_weight = min(1.0, max(0.25, 15.0 / max(10.0, ann_vol_20d)))
+            # 未投入資金停泊 SGOV (年化 ~4.2% -> 20交易日約 +0.33%)
+            ret_20d_sl7_vol = ret_20d_sl7 * vol_weight + 0.33 * (1.0 - vol_weight)
+
             samples.append({
                 "date": dt,
                 "symbol": sym,
@@ -120,9 +137,12 @@ def build_historical_samples(tickers: List[str] = None) -> List[Dict[str, Any]]:
                 "rsi14": rsi14,
                 "bias60": bias60,
                 "rs_20d": rs_20d,
+                "ann_vol_20d": round(ann_vol_20d, 1),
+                "vol_weight": round(vol_weight, 2),
                 "ret_5d": ret_5d,
                 "ret_20d": ret_20d,
                 "ret_20d_sl7": ret_20d_sl7,
+                "ret_20d_sl7_vol": ret_20d_sl7_vol,
             })
     samples.sort(key=lambda x: x["date"])
     return samples
@@ -274,6 +294,14 @@ def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
     }
     airiti_sl7_oos = evaluate_rule(oos_set, airiti_sl7_cfg)
 
+    # 國際期刊融合實證：《JF 2017/2024 波動率動態控倉 (Target 15% + SGOV 停泊)》×《華藝 2023 7% 硬停損》
+    jf_vol_rets = [
+        s["ret_20d_sl7_vol"]
+        for s in oos_set
+        if s["above_ma60"] and s["rs_20d"] >= 0.0 and s["bias60"] <= 15.0 and 40.0 <= s["rsi14"] <= 68.0
+    ]
+    jf_vol_managed_oos = _summarize_returns(jf_vol_rets)
+
     return {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "lookback_window": "2Y_WALK_FORWARD",
@@ -285,6 +313,7 @@ def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
         "unconstitutional_below_ma60_20d_oos": unconst_20d,
         "gen31_baseline_5d_oos": base_5d_oos,
         "airiti_2023_7pct_stoploss_20d_oos": airiti_sl7_oos,
+        "jf_2024_vol_managed_sl7_20d_oos": jf_vol_managed_oos,
         "best_structural_candidate": best_cfg,
         "best_candidate_is": best_is,
         "best_candidate_oos": cand_oos,
