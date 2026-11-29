@@ -29,11 +29,13 @@ ASSET_DIRS = [
 ]
 
 GEN31_CORE_TARGETS = [
-    {"symbol": "ITA", "name": "美國航太國防ETF", "sector": "國防航太與地緣盾牌", "erc_weight": 9.0},
-    {"symbol": "PGR", "name": "Progressive 前進保險", "sector": "高利率金融產險", "erc_weight": 12.0},
-    {"symbol": "SGOV", "name": "iShares 0-3月美國短債", "sector": "美元短債現金堡壘", "erc_weight": 28.0},
-    {"symbol": "GLD", "name": "SPDR 實體黃金ETF", "sector": "避險貴金屬", "erc_weight": 7.0},
-    {"symbol": "COPX", "name": "Global X 全球銅礦ETF", "sector": "電力電網戰略金屬", "erc_weight": 5.0},
+    {"symbol": "ITA", "name": "美國航太國防ETF", "sector": "國防航太與地緣盾牌", "erc_weight": 9.0, "market": "us"},
+    {"symbol": "PGR", "name": "Progressive 前進保險", "sector": "高利率金融產險", "erc_weight": 12.0, "market": "us"},
+    {"symbol": "SGOV", "name": "iShares 0-3月美國短債", "sector": "美元短債現金堡壘", "erc_weight": 28.0, "market": "us"},
+    {"symbol": "GLD", "name": "SPDR 實體黃金ETF", "sector": "避險貴金屬", "erc_weight": 7.0, "market": "us"},
+    {"symbol": "COPX", "name": "Global X 全球銅礦ETF", "sector": "電力電網戰略金屬", "erc_weight": 5.0, "market": "us"},
+    {"symbol": "2355.TW", "name": "敬鵬", "sector": "車用PCB與法說追蹤", "erc_weight": 3.0, "market": "tw"},
+    {"symbol": "0050.TW", "name": "元大台灣50", "sector": "台股核心大盤ETF", "erc_weight": 15.0, "market": "tw"},
 ]
 
 HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
@@ -139,7 +141,7 @@ def fetch_stock_entry(meta_cfg: Dict[str, Any]) -> Dict[str, Any]:
         "price": p,
         "ma60": ma60,
         "ma200": ma200,
-        "market": "us",
+        "market": meta_cfg.get("market", "tw" if sym.endswith(".TW") else "us"),
         "change": chg,
         "vol_ratio": vol_ratio,
         "tactic": tactic,

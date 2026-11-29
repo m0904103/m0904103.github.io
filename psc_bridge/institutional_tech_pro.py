@@ -14,9 +14,16 @@
 ================================================================================
 """
 import json
+import os
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Dict, List
+
+LIVE_PORTFOLIO_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "q_quant_888",
+    "live_portfolio.json",
+)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
@@ -73,7 +80,31 @@ def _fetch_1y_ohlcv(symbol: str) -> List[Dict[str, float]]:
         return []
 
 
-def analyze_ticker_triple_sword(symbol: str, label: str, role: str) -> Dict[str, Any]:
+def _load_psc_live_prices() -> Dict[str, Dict[str, Any]]:
+    """優先讀取統一金贏島即時橋接 (live_portfolio.json) 的現價，確保與券商報價 100% 同步。"""
+    out: Dict[str, Dict[str, Any]] = {}
+    if not os.path.exists(LIVE_PORTFOLIO_PATH):
+        return out
+    try:
+        with open(LIVE_PORTFOLIO_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        for s in data.get("stocks", []):
+            sym = str(s.get("symbol", "")).strip()
+            p = float(s.get("price") or 0.0)
+            if sym and p > 0 and s.get("psc_live"):
+                out[sym] = {
+                    "price": p,
+                    "source": str(s.get("price_source") or "統一金贏島即時"),
+                    "updated_at": str(s["psc_live"].get("updated_at") or ""),
+                }
+    except Exception:
+        pass
+    return out
+
+
+def analyze_ticker_triple_sword(
+    symbol: str, label: str, role: str, psc_map: Dict[str, Dict[str, Any]] = None
+) -> Dict[str, Any]:
     rows = _fetch_1y_ohlcv(symbol)
     if len(rows) < 106:
         return {"symbol": symbol, "label": label, "role": role, "status": "DATA_UNAVAILABLE"}
@@ -83,7 +114,14 @@ def analyze_ticker_triple_sword(symbol: str, label: str, role: str) -> Dict[str,
     lows = [r["low"] for r in rows]
     vols = [r["volume"] for r in rows]
 
-    price = closes[-1]
+    psc_hit = (psc_map or {}).get(symbol)
+    if psc_hit and psc_hit["price"] > 0:
+        price = float(psc_hit["price"])
+        closes[-1] = price
+        price_source = psc_hit["source"]
+    else:
+        price = closes[-1]
+        price_source = "Yahoo Finance (歷史K線備援)"
     ma60 = sum(closes[-60:]) / 60.0
     ma100 = sum(closes[-100:]) / 100.0
     ma100_prev5 = sum(closes[-105:-5]) / 100.0
@@ -136,6 +174,7 @@ def analyze_ticker_triple_sword(symbol: str, label: str, role: str) -> Dict[str,
         "label": label,
         "role": role,
         "price": round(price, 2),
+        "price_source": price_source,
         "ma100_20w": round(ma100, 2),
         "weekly_mtf_ok": weekly_mtf_ok,
         "avwap60": round(avwap60, 2),
@@ -150,7 +189,8 @@ def analyze_ticker_triple_sword(symbol: str, label: str, role: str) -> Dict[str,
 
 
 def run_institutional_tech_pro() -> Dict[str, Any]:
-    items = [analyze_ticker_triple_sword(sym, lbl, role) for sym, lbl, role in CORE_AND_SATELLITE_WATCHLIST]
+    psc_map = _load_psc_live_prices()
+    items = [analyze_ticker_triple_sword(sym, lbl, role, psc_map) for sym, lbl, role in CORE_AND_SATELLITE_WATCHLIST]
     valid = [x for x in items if x.get("status") != "DATA_UNAVAILABLE"]
     all_pass = [x for x in valid if x["verdict"] == "ALL_3_PASS"]
     return {
