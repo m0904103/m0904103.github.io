@@ -102,6 +102,13 @@ def build_historical_samples(tickers: List[str] = None) -> List[Dict[str, Any]]:
             rs_20d = stock_20d - spy_20d_ret.get(dt, 0.0)
             ret_5d = (closes[i + 5] - price) / price * 100.0
             ret_20d = (closes[i + 20] - price) / price * 100.0
+            # 實證落地《Journal of Data Analysis 2023 連俊銘等》：20日波段內逐日檢查 7% 硬停損 (觸及即切無風險現金)
+            ret_20d_sl7 = ret_20d
+            for d_step in range(1, 21):
+                step_ret = (closes[i + d_step] - price) / price * 100.0
+                if step_ret <= -7.0:
+                    ret_20d_sl7 = step_ret  # 真實收盤觸發停損（含隔夜跳空滑價，絕不美化！）
+                    break
             samples.append({
                 "date": dt,
                 "symbol": sym,
@@ -115,6 +122,7 @@ def build_historical_samples(tickers: List[str] = None) -> List[Dict[str, Any]]:
                 "rs_20d": rs_20d,
                 "ret_5d": ret_5d,
                 "ret_20d": ret_20d,
+                "ret_20d_sl7": ret_20d_sl7,
             })
     samples.sort(key=lambda x: x["date"])
     return samples
@@ -148,7 +156,10 @@ def _summarize_returns(rets: List[float]) -> Dict[str, Any]:
 
 def evaluate_rule(samples: List[Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[str, Any]:
     picked = []
-    ret_key = "ret_20d" if cfg.get("horizon_days", 5) == 20 else "ret_5d"
+    if cfg.get("horizon_days", 5) == 20:
+        ret_key = "ret_20d_sl7" if cfg.get("stop_loss_7pct") else "ret_20d"
+    else:
+        ret_key = "ret_5d"
     for s in samples:
         if not s["above_ma60"]:
             continue  # 憲法層 A1/Y1 不可篡改紅線
@@ -194,7 +205,7 @@ def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
     best_is = None
     tested = 0
 
-    for horizon in (5, 20):
+    for horizon, sl7 in ((5, False), (20, False), (20, True)):
         for req_align in (False, True):
             for min_rs in (-999.0, 0.0, 2.0):
                 for max_b in (12.0, 15.0, 18.0):
@@ -202,6 +213,7 @@ def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
                         tested += 1
                         cfg = {
                             "horizon_days": horizon,
+                            "stop_loss_7pct": sl7,
                             "require_ma20_gt_ma60": req_align,
                             "min_rs_20d_pct": min_rs,
                             "max_bias_ma60_pct": max_b,
@@ -250,6 +262,18 @@ def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
             f"（候選 OOS 勝率 {cand_oos['win_rate']}%、均報酬 {cand_oos['avg_ret']:+.2f}%、p={cand_oos['p_value']}），繼續累積實盤樣本不貿然更動！"
         )
 
+    # 專項實證：把華藝論文《連俊銘 2023 JDA》7% 硬停損直接套用在 20日波段+RS>0% 上對照無停損版！
+    airiti_sl7_cfg = {
+        "horizon_days": 20,
+        "stop_loss_7pct": True,
+        "require_ma20_gt_ma60": False,
+        "min_rs_20d_pct": 0.0,
+        "max_bias_ma60_pct": 15.0,
+        "rsi_entry_low": 40.0,
+        "rsi_entry_high": 68.0,
+    }
+    airiti_sl7_oos = evaluate_rule(oos_set, airiti_sl7_cfg)
+
     return {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "lookback_window": "2Y_WALK_FORWARD",
@@ -260,6 +284,7 @@ def run_walkforward_rsi_lab(active_params: Dict[str, float]) -> Dict[str, Any]:
         "tested_mutations": tested,
         "unconstitutional_below_ma60_20d_oos": unconst_20d,
         "gen31_baseline_5d_oos": base_5d_oos,
+        "airiti_2023_7pct_stoploss_20d_oos": airiti_sl7_oos,
         "best_structural_candidate": best_cfg,
         "best_candidate_is": best_is,
         "best_candidate_oos": cand_oos,
