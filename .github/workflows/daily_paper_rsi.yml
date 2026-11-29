@@ -1,0 +1,45 @@
+name: Daily Paper-Trading RSI Arena (每日虛擬下單自動對帳與進化日誌)
+
+on:
+  schedule:
+    # 週一至週五 台灣時間 07:30 (23:30 UTC 前一日) 美股收盤後自動對帳虛擬下單
+    - cron: '30 23 * * 0-4'
+    # 週一至週五 台灣時間 14:00 (06:00 UTC) 台股收盤後自動對帳虛擬下單
+    - cron: '0 6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-paper-rsi
+  cancel-in-progress: true
+
+jobs:
+  paper_trade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Execute Daily Paper-Trading RSI Session
+        run: |
+          python psc_bridge/paper_trading_arena.py
+
+      - name: Commit & Push Updated Paper Ledger and RSI Markdown Log
+        run: |
+          git config --global user.name "Quant-Paper-RSI"
+          git config --global user.email "bot@m0904103.github.io"
+          git add data/paper_trading_ledger.json q_quant_888/paper_trading_ledger.json docs/紙上實戰RSI進化日誌.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(paper-rsi): daily virtual trading mark-to-market & log [skip ci]"
+            git pull --rebase --autostash origin main || true
+            git push origin main || true
+          fi
