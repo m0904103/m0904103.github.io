@@ -42,6 +42,7 @@ import monetary_liquidity_ml as ml
 import stat_modeling_sm as sm
 import walkforward_rsi_lab as wf_rsi
 import inject_gen31_core_pool as gen31_pool
+import news_flash_sentinel as nf_sentinel
 
 
 DEFAULT_GEN31_PARAMS = {
@@ -409,6 +410,10 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
     ds_res = ds.run_derivatives_shield(live_vix=vix)
     mg_res = mg.run_macro_geopolitics_radar(stocks=stocks, live_vix=vix)
     ml_res = ml.run_monetary_liquidity_engine()
+    try:
+        nf_res = nf_sentinel.run_news_sentinel()
+    except Exception as e:
+        nf_res = {"error": str(e), "news_regime": "UNKNOWN", "red_nuke_top": [], "yellow_watch_top": []}
 
     # 讀取已驗收 5 日樣本供統計建模 (SM) 與特徵工程 (MI) 雙重檢定
     cur = conn.cursor()
@@ -467,6 +472,7 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         "macro_geopolitics": mg_res,
         "monetary_liquidity": ml_res,
         "statistical_modeling": sm_res,
+        "news_flash_sentinel": nf_res,
         "pending_commander_approvals": pending_proposals,
     }
 

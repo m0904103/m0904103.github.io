@@ -124,6 +124,10 @@ export default function Gen31AcademicDashboard() {
   const sm = data.statistical_modeling || {};
   const fa = data.financial_audit || {};
   const fe = data.feature_engineering || {};
+  const nf = data.news_flash_sentinel || {};
+  const nfRed = Array.isArray(nf.red_nuke_top) ? nf.red_nuke_top : [];
+  const nfYellow = Array.isArray(nf.yellow_watch_top) ? nf.yellow_watch_top : [];
+  const nfCounts = nf.summary_counts || {};
 
   const txOi = ds.taifex_foreign_txf || {};
   const vixDaily1Sigma = typeof ds.vix_daily_1sigma_move_pct === 'number' ? ds.vix_daily_1sigma_move_pct : '--';
@@ -449,6 +453,70 @@ export default function Gen31AcademicDashboard() {
               </p>
             </article>
           </div>
+        )}
+
+        {/* 📡 24H 自動消息面哨兵（免人工貼富途快訊：鉅亨網 + CNBC + Yahoo + Google News） */}
+        {(nfRed.length > 0 || nfYellow.length > 0) && (
+          <article className="rounded-xl border border-amber-500/30 bg-[#151A23] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-amber-300 font-black text-sm">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <span>📡 24H 自動消息面哨兵（自動濾除 {nfCounts.noise_filtered_out ?? 0} 則雜訊）</span>
+              </h3>
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
+                nfRed.length > 0
+                  ? 'bg-rose-500/15 text-rose-200 border-rose-400/35'
+                  : 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35'
+              }`}>
+                風險溫度 {nf.news_risk_temperature ?? '--'}/100 · 🔴 核彈 {nfCounts.red_nuke_alerts ?? nfRed.length} 則
+              </span>
+            </div>
+
+            {nfRed.length > 0 && (
+              <div className="space-y-1.5">
+                {nfRed.slice(0, 3).map((item, idx) => (
+                  <a
+                    key={`red-${idx}`}
+                    href={item.url || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-lg bg-rose-950/40 hover:bg-rose-950/60 border border-rose-500/35 px-3 py-2 transition-colors"
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                      <span className="font-black text-rose-300">🔴 核彈警報</span>
+                      <span className="text-gray-400">[{item.source}]</span>
+                      {Array.isArray(item.tags) && item.tags.slice(0, 2).map((t, ti) => (
+                        <span key={ti} className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-200 font-bold">{t}</span>
+                      ))}
+                    </div>
+                    <div className="text-xs sm:text-sm font-bold text-white mt-1 leading-snug">{item.title}</div>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {nfYellow.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {nfYellow.slice(0, 4).map((item, idx) => (
+                  <a
+                    key={`yel-${idx}`}
+                    href={item.url || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 px-3 py-2 transition-colors"
+                  >
+                    <div className="flex items-center gap-1.5 text-[11px] text-amber-300 font-bold">
+                      <span>🟡 {item.source}</span>
+                      {Array.isArray(item.tags) && item.tags[0] && (
+                        <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200">{item.tags[0]}</span>
+                      )}
+                    </div>
+                    <div className="text-xs text-gray-100 font-medium mt-1 line-clamp-2 leading-snug">{item.title}</div>
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
         )}
 
         {/* 次要技術資訊收合於原生 <details>（符合降噪原則，不佔主視覺空間） */}
