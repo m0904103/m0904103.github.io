@@ -16,9 +16,12 @@
   - ⚪ NOISE        (分數 < 40)    ：無意義盤中雜訊 -> 自動丟棄，絕不洗版！
 ================================================================================
 """
+import hashlib
 import html
 import json
+import os
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -293,11 +296,137 @@ def run_news_sentinel() -> Dict[str, Any]:
     }
 
 
+def _alert_hash(item: Dict[str, Any]) -> str:
+    norm = re.sub(r"\W+", "", (item.get("title") or "").lower())[:60]
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
+
+
+def _send_telegram(text: str) -> bool:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return False
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = urllib.parse.urlencode({
+        "chat_id": chat_id,
+        "text": text,
+        "disable_web_page_preview": "true",
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
+def _send_line(text: str) -> bool:
+    token = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
+    user_id = os.environ.get("LINE_USER_ID", "").strip()
+    if not token or not user_id:
+        return False
+    url = "https://api.line.me/v2/bot/message/push"
+    body = json.dumps({
+        "to": user_id,
+        "messages": [{"type": "text", "text": text[:4900]}],
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
+def notify_new_red_nukes(report: Dict[str, Any], state_path: str, dry_run: bool = False) -> Dict[str, Any]:
+    """檢查是否有『全新尚未推播過』的 🔴 核彈快訊；有才推播，平常 100% 靜音！"""
+    os.makedirs(os.path.dirname(os.path.abspath(state_path)), exist_ok=True)
+    sent_hashes: List[str] = []
+    if os.path.exists(state_path):
+        try:
+            with open(state_path, "r", encoding="utf-8") as f:
+                sent_hashes = list(json.load(f).get("sent_hashes", []))
+        except Exception:
+            sent_hashes = []
+
+    sent_set = set(sent_hashes)
+    new_nukes = []
+    for item in report.get("red_nuke_top", []):
+        h = _alert_hash(item)
+        if h not in sent_set:
+            new_nukes.append((h, item))
+
+    if not new_nukes:
+        return {"new_nukes": 0, "pushed_tg": False, "pushed_line": False, "status": "SILENT_NO_NEW_NUKES"}
+
+    lines = [
+        "🚨【Gen 32 消息面核彈即時警報】",
+        f"時間: {report.get('generated_at')} | 風險溫度: {report.get('news_risk_temperature')}/100",
+        "────────────────",
+    ]
+    for _, it in new_nukes[:5]:
+        tags_str = " / ".join(it.get("tags", [])[:3])
+        lines.append(f"🔴 [{it.get('source')}] ({tags_str})")
+        lines.append(f"標題：{it.get('title')}")
+        if it.get("summary"):
+            lines.append(f"摘要：{it.get('summary')[:110]}...")
+        if it.get("url"):
+            lines.append(f"連結：{it.get('url')}")
+        lines.append("")
+    lines.append("🛡️ 紀律提醒：80% 核心鐵三角不動；20% 衛星確認券商 7% 雲端停損單在線。")
+    msg = "\n".join(lines).strip()
+
+    pushed_tg = False
+    pushed_line = False
+    if not dry_run:
+        pushed_tg = _send_telegram(msg)
+        pushed_line = _send_line(msg)
+        if pushed_tg or pushed_line:
+            for h, _ in new_nukes:
+                sent_hashes.append(h)
+            sent_hashes = sent_hashes[-200:]
+            with open(state_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "updated_at": report.get("generated_at"),
+                        "sent_hashes": sent_hashes,
+                    },
+                    f,
+                    ensure_ascii=False,
+                    indent=2,
+                )
+
+    return {
+        "new_nukes": len(new_nukes),
+        "pushed_tg": pushed_tg,
+        "pushed_line": pushed_line,
+        "dry_run": dry_run,
+        "preview": msg[:400],
+    }
+
+
 if __name__ == "__main__":
     import sys
     if sys.stdout and hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    args = set(sys.argv[1:])
     report = run_news_sentinel()
-    with open("news_flash_latest.json", "w", encoding="utf-8") as f:
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out_json = os.path.join(os.path.dirname(os.path.abspath(__file__)), "news_flash_latest.json")
+    with open(out_json, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+    if "--notify" in args or "--dry-run" in args:
+        state_file = os.path.join(base_dir, "data", "news_alert_state.json")
+        res = notify_new_red_nukes(report, state_file, dry_run=("--dry-run" in args))
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
