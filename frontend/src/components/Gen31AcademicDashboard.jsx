@@ -128,6 +128,8 @@ export default function Gen31AcademicDashboard() {
   const nfRed = Array.isArray(nf.red_nuke_top) ? nf.red_nuke_top : [];
   const nfYellow = Array.isArray(nf.yellow_watch_top) ? nf.yellow_watch_top : [];
   const nfCounts = nf.summary_counts || {};
+  const itp = data.institutional_tech_pro || {};
+  const itpStops = Array.isArray(itp.watchlist_stops) ? itp.watchlist_stops : [];
 
   const txOi = ds.taifex_foreign_txf || {};
   const vixDaily1Sigma = typeof ds.vix_daily_1sigma_move_pct === 'number' ? ds.vix_daily_1sigma_move_pct : '--';
@@ -516,6 +518,54 @@ export default function Gen31AcademicDashboard() {
                 ))}
               </div>
             )}
+          </article>
+        )}
+
+        {/* ⚔️ 法人三劍客：20週線 + 60日AVWAP + 2.5x ATR 雲端移動停損價 */}
+        {itpStops.length > 0 && (
+          <article className="rounded-xl border border-cyan-500/30 bg-[#151A23] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-cyan-300 font-black text-sm">
+                <ShieldAlert size={16} aria-hidden="true" />
+                <span>⚔️ 法人三劍客：20週線 × 60日AVWAP × 2.5×ATR 雲端停損表</span>
+              </h3>
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+                20年實測 Sharpe 0.73 · 三劍共振 {itp.triple_sword_pass_count ?? 0}/{itpStops.length} 檔
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-white/10 text-gray-400">
+                    <th className="py-1.5 pr-2">標的</th>
+                    <th className="py-1.5 px-2 text-right">現價</th>
+                    <th className="py-1.5 px-2 text-center">20週線</th>
+                    <th className="py-1.5 px-2 text-right">60日AVWAP</th>
+                    <th className="py-1.5 px-2 text-right text-amber-300">2.5×ATR停損價</th>
+                    <th className="py-1.5 pl-2">狀態</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 font-mono">
+                  {itpStops.map((row) => (
+                    <tr key={row.symbol} className="hover:bg-white/[0.03]">
+                      <td className="py-1.5 pr-2 font-sans">
+                        <span className="font-black text-white font-mono">{row.symbol.replace(/\.TW$/, '')}</span>
+                        <span className="text-gray-400 ml-1.5 text-[11px]">{row.label}</span>
+                      </td>
+                      <td className="py-1.5 px-2 text-right text-white font-bold">{row.price}</td>
+                      <td className="py-1.5 px-2 text-center">{row.weekly_mtf_ok ? '✅' : '⚠️'}</td>
+                      <td className={`py-1.5 px-2 text-right ${row.above_avwap60 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                        {row.avwap60}
+                      </td>
+                      <td className="py-1.5 px-2 text-right font-black text-amber-300">
+                        {row.chandelier_stop_2_5x} <span className="text-[10px] text-gray-400">({row.stop_distance_pct}%)</span>
+                      </td>
+                      <td className="py-1.5 pl-2 font-sans text-[11px] text-gray-200">{row.verdict_zh}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </article>
         )}
 

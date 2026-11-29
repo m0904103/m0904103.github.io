@@ -43,6 +43,7 @@ import stat_modeling_sm as sm
 import walkforward_rsi_lab as wf_rsi
 import inject_gen31_core_pool as gen31_pool
 import news_flash_sentinel as nf_sentinel
+import institutional_tech_pro as itp
 
 
 DEFAULT_GEN31_PARAMS = {
@@ -414,6 +415,10 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         nf_res = nf_sentinel.run_news_sentinel()
     except Exception as e:
         nf_res = {"error": str(e), "news_regime": "UNKNOWN", "red_nuke_top": [], "yellow_watch_top": []}
+    try:
+        itp_res = itp.run_institutional_tech_pro()
+    except Exception as e:
+        itp_res = {"error": str(e), "watchlist_stops": []}
 
     # 讀取已驗收 5 日樣本供統計建模 (SM) 與特徵工程 (MI) 雙重檢定
     cur = conn.cursor()
@@ -473,6 +478,7 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         "monetary_liquidity": ml_res,
         "statistical_modeling": sm_res,
         "news_flash_sentinel": nf_res,
+        "institutional_tech_pro": itp_res,
         "pending_commander_approvals": pending_proposals,
     }
 
