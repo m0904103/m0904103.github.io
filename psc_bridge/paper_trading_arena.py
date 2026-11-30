@@ -143,8 +143,13 @@ def run_daily_paper_session() -> Dict[str, Any]:
         if p_now > pos["peak_price"]:
             pos["peak_price"] = p_now
         # 更新吊燈停損價（只能往上移，絕不往下放寬！）
-        new_stop = max(pos["stop_price"], float(q["chandelier_stop_2_5x"]))
-        pos["stop_price"] = round(new_stop, 2)
+        old_stop = float(pos["stop_price"])
+        new_stop = round(max(old_stop, float(q["chandelier_stop_2_5x"])), 2)
+        if new_stop > old_stop:
+            pos["stop_price"] = new_stop
+            up_msg = f"📈 [移動停損上移] {sym} 現價 {p_now}｜停損 {old_stop} → {new_stop}"
+            today_actions.append(up_msg)
+            ledger["trade_log"].append({"date": today_str, "action": "RAISE_STOP", "symbol": sym, "price": p_now, "stop_price": new_stop, "note": up_msg})
 
         cum_ret_pct = (p_now / pos["entry_price"] - 1.0) * 100.0
         if p_now <= pos["stop_price"] or cum_ret_pct <= -10.0:
@@ -265,12 +270,33 @@ def run_daily_paper_session() -> Dict[str, Any]:
             f.write("| :--- | :---: | :---: | :---: | :---: | :--- |\n")
 
     with open(MD_LOG_PATH, "r", encoding="utf-8") as f:
-        existing_md = f.read()
-    if f"| {today_str} |" not in existing_md:
-        act_str = " ; ".join(ledger["latest_summary"]["today_actions"])
-        line = f"| {today_str} | `{eq_a:,.0f}` | `{ret_a_pct:+.2f}%` | `{ret_b_pct:+.2f}%` | `{alpha_pct:+.2f}%` | {act_str} |\n"
-        with open(MD_LOG_PATH, "a", encoding="utf-8") as f:
-            f.write(line)
+        existing_lines = f.readlines()
+
+    # 彙整今日所有已發生的交易與停損上移紀錄（保留當日全部事件不遺失）
+    today_log_notes = [x["note"] for x in ledger.get("trade_log", []) if x.get("date") == today_str and x.get("note")]
+    if not today_log_notes:
+        today_log_notes = ledger["latest_summary"]["today_actions"]
+    # 去重保序
+    seen_notes = set()
+    uniq_notes = []
+    for n in today_log_notes:
+        if n not in seen_notes:
+            seen_notes.add(n)
+            uniq_notes.append(n)
+    act_str = " ; ".join(uniq_notes)
+    new_row = f"| {today_str} | `{eq_a:,.0f}` | `{ret_a_pct:+.2f}%` | `{ret_b_pct:+.2f}%` | `{alpha_pct:+.2f}%` | {act_str} |\n"
+
+    replaced = False
+    for idx_l, l in enumerate(existing_lines):
+        if l.startswith(f"| {today_str} |"):
+            existing_lines[idx_l] = new_row
+            replaced = True
+            break
+    if not replaced:
+        existing_lines.append(new_row)
+
+    with open(MD_LOG_PATH, "w", encoding="utf-8") as f:
+        f.writelines(existing_lines)
 
     return ledger["latest_summary"]
 
