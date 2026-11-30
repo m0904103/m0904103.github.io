@@ -31,6 +31,7 @@ SCAN_FILE = os.path.join(BASE_DIR, "scan_results.json")
 VAULT_DB = os.path.join(BRIDGE_DIR, "gen31_rsi_vault.db")
 STATUS_JSON = os.path.join(BRIDGE_DIR, "gen31_rsi_status.json")
 WEB_STATUS_JSON = os.path.join(BASE_DIR, "q_quant_888", "gen31_rsi_status.json")
+PUBLIC_STATUS_JSON = os.path.join(BASE_DIR, "frontend", "public", "gen31_rsi_status.json")
 
 sys.path.insert(0, BRIDGE_DIR)
 import constitution_layer as const
@@ -482,7 +483,7 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         "pending_commander_approvals": pending_proposals,
     }
 
-    for target in (STATUS_JSON, WEB_STATUS_JSON):
+    for target in (STATUS_JSON, WEB_STATUS_JSON, PUBLIC_STATUS_JSON):
         if os.path.exists(os.path.dirname(target)):
             tmp = target + ".tmp"
             with open(tmp, "w", encoding="utf-8") as f:
