@@ -783,12 +783,26 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
             }
             const livePrice = liveStock?.close || rec.currPrice;
             const liveSL = liveStock?.ma60 || rec.slPrice;
-            const isBelowMA60 = livePrice < liveSL * 0.992;
-            const effectiveWeight = isBelowMA60 && rec.weightPct === 0 ? 0 : rec.weightPct;
-            const liveTP = rec.tpPrice > 0 ? (liveStock ? Math.round(livePrice * 1.25) : rec.tpPrice) : 0;
+            const isShortTreasury = cleanSym === 'SGOV';
+            const isBelowMA60 = !isShortTreasury && livePrice < liveSL * 0.992;
+            const isExcluded = rec.weightPct === 0;
+            // 雙師鐵律：破季線標的「目前試算買進」強制歸零 (0 萬)，嚴禁左側接刀
+            const effectiveWeight = (isExcluded || isBelowMA60) ? 0 : rec.weightPct;
+            const liveTP = isShortTreasury
+              ? 0
+              : (isExcluded || isBelowMA60)
+                ? 0
+                : Math.max(rec.tpPrice || 0, Math.round(livePrice * 1.18));
+            const tpDisplay = isShortTreasury
+              ? '領息 ~4.2%'
+              : isExcluded
+                ? '禁止買進'
+                : isBelowMA60
+                  ? '待站回季線'
+                  : (liveTP > 0 ? (rec.market === 'tw' ? `NT$${liveTP}` : `US$${liveTP}`) : '無');
             const allocNtd = totalCapital * 10000 * (effectiveWeight / 100);
             const allocAmount = ((totalCapital * effectiveWeight) / 100).toFixed(1);
-            const estShares = livePrice > 0
+            const estShares = livePrice > 0 && effectiveWeight > 0
               ? (rec.market === 'tw'
                   ? Math.max(1, Math.floor(allocNtd / livePrice))
                   : Math.max(1, Math.floor((allocNtd / 32.5) / livePrice)))
@@ -797,17 +811,19 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               ? (estShares >= 1000 ? `約 ${(estShares / 1000).toFixed(1)} 張 (${estShares.toLocaleString()}股)` : `約 ${estShares} 股 (盤中零股)`)
               : `約 ${estShares} 股`;
             const isZero = effectiveWeight === 0;
-            const dynAction = isZero ? rec.action : (isBelowMA60 ? '【暫破季線 / 待站回MA60或尾盤收腳】' : rec.action);
-            const dynActionColor = isZero ? rec.actionColor : (isBelowMA60 ? 'text-amber-300 bg-amber-500/20 border-amber-500/40' : rec.actionColor);
+            const dynAction = isExcluded ? rec.action : (isBelowMA60 ? '【🛑 破季線禁區・0元觀望】' : rec.action);
+            const dynActionColor = isExcluded ? rec.actionColor : (isBelowMA60 ? 'text-amber-300 bg-amber-500/20 border-amber-500/40' : rec.actionColor);
 
             return (
               <div
                 key={rec.symbol}
                 onClick={() => handleStockClick(rec)}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer group flex flex-col justify-between ${
-                  isZero 
-                    ? 'bg-red-950/10 border-red-500/30 hover:border-red-500/60' 
-                    : 'bg-[#181D23] border-white/10 hover:border-emerald-500/50 hover:bg-[#1E242C] shadow-lg'
+                  isExcluded
+                    ? 'bg-red-950/10 border-red-500/30 hover:border-red-500/60'
+                    : isBelowMA60
+                      ? 'bg-amber-950/10 border-amber-500/30 hover:border-amber-400/60'
+                      : 'bg-[#181D23] border-white/10 hover:border-emerald-500/50 hover:bg-[#1E242C] shadow-lg'
                 }`}
               >
                 <div>
@@ -844,16 +860,20 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
                 {/* Bottom metrics */}
                 <div className="mt-4 pt-3 border-t border-white/10 space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-gray-400">動態平價建議配比：</span>
-                    <span className={`font-mono font-black text-sm ${isZero ? 'text-red-400' : 'text-emerald-400'}`}>
+                    <span className="text-gray-400">目標配置權重 (站上季線生效)：</span>
+                    <span className={`font-mono font-black text-sm ${isExcluded ? 'text-red-400' : isBelowMA60 ? 'text-amber-400' : 'text-emerald-400'}`}>
                       {rec.weightPct.toFixed(2)}%
                     </span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-400">目前本金試算買進：</span>
-                    <span className={`font-mono font-black text-sm ${isZero ? 'text-gray-500' : 'text-amber-300'}`}>
-                      {isZero ? '0 萬 (禁止買進)' : `${allocAmount} 萬元（${shareDesc}）`}
+                    <span className={`font-mono font-black text-sm ${isExcluded ? 'text-red-400' : isBelowMA60 ? 'text-amber-300' : 'text-emerald-300'}`}>
+                      {isExcluded
+                        ? '0 萬 (紅隊禁止買進)'
+                        : isBelowMA60
+                          ? '0 萬 (破季線暫緩・留現金)'
+                          : `${allocAmount} 萬元（${shareDesc}）`}
                     </span>
                   </div>
 
@@ -865,12 +885,12 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
                       </span>
                     </div>
                     <div className="p-1.5 rounded-lg bg-[#0F1316] text-center border border-white/5">
-                      <span className="text-gray-500 block">季線防守點 (SL)</span>
-                      <span className="font-mono font-bold text-red-400">{rec.market === 'tw' ? `NT$${liveSL}` : `US$${liveSL}`}</span>
+                      <span className="text-gray-500 block">{isShortTreasury ? '淨值參考區間' : '季線防守點 (SL)'}</span>
+                      <span className="font-mono font-bold text-red-400">{isShortTreasury ? 'US$100~101' : (rec.market === 'tw' ? `NT$${liveSL}` : `US$${liveSL}`)}</span>
                     </div>
                     <div className="p-1.5 rounded-lg bg-[#0F1316] text-center border border-white/5">
-                      <span className="text-gray-500 block">預期目標 (TP)</span>
-                      <span className="font-mono font-bold text-emerald-400">{liveTP > 0 ? (rec.market === 'tw' ? `NT$${liveTP}` : `US$${liveTP}`) : '無'}</span>
+                      <span className="text-gray-500 block">{isShortTreasury ? '預期收益性質' : '預期目標 (TP)'}</span>
+                      <span className="font-mono font-bold text-emerald-400">{tpDisplay}</span>
                     </div>
                   </div>
                 </div>
