@@ -3,7 +3,7 @@
 ================================================================================
 🌍 Gen 31 全球經貿與總經地緣風險雷達 (Macro & Geopolitics Radar — MG Engine)
 ================================================================================
-學術核心來源：國立空中大學《115上_全球經貿個案解讀(一)》（方晨教授）
+學術核心來源：國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）
 淬鍊四大實戰總經與地緣模組：
   1. Ch.6 / Ch.7 / Ch.11 全球六大即時總經壓力儀表板：
      美債10年殖利率 (^TNX)、美元指數 (DX-Y.NYB)、台幣匯率 (TWD=X)、
@@ -128,7 +128,7 @@ def compute_taiwan_ppp_fx_gauge(usdtwd_price: float, chg_5d_pct: float) -> Dict[
 def evaluate_ai_bubble_cycle(ndx_20d: float, spx_20d: float, live_vix: float) -> Dict[str, Any]:
     """
     Ch.9-1 AI 投資市場狂熱與泡沫風險：
-      方晨老師基準：2026 五大科技巨頭 AI Capex 達 7,000 億美元（超過全球油氣探勘 5,700 億美元），
+      方誠老師基準：2026 五大科技巨頭 AI Capex 達 7,000 億美元（超過全球油氣探勘 5,700 億美元），
       若生成式 AI 商業化回收跟不上算力折舊，市場會從「狂熱估值」轉為「殺估值修正」。
     """
     spread_20d = round(ndx_20d - spx_20d, 2)
@@ -268,7 +268,7 @@ def run_macro_geopolitics_radar(
     sc_scan = scan_supply_chain_exposure(stocks or [])
 
     return {
-        "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方晨教授）",
+        "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "macro_stress_score": stress,
         "macro_regime": regime,
