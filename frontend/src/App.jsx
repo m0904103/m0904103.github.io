@@ -30,6 +30,7 @@ import SeasonalityCalendar from './components/SeasonalityCalendar';
 import RetirementCorePortfolio from './components/RetirementCorePortfolio';
 import AIQuantAdvisor from './components/AIQuantAdvisor';
 import Gen31AcademicDashboard from './components/Gen31AcademicDashboard';
+import Gen35CoreSatellitePanel from './components/Gen35CoreSatellitePanel';
 
 const AI_ALGO_MAP = {
   'VTI':   { tag: '🇺🇸 美股底倉 25%', cls: 'bg-blue-500/20 text-blue-300 border-blue-500/40' },
@@ -675,7 +676,10 @@ function App() {
 
           {/* Tab Views */}
           {activeMainTab === 'algo' && (
-            <AIQuantAdvisor onSelectStock={handleSelectStock} stocks={stocks} />
+            <div className="space-y-6">
+              <Gen35CoreSatellitePanel onSelectStock={handleSelectStock} stocks={stocks} />
+              <AIQuantAdvisor onSelectStock={handleSelectStock} stocks={stocks} />
+            </div>
           )}
 
           {activeMainTab === 'map' && (

@@ -29,15 +29,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Execute Daily Paper-Trading RSI Session
+      - name: Execute Daily Paper-Trading RSI Session & Gen 35 Signal Engine
         run: |
           python psc_bridge/paper_trading_arena.py
+          python psc_bridge/gen35_signal_engine.py
 
-      - name: Commit & Push Updated Paper Ledger and RSI Markdown Log
+      - name: Commit & Push Updated Paper Ledger, Gen 35 Signals and RSI Markdown Log
         run: |
           git config --global user.name "Quant-Paper-RSI"
           git config --global user.email "bot@m0904103.github.io"
-          git add data/paper_trading_ledger.json q_quant_888/paper_trading_ledger.json docs/紙上實戰RSI進化日誌.md || true
+          git add data/paper_trading_ledger.json q_quant_888/paper_trading_ledger.json q_quant_888/gen35_signals.json frontend/public/gen35_signals.json docs/紙上實戰RSI進化日誌.md || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(paper-rsi): daily virtual trading mark-to-market & log [skip ci]"
             git pull --rebase --autostash origin main || true
