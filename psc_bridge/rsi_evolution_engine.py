@@ -166,6 +166,7 @@ def step1_snapshot_today(conn: sqlite3.Connection, stocks: List[Dict[str, Any]],
     vetoed_count = 0
     buy_pass_count = 0
     sample_vetoes = []
+    passed_buys = []
 
     for s in stocks:
         sym = str(s.get("symbol", "")).strip()
@@ -210,12 +211,20 @@ def step1_snapshot_today(conn: sqlite3.Connection, stocks: List[Dict[str, Any]],
                 sample_vetoes.append({"symbol": sym, "orig": verdict.original_signal, "reason": verdict.veto_reasons[0]})
         elif verdict.enforced_signal.lower() in ("strong buy", "buy", "強力買進", "買進"):
             buy_pass_count += 1
+            passed_buys.append({
+                "symbol": sym,
+                "name": str(s.get("name") or sym),
+                "market": str(s.get("market") or "").upper(),
+                "price": round(price, 2),
+                "score": s.get("score"),
+            })
 
     conn.commit()
     return {
         "trade_date": today,
         "total_snapshotted": total,
         "constitution_buy_passed": buy_pass_count,
+        "passed_buys": passed_buys,
         "constitution_vetoed": vetoed_count,
         "sample_vetoes": sample_vetoes,
     }

@@ -497,7 +497,7 @@ function App() {
         <section id="weather-station" className="space-y-4">
           {renderWeatherStation()}
           <InstitutionalRadar indices={indices} taifexOi={taifexOi} />
-          <Gen31AcademicDashboard />
+          <Gen31AcademicDashboard onSelectStock={handleSelectStock} stocks={stocks} />
         </section>
 
         {/* 🚨 2026 演算法升級直通推薦條 (動態大盤狀態與 Gen18 RSI 閉環) */}

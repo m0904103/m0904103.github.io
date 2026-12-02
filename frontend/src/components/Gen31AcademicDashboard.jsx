@@ -60,7 +60,7 @@ function MeterBar({ label, value, max = 100, statusText, tone = 'amber' }) {
   );
 }
 
-export default function Gen31AcademicDashboard() {
+export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   // 行動優先與降噪設計：支援「精簡看盤（一秒結論）」與「專業全覽（六大引擎）」雙模式，並記憶偏好
@@ -256,6 +256,30 @@ export default function Gen31AcademicDashboard() {
             <div className="text-xs text-gray-400 mt-1">
               {buyPassed === 0 ? '寧可空手絕不亂接刀' : '已通過15條憲法審計'}
             </div>
+            {Array.isArray(data?.snapshot?.passed_buys) && data.snapshot.passed_buys.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {data.snapshot.passed_buys.map((item) => {
+                  const sym = item.symbol;
+                  const label = sym.replace(/\.TWO?$/, '');
+                  return (
+                    <button
+                      key={sym}
+                      type="button"
+                      title={`${sym} ${item.name || ''}｜$${item.price ?? '--'}｜評分 ${item.score ?? '--'}`}
+                      onClick={() => {
+                        if (!onSelectStock || !stocks) return;
+                        const pool = [...(stocks.tw || []), ...(stocks.us || [])];
+                        const found = pool.find((x) => x.symbol === sym);
+                        if (found) onSelectStock(found);
+                      }}
+                      className="px-2 py-0.5 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-500/40 text-[11px] font-mono font-bold transition-all cursor-pointer"
+                    >
+                      {label} {item.price ? `$${item.price}` : ''}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
