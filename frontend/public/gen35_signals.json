@@ -1,7 +1,7 @@
 {
   "version": "Gen35",
   "engine_edition": "Gen36_Grandmaster_Sealed",
-  "updated_at": "2026-12-03 02:21:43 +08:00",
+  "updated_at": "2026-12-03 13:46:52 +08:00",
   "dm2_core": {
     "status": "OK",
     "regime": "FULL_OFFENSE",
@@ -27,14 +27,14 @@
       {
         "symbol": "SPY",
         "name": "標普500 (美國大盤)",
-        "price": 740.72,
+        "price": 738.86,
         "as_of": "2026-12-02",
         "month_end_date": "2026-11-30",
-        "chg_1d_pct": 0.23,
-        "ret_1m_pct": -1.51,
+        "chg_1d_pct": -0.03,
+        "ret_1m_pct": -1.76,
         "ret_12m_pct": 8.4,
-        "ret_12m_live_pct": 10.06,
-        "rv21_pct": 30.64,
+        "ret_12m_live_pct": 9.78,
+        "rv21_pct": 30.63,
         "rank": 1,
         "pass_abs_hurdle": true,
         "spread_vs_sgov_pct": 4.66
@@ -42,14 +42,14 @@
       {
         "symbol": "QQQ",
         "name": "納斯達克100 (科技成長)",
-        "price": 668.81,
+        "price": 666.26,
         "as_of": "2026-12-02",
         "month_end_date": "2026-11-30",
-        "chg_1d_pct": -0.18,
-        "ret_1m_pct": -1.8,
+        "chg_1d_pct": -0.56,
+        "ret_1m_pct": -2.18,
         "ret_12m_pct": 6.78,
-        "ret_12m_live_pct": 8.88,
-        "rv21_pct": 45.85,
+        "ret_12m_live_pct": 8.46,
+        "rv21_pct": 45.89,
         "rank": 2,
         "pass_abs_hurdle": true,
         "spread_vs_sgov_pct": 3.04
@@ -57,14 +57,14 @@
       {
         "symbol": "GLD",
         "name": "黃金ETF (通膨避險)",
-        "price": 334.63,
+        "price": 335.41,
         "as_of": "2026-12-02",
         "month_end_date": "2026-11-30",
-        "chg_1d_pct": 1.21,
-        "ret_1m_pct": -7.47,
+        "chg_1d_pct": 1.45,
+        "ret_1m_pct": -7.26,
         "ret_12m_pct": -14.37,
-        "ret_12m_live_pct": -14.14,
-        "rv21_pct": 31.88,
+        "ret_12m_live_pct": -13.94,
+        "rv21_pct": 31.99,
         "rank": 3,
         "pass_abs_hurdle": false,
         "spread_vs_sgov_pct": -18.11
@@ -270,9 +270,9 @@
   "vrp_climate": {
     "status": "OK",
     "as_of": "2026-12-02",
-    "vix": 18.39,
-    "spy_rv21_pct": 30.64,
-    "vrp": -600.6,
+    "vix": 18.38,
+    "spy_rv21_pct": 30.63,
+    "vrp": -600.4,
     "regime": "INVERTED_PANIC_VRP",
     "label": "🔴 實現波動率倒掛（VRP ≤ 0，市場處於急殺震盪期；嚴守 A2 降倉與現金帳篷）",
     "backtest_ref": "BTZ (2009, RFS) 27Y High vs Low VRP 3M spread +3.30% (t=2.58) | Israelov (2017) Put drag -8.82%/yr"
@@ -289,8 +289,8 @@
           "symbol": "NVDA",
           "name": "輝達 (AI 伺服器/散熱)",
           "date": "2026-12-02",
-          "price": 152.59,
-          "chg_1d_pct": -2.6,
+          "price": 151.72,
+          "chg_1d_pct": -3.0,
           "tw_supply_chain": [
             "3017 奇鋐",
             "2383 台光電",
@@ -301,8 +301,8 @@
           "symbol": "TSM",
           "name": "台積電 ADR (晶圓代工)",
           "date": "2026-12-02",
-          "price": 374.33,
-          "chg_1d_pct": -1.05,
+          "price": 370.61,
+          "chg_1d_pct": -2.04,
           "tw_supply_chain": [
             "2330 台積電",
             "3037 欣興"
@@ -312,8 +312,8 @@
           "symbol": "AVGO",
           "name": "博通 (ASIC/高速網通)",
           "date": "2026-12-02",
-          "price": 342.82,
-          "chg_1d_pct": 0.28,
+          "price": 340.36,
+          "chg_1d_pct": -0.44,
           "tw_supply_chain": [
             "2383 台光電",
             "3037 欣興"
@@ -323,8 +323,8 @@
           "symbol": "MU",
           "name": "美光 (HBM/記憶體)",
           "date": "2026-12-02",
-          "price": 733.41,
-          "chg_1d_pct": 0.25,
+          "price": 719.51,
+          "chg_1d_pct": -1.65,
           "tw_supply_chain": [
             "2408 南亞科"
           ]
@@ -333,15 +333,26 @@
           "symbol": "AAPL",
           "name": "蘋果 (消費電子/PCB)",
           "date": "2026-12-02",
-          "price": 351.25,
-          "chg_1d_pct": 0.02,
+          "price": 350.95,
+          "chg_1d_pct": -0.07,
           "tw_supply_chain": [
             "2330 台積電",
             "3037 欣興"
           ]
         }
       ],
-      "active_sniper_alerts": []
+      "active_sniper_alerts": [
+        {
+          "leader": "NVDA",
+          "chg_1d_pct": -3.0,
+          "targets": [
+            "3017 奇鋐",
+            "2383 台光電",
+            "2330 台積電"
+          ],
+          "action": "🛡️ 美股龍頭重挫 ≥-3%：避開早盤接刀，靜待尾盤或隔日確認支撐！"
+        }
+      ]
     },
     "attention_trap_alerts": [],
     "sealed_iron_rules": [
