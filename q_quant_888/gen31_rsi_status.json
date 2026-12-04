@@ -1,13 +1,13 @@
 {
   "engine": "Gen 31 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-04 22:17:25",
+  "updated_at": "2026-12-04 23:20:27",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
     "articles_count": 15,
     "immutable": true
   },
-  "live_vix": 19.66,
+  "live_vix": 20.78,
   "active_gen": 31,
   "active_params": {
     "score_threshold_strong_buy": 80.0,
@@ -27,14 +27,14 @@
         "symbol": "ITA",
         "name": "美國航太國防ETF",
         "market": "US",
-        "price": 73.74,
+        "price": 73.96,
         "score": 78
       },
       {
         "symbol": "PGR",
         "name": "Progressive 前進保險",
         "market": "US",
-        "price": 228.37,
+        "price": 232.28,
         "score": 82
       }
     ],
@@ -43,7 +43,7 @@
       {
         "symbol": "SGOV",
         "orig": "Buy",
-        "reason": "[Y1-顏老師季線憲法] 現價 100.44 < 季線 100.57，強制駁回買進"
+        "reason": "[Y1-顏老師季線憲法] 現價 100.47 < 季線 100.57，強制駁回買進"
       }
     ]
   },
@@ -71,7 +71,7 @@
     "message": "已完成影子遞迴掃描，現行 Gen 31 仍為 OOS 最優解，維持現行參數不變。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-04 22:16:48",
+    "updated_at": "2026-12-04 23:19:43",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -177,7 +177,7 @@
   "feature_engineering": {
     "source_course": "國立空中大學《資料科學的特徵工程》(Ch.3 MI / Ch.4 群組合成 / Ch.9 IQR 異常值 / Ch.11 Robust Scaling)",
     "total_processed": 267,
-    "outliers_capped_count": 12,
+    "outliers_capped_count": 10,
     "sample_outliers": [
       {
         "symbol": "2355.TW",
@@ -219,8 +219,8 @@
       },
       "US": {
         "count": 126,
-        "bias_ma60_median": -4.415,
-        "bias_ma60_iqr": 15.7175,
+        "bias_ma60_median": -5.495,
+        "bias_ma60_iqr": 21.16,
         "score_median": 36.0
       }
     },
@@ -264,39 +264,39 @@
       ],
       "US": [
         {
-          "symbol": "APP",
-          "name": "AppLovin",
-          "price": 400.83,
-          "bias_ma60": 25.99,
-          "fe_composite_z": 1.007
-        },
-        {
           "symbol": "SBUX",
           "name": "星巴克",
-          "price": 109.4,
-          "bias_ma60": 9.11,
-          "fe_composite_z": 0.936
+          "price": 110.79,
+          "bias_ma60": 10.49,
+          "fe_composite_z": 0.899
         },
         {
-          "symbol": "PANW",
-          "name": "Palo Alto",
-          "price": 461.91,
-          "bias_ma60": 26.3,
-          "fe_composite_z": 0.916
+          "symbol": "ITA",
+          "name": "美國航太國防ETF",
+          "price": 73.96,
+          "bias_ma60": 5.48,
+          "fe_composite_z": 0.882
         },
         {
           "symbol": "V",
           "name": "威士",
-          "price": 430.33,
-          "bias_ma60": 8.91,
-          "fe_composite_z": 0.915
+          "price": 435.47,
+          "bias_ma60": 10.21,
+          "fe_composite_z": 0.879
         },
         {
           "symbol": "CSX",
           "name": "CSX運輸",
-          "price": 52.68,
-          "bias_ma60": 7.09,
-          "fe_composite_z": 0.892
+          "price": 52.66,
+          "bias_ma60": 7.05,
+          "fe_composite_z": 0.844
+        },
+        {
+          "symbol": "COST",
+          "name": "好市多",
+          "price": 1108.85,
+          "bias_ma60": 14.79,
+          "fe_composite_z": 0.83
         }
       ]
     },
@@ -598,11 +598,11 @@
       "net_value_yi_twd": -8966.8,
       "shield_status": "EXTREME_RED (史詩級空單警戒，嚴禁滿倉追高)"
     },
-    "vix_daily_1sigma_move_pct": 1.24,
+    "vix_daily_1sigma_move_pct": 1.31,
     "leveraged_etf_annual_vol_drag_pct": {
-      "2x_long_etf_00637L": 3.87,
-      "1x_inverse_etf_00632R": 3.87,
-      "warning": "在 VIX=19.66 環境下，盤整一年單純波動耗損即吃掉 -3.87%，嚴禁長期死抱正2/反1！"
+      "2x_long_etf_00637L": 4.32,
+      "1x_inverse_etf_00632R": 4.32,
+      "warning": "在 VIX=20.78 環境下，盤整一年單純波動耗損即吃掉 -4.32%，嚴禁長期死抱正2/反1！"
     },
     "user_00406A_50pct_hedge_plan": {
       "portfolio_value_twd": 46340.0,
@@ -619,87 +619,88 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-04 22:16:55",
-    "macro_stress_score": 56.0,
+    "updated_at": "2026-12-04 23:19:49",
+    "macro_stress_score": 66.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
     "action_note": "停滯性通膨與關稅摩擦警戒！維持 55%~70% 高現金水位，避開高關稅轉口股與高本益比 AI 股。",
     "stress_drivers": [
-      "美債10Y殖利率飆至 5.04% (>4.75% 財政赤字殺估值紅線)",
-      "WTI原油走揚 $82.25 (20日 -6.7%) — 需防能源通膨反撲"
+      "美債10Y殖利率飆至 5.01% (>4.75% 財政赤字殺估值紅線)",
+      "WTI原油走揚 $82.07 (20日 -6.9%) — 需防能源通膨反撲",
+      "VIX=20.78 處於震盪防禦區"
     ],
     "live_telemetry": {
       "us10y": {
         "ticker": "^TNX",
-        "price": 5.038,
-        "chg_1d_pct": -0.75,
-        "chg_5d_pct": 2.07,
-        "chg_20d_pct": 2.94,
+        "price": 5.008,
+        "chg_1d_pct": -1.34,
+        "chg_5d_pct": 1.46,
+        "chg_20d_pct": 2.33,
         "label": "美國10年期公債殖利率 (%)"
       },
       "dxy": {
         "ticker": "DX-Y.NYB",
-        "price": 104.869,
-        "chg_1d_pct": -0.16,
-        "chg_5d_pct": 0.83,
+        "price": 104.865,
+        "chg_1d_pct": -0.17,
+        "chg_5d_pct": 0.82,
         "chg_20d_pct": 3.31,
         "label": "美元指數 (DXY)"
       },
       "usdtwd": {
         "ticker": "TWD=X",
-        "price": 32.985,
-        "chg_1d_pct": 0.07,
-        "chg_5d_pct": 0.2,
-        "chg_20d_pct": 0.77,
+        "price": 33.022,
+        "chg_1d_pct": 0.18,
+        "chg_5d_pct": 0.32,
+        "chg_20d_pct": 0.88,
         "label": "美元兌新台幣 (USD/TWD)"
       },
       "wti_oil": {
         "ticker": "CL=F",
-        "price": 82.25,
-        "chg_1d_pct": -2.5,
-        "chg_5d_pct": -1.0,
-        "chg_20d_pct": -6.66,
+        "price": 82.07,
+        "chg_1d_pct": -2.71,
+        "chg_5d_pct": -1.22,
+        "chg_20d_pct": -6.87,
         "label": "WTI 原油期貨 (USD/桶)"
       },
       "gold": {
         "ticker": "GC=F",
-        "price": 3745.1,
-        "chg_1d_pct": -0.68,
-        "chg_5d_pct": 2.9,
-        "chg_20d_pct": -8.05,
+        "price": 3745.6,
+        "chg_1d_pct": -0.67,
+        "chg_5d_pct": 2.91,
+        "chg_20d_pct": -8.04,
         "label": "黃金期貨 (USD/盎司)"
       },
       "spx": {
         "ticker": "^GSPC",
-        "price": 7405.98,
-        "chg_1d_pct": 0.06,
-        "chg_5d_pct": 3.11,
-        "chg_20d_pct": -3.68,
+        "price": 7329.49,
+        "chg_1d_pct": -1.03,
+        "chg_5d_pct": 0.44,
+        "chg_20d_pct": -4.67,
         "label": "標普500指數 (S&P 500)"
       },
       "ndx": {
         "ticker": "^NDX",
-        "price": 27610.992,
-        "chg_1d_pct": 0.89,
-        "chg_5d_pct": 6.0,
-        "chg_20d_pct": -2.91,
+        "price": 26979.256,
+        "chg_1d_pct": -2.29,
+        "chg_5d_pct": 0.95,
+        "chg_20d_pct": -5.13,
         "label": "那斯達克100指數 (NDX)"
       }
     },
     "taiwan_ppp_fx_gauge": {
-      "usdtwd": 32.985,
+      "usdtwd": 33.022,
       "big_mac_implied_ppp": 13.18,
-      "twd_ppp_undervaluation_pct": 60.0,
-      "usdtwd_5d_chg_pct": 0.2,
+      "twd_ppp_undervaluation_pct": 60.1,
+      "usdtwd_5d_chg_pct": 0.32,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
       ]
     },
     "ai_bubble_cycle": {
-      "ndx_20d_pct": -2.91,
-      "spx_20d_pct": -3.68,
-      "ndx_vs_spx_spread_20d_pct": 0.77,
+      "ndx_20d_pct": -5.13,
+      "spx_20d_pct": -4.67,
+      "ndx_vs_spx_spread_20d_pct": -0.46,
       "bigtech_2026_capex_usd_b": 700,
       "oil_gas_capex_benchmark_usd_b": 570,
       "phase": "HEALTHY_DIGESTION",
@@ -713,14 +714,14 @@
           "name": "艾司摩爾",
           "grade": "HIGH_EXPOSURE",
           "tag": "對中設備禁令＋歐洲能源成本曝險",
-          "price": 1368.22
+          "price": 1335.0
         },
         {
           "symbol": "NVDA",
           "name": "輝達",
           "grade": "HIGH_EXPOSURE",
           "tag": "對中晶片出口管制＋台海地緣溢價",
-          "price": 150.57
+          "price": 138.97
         },
         {
           "symbol": "2317.TW",
@@ -758,56 +759,56 @@
           "name": "SPDR 實體黃金ETF",
           "grade": "INSULATED",
           "tag": "實體黃金（去美元化＋美債赤字避險核心）",
-          "price": 342.82
+          "price": 341.19
         },
         {
           "symbol": "ITA",
           "name": "美國航太國防ETF",
           "grade": "INSULATED",
           "tag": "美國航太國防（地緣衝突直接受惠盾牌）",
-          "price": 73.74
+          "price": 73.96
         },
         {
           "symbol": "JPM",
           "name": "摩根大通",
           "grade": "INSULATED",
           "tag": "美國最大銀行（高殖利率環境淨利差受惠）",
-          "price": 320.91
+          "price": 319.64
         },
         {
           "symbol": "LLY",
           "name": "禮來",
           "grade": "INSULATED",
           "tag": "高毛利剛性醫療（專利保護＋抗景氣循環）",
-          "price": 1390.95
+          "price": 1410.47
         },
         {
           "symbol": "PGR",
           "name": "Progressive 前進保險",
           "grade": "INSULATED",
           "tag": "純美國本土產險（零關稅、高利率受惠）",
-          "price": 228.37
+          "price": 232.28
         },
         {
           "symbol": "SGOV",
           "name": "iShares 0-3月美國短債",
           "grade": "INSULATED",
           "tag": "美國短債現金堡壘（零關稅、零信用風險）",
-          "price": 100.44
+          "price": 100.47
         },
         {
           "symbol": "VRTX",
           "name": "Vertex Pharm",
           "grade": "INSULATED",
           "tag": "生技孤兒藥壟斷（零關稅敏感度）",
-          "price": 532.75
+          "price": 541.64
         },
         {
           "symbol": "XLE",
           "name": "能源ETF",
           "grade": "INSULATED",
           "tag": "美國能源龍頭（荷姆茲油價飆升直接對沖）",
-          "price": 62.83
+          "price": 62.5
         }
       ]
     }
@@ -817,33 +818,33 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-04 22:17:01",
+    "updated_at": "2026-12-04 23:19:55",
     "liquidity_stress_score": 82.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
-      "us10y_pct": 5.038,
-      "us5y_pct": 4.875,
-      "us3m_pct": 4.207,
-      "spread_10y_3m_bps": 83.1,
-      "spread_10y_5y_bps": 16.3,
+      "us10y_pct": 5.008,
+      "us5y_pct": 4.844,
+      "us3m_pct": 4.213,
+      "spread_10y_3m_bps": 79.5,
+      "spread_10y_5y_bps": 16.4,
       "curve_state": "BEAR_STEEPENING_FISCAL_STRESS",
-      "note": "10Y-3M 正斜率 +83.1 bps 但長端利率飆破 4.75%（熊市陡峭化）：債市正在懲罰通膨與財政赤字。"
+      "note": "10Y-3M 正斜率 +79.5 bps 但長端利率飆破 4.75%（熊市陡峭化）：債市正在懲罰通膨與財政赤字。"
     },
     "fisher_real_rate": {
-      "nominal_10y_pct": 5.038,
+      "nominal_10y_pct": 5.008,
       "expected_inflation_pct": 2.6,
-      "fisher_real_rate_pct": 2.44,
-      "implied_fair_pe_ceiling": 15.3,
+      "fisher_real_rate_pct": 2.41,
+      "implied_fair_pe_ceiling": 15.4,
       "pressure": "HIGH_VALUATION_GRAVITY",
-      "desc": "實質利率達 2.44%（高重力區），合理市場本益比壓縮至約 15.3x，高 PE 股極易殺估值。"
+      "desc": "實質利率達 2.41%（高重力區），合理市場本益比壓縮至約 15.4x，高 PE 股極易殺估值。"
     },
     "credit_transmission": {
-      "hyg_20d_pct": -1.54,
-      "ief_20d_pct": -1.39,
-      "hyg_vs_ief_spread_20d_pct": -0.15,
-      "kre_vs_xlf_20d_pct": -5.2,
+      "hyg_20d_pct": -1.46,
+      "ief_20d_pct": -0.82,
+      "hyg_vs_ief_spread_20d_pct": -0.64,
+      "kre_vs_xlf_20d_pct": -5.87,
       "status": "CREDIT_STABLE",
-      "note": "高收益債相對美債 20 日 -0.15%，尚未出現系統性信用凍結。"
+      "note": "高收益債相對美債 20 日 -0.64%，尚未出現系統性信用凍結。"
     }
   },
   "statistical_modeling": {
@@ -853,7 +854,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-04 22:17:24",
+    "updated_at": "2026-12-04 23:20:27",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -879,38 +880,43 @@
     },
     "market_fat_tail_audit": {
       "sample_size": 267,
-      "mean_ma60_bias_pct": -8.64,
-      "std_ma60_bias_pct": 13.9,
-      "skewness": 0.369,
-      "excess_kurtosis": 1.226,
-      "below_ma60_breadth_pct": 77.2,
+      "mean_ma60_bias_pct": -9.47,
+      "std_ma60_bias_pct": 14.28,
+      "skewness": 0.342,
+      "excess_kurtosis": 0.978,
+      "below_ma60_breadth_pct": 78.3,
       "tail_status": "NORMAL_DISPERSION",
-      "note": "市場橫斷面分佈正常 (Skew=0.37, Kurt=1.23)，77.2% 個股在季線下。"
+      "note": "市場橫斷面分佈正常 (Skew=0.34, Kurt=0.98)，78.3% 個股在季線下。"
     },
     "half_kelly_position_sizing": {
       "assumed_win_rate_pct": 58.0,
       "assumed_payoff_ratio": 1.8,
       "full_kelly_pct": 34.7,
       "half_kelly_pct": 17.3,
-      "macro_stress_multiplier": 0.64,
-      "recommended_max_single_pos_pct": 11.0,
+      "macro_stress_multiplier": 0.57,
+      "recommended_max_single_pos_pct": 9.9,
       "constitution_a7_cap_pct": 25.0,
-      "note": "依半凱利準則與當前總經壓力 (56.0/100) 折減後，單檔個股建議上限為總資金 11.0%（嚴守憲法 <= 25.0%）。"
+      "note": "依半凱利準則與當前總經壓力 (66.0/100) 折減後，單檔個股建議上限為總資金 9.9%（嚴守憲法 <= 25.0%）。"
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-04 22:17:05",
+    "generated_at": "2026-12-04 23:20:09",
     "sources_status": {
-      "total_fetched": 69,
-      "unique_articles": 61,
-      "feed_errors": []
+      "total_fetched": 54,
+      "unique_articles": 54,
+      "feed_errors": [
+        {
+          "source": "鉅亨網(headline)",
+          "error": "The read operation timed out"
+        }
+      ]
     },
-    "news_risk_temperature": 100,
+    "news_risk_temperature": 84,
     "news_regime": "RED_ALERT",
     "summary_counts": {
-      "red_nuke_alerts": 4,
-      "yellow_watch": 18,
-      "noise_filtered_out": 39
+      "red_nuke_alerts": 3,
+      "yellow_watch": 23,
+      "noise_filtered_out": 28
     },
     "red_nuke_top": [
       {
@@ -933,7 +939,7 @@
         "source": "CNBC_TopNews",
         "title": "Bitcoin sell-off tests Trump Media’s new $200 million loan",
         "summary": "Bitcoin's plunge exposed a risk in Trump Media's newly refinanced debt, where one of the lenders could liquidate the bitcoin backing a $200 million loan.",
-        "published": "Fri, 04 Dec 2026 11:52:59 GMT",
+        "published": "Fri, 04 Dec 2026 15:02:30 GMT",
         "url": "https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html",
         "level": "RED_NUKE",
         "risk_score": 80,
@@ -945,24 +951,10 @@
       },
       {
         "source": "GoogleNews_MacroRisk",
-        "title": "Gold Funds in South Korea Post -24% Returns as Bullion Plunges, Worst Among 49 Themes - BigGo Finance",
-        "summary": "Gold Funds in South Korea Post -24% Returns as Bullion Plunges, Worst Among 49 Themes BigGo Finance",
-        "published": "Fri, 04 Dec 2026 09:55:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBZUnBmZEZ1VlNBbzJ3bWpiV0VMZThlZkZ3ZGFOUWZmblpmTWZWY1NTWGEtQ3pJVWR1T3JvN2FDcFRNSVg4eTQ4TTRGMXVsYW40SUs0WFdEcVpoRndqc0JueG1OM0dwdHNPLTRlNndrb3dUbFVnb3c?oc=5",
-        "level": "RED_NUKE",
-        "risk_score": 80,
-        "tags": [
-          "重挫暴跌",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Silver ETFs plunge over 4%, gold ETFs fall nearly 1% as bullion prices tumble ahead of US jobs data - TradingView",
-        "summary": "Silver ETFs plunge over 4%, gold ETFs fall nearly 1% as bullion prices tumble ahead of US jobs data TradingView",
-        "published": "Fri, 04 Dec 2026 08:55:58 GMT",
-        "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOOTJHbjdsRTdjdWhCUlY5V0RKeHNYeHlWV0JrZC14bXlHeS1qVEs2TG1GUzFEZko4SnpZTHFMRXdIMlRxN3RmWHA1Yk52VE9Ua09JMlJYZGdxZVhsZGptU0hmcEwtcm90cnoxU3d3X281T2czNlZhaHh3WWNuZVExbWhlR19jaU1Sbkptcno5OFVMLUVUVlR5QmdCLVZTd2htTUpab3lZNDIxSkZ4NXNBZm9xZjMyeFpScDdfU1NJS2tLWjVGMFFDOGxyaENtWjJtcGJ1SVhaMW9uMFZIYkVlNEl1N1R4TEh4V1JGcFJrRGs?oc=5",
+        "title": "Gold Plunges More Than 2%, Ounce Falls Below $3,700 as Dollar Surges - BigGo Finance",
+        "summary": "Gold Plunges More Than 2%, Ounce Falls Below $3,700 as Dollar Surges BigGo Finance",
+        "published": "Fri, 04 Dec 2026 13:35:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55eFpud0ctZXVxR2J6NnY1M041QjhfNzd6cUtsb1pxSTBvdDdFQ3RmVUJheWRsdWxGeVpFLURkYlBlckV1SDdiZVVFLV9qdldMWmdZTWZWVTJEaHJydG9xcG9jLTdnY1g4bnl6NVViOFZET1lCanc?oc=5",
         "level": "RED_NUKE",
         "risk_score": 80,
         "tags": [
@@ -974,32 +966,64 @@
     ],
     "yellow_watch_top": [
       {
+        "source": "鉅亨網(us_stock)",
+        "title": "〈美股早盤〉非農爆冷也難止跌！輝達傳延交季報 AI股賣壓延燒",
+        "summary": "美股開盤承壓，OpenAI營收不如預期與輝達可能延後申報財報，拖累AI、科技股走弱，費半跌逾5% 美國11月非農就業減少6,000人，市場削弱Fed下周升息2碼押注，美債殖利率降至5.03% 輝達跌逾7%，台積電ADR跌4.21%；CoreWeave、ARM、AMD等AI相關股同步重挫",
+        "published": "2026-12-04 14:50 UTC",
+        "url": "https://news.cnyes.com/news/id/6680678",
+        "level": "YELLOW_WATCH",
+        "risk_score": 100,
+        "tags": [
+          "AI產業鏈",
+          "利率政策",
+          "非農就業",
+          "美債殖利率"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "YahooFinance_Watchlist",
+        "title": "S&P 500 Today: NVIDIA Getting Hit By OpenAI Miss, Washington Scrutiny",
+        "summary": "A single report about OpenAI's revenue targets is rattling the market's biggest AI winners, and a Fed statement lands this afternoon with Treasury yields above ",
+        "published": "Fri, 04 Dec 2026 14:20:17 +0000",
+        "url": "https://247wallst.com/investing/2026/12/04/sp-500-today-nvidia-getting-hit-by-openai-miss-washington-scrutiny/?.tsrc=rss",
+        "level": "YELLOW_WATCH",
+        "risk_score": 100,
+        "tags": [
+          "聯準會",
+          "美債殖利率",
+          "殖利率變動",
+          "美股大盤"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "美股開盤／輝達跌逾6%、那斯達克跌1.5%OpenAI營收不如預期，道瓊逆勢上漲",
+        "summary": "",
+        "published": "2026-12-04 15:01 UTC",
+        "url": "https://news.cnyes.com/news/id/6680909",
+        "level": "YELLOW_WATCH",
+        "risk_score": 90,
+        "tags": [
+          "AI產業鏈",
+          "AI龍頭NVDA",
+          "美股盤勢",
+          "美股大盤"
+        ],
+        "hit_tickers": []
+      },
+      {
         "source": "CNBC_TopNews",
         "title": "Trump says he ‘saw nothing criminal’ in Huang’s testimony, wants Congress to wrap hearings",
         "summary": "Nvidia CEO Jensen Huang was grilled by senators about his affair with a suspected Chinese spy whose company is under investigation for possible chip diversion.",
-        "published": "Fri, 04 Dec 2026 14:13:32 GMT",
+        "published": "Fri, 04 Dec 2026 14:55:02 GMT",
         "url": "https://www.cnbc.com/2026/12/04/trump-jensen-huang-nvidia-china.html",
         "level": "YELLOW_WATCH",
         "risk_score": 56,
         "tags": [
           "川普政策",
           "AI龍頭NVDA"
-        ],
-        "hit_tickers": [
-          "SPY"
-        ]
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Exchange-Traded Funds Lower, Equity Futures Mixed Pre-Bell Friday as OpenAI Revenue Concerns Pressure Tech",
-        "summary": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was down 0.3% and the actively tr",
-        "published": "Fri, 04 Dec 2026 14:09:31 +0000",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-lower-equity-140931016.html?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 56,
-        "tags": [
-          "美股大盤",
-          "AI產業鏈"
         ],
         "hit_tickers": [
           "SPY"
@@ -1021,34 +1045,61 @@
         "hit_tickers": []
       },
       {
-        "source": "鉅亨網(us_stock)",
-        "title": "美股一週展望／聯準會料升息1碼明年利率看點陣圖，博通財測檢驗AI需求",
-        "summary": "",
-        "published": "2026-12-04 10:30 UTC",
-        "url": "https://news.cnyes.com/news/id/6680607",
+        "source": "CNBC_TopNews",
+        "title": "S&P 500 falls after Nvidia shares drop, report of lackluster growth at OpenAI: Live updates",
+        "summary": "The S&P 500 fell on Friday as pressure grew on artificial intelligence stocks.",
+        "published": "Fri, 04 Dec 2026 15:11:06 GMT",
+        "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
         "level": "YELLOW_WATCH",
         "risk_score": 54,
         "tags": [
-          "聯準會",
-          "利率政策",
-          "美股盤勢"
+          "美股大盤",
+          "AI龍頭NVDA",
+          "AI產業鏈"
         ],
         "hit_tickers": []
       },
       {
-        "source": "YahooFinance_Watchlist",
-        "title": "Here is What to Know Beyond Why Taiwan Semiconductor Manufacturing Company Ltd. (TSM) is a Trending Stock",
-        "summary": "Zacks.com users have recently been watching TSMC (TSM) quite a bit. Thus, it is worth knowing the facts that could determine the stock's prospects.",
-        "published": "Fri, 04 Dec 2026 13:00:05 +0000",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-taiwan-semiconductor-130005002.html?.tsrc=rss",
+        "source": "鉅亨網(us_stock)",
+        "title": "黃仁勳風波持續延燒！輝達傳延交季報 股價重挫逾7%",
+        "summary": "路透報導，輝達傳將延後向SEC提交10-Q，盤前一度跌逾6%，開盤挫7.19%至139.71美元。 輝達第三季財報已於11月17日公布，SEC規定本季10-Q申報期限為12月4日。 輝達因晶片疑被轉運中國、出口管制及黃仁勳與黃樂關係遭美國國會審視，黃仁勳稱未明知客戶轉運，也未向黃樂提供敏感資訊。",
+        "published": "2026-12-04 14:38 UTC",
+        "url": "https://news.cnyes.com/news/id/6680872",
         "level": "YELLOW_WATCH",
-        "risk_score": 38,
+        "risk_score": 36,
         "tags": [
-          "台積電"
+          "AI龍頭NVDA",
+          "財報動態"
         ],
-        "hit_tickers": [
-          "TSM"
-        ]
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "輝達晶片案燒向盧特尼克！《Axios》引共和黨幕僚：黨內拉他下台聲浪升溫",
+        "summary": "輝達晶片疑違規流入中國案延燒，國會下一步鎖定商務部長盧特尼克應詢。 商務部被指阻撓FBI調查，未配合訪談次長凱斯勒；部方駁斥指控，稱一向與司法部合作。 民主黨擬明年1月介入調查，共和黨內對是否拉盧特尼克下台仍有分歧，美國總統川普則公開稱讚他。",
+        "published": "2026-12-04 14:28 UTC",
+        "url": "https://news.cnyes.com/news/id/6680824",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "川普政策",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "「讓他回去工作！」川普盼黃仁勳聽證落幕 稱未見犯罪情事",
+        "summary": "川普稱看過黃仁勳參院聽證，未見任何犯罪情事，盼國會結束聽證讓他回去工作。 黃仁勳3日赴參院銀行委員會受質詢，焦點是與疑似中國間諜女子婚外情及輝達晶片疑遭轉運至中國。 川普重申黃仁勳「當然」該續任執行長，稱不想失去這位對美國AI與晶片很重要的人。",
+        "published": "2026-12-04 14:21 UTC",
+        "url": "https://news.cnyes.com/news/id/6680830",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "川普政策",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
       },
       {
         "source": "鉅亨網(us_stock)",
@@ -1065,52 +1116,10 @@
         "hit_tickers": []
       },
       {
-        "source": "鉅亨網(us_stock)",
-        "title": "美股震盪也難擋升息！經濟學家估Fed12月與明年3月再出手",
-        "summary": "",
-        "published": "2026-12-04 12:16 UTC",
-        "url": "https://news.cnyes.com/news/id/6680692",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "利率政策",
-          "美股盤勢"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(us_stock)",
-        "title": "押注美股年底融漲行情 選擇權資金鎖定特斯拉、半導體",
-        "summary": "選擇權交易員大舉買進標普500、那指100、半導體與特斯拉買權，押注年底美股反彈與軋空行情。 最大交易為2,660萬美元特斯拉買權，12月31日到期，損益兩平453.30美元，較股價高約6.4%。 Susquehanna稱避險基金槓桿接近五年低點、波動趨緩，投資人改用買權低成本追逐市場曝險。",
-        "published": "2026-12-04 11:30 UTC",
-        "url": "https://news.cnyes.com/news/id/6680337",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "美股盤勢",
-          "美股大盤"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(us_stock)",
-        "title": "川普親赴動土！台積電2650億美元美國布局再推進 下一站瞄準德州",
-        "summary": "川普將出席台積電亞利桑那州鳳凰城園區第五期擴建動土典禮，凸顯美國推動先進半導體製造回流。 台積電美國總投資增至2,650億美元，亞利桑那州布局將涵蓋12座晶圓與先進封裝設施、1座研發中心。 台積電也評估擴張至德州，並與馬斯克談Terafab；魏哲家證實雙方正討論。",
-        "published": "2026-12-04 11:13 UTC",
-        "url": "https://news.cnyes.com/news/id/6680687",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "川普政策",
-          "台積電"
-        ],
-        "hit_tickers": []
-      },
-      {
         "source": "CNBC_TopNews",
-        "title": "Jobs market hits the brakes with 6,000 drop in November, clouding the picture for the Fed",
+        "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
         "summary": "Nonfarm payrolls were expected to grow by 86,000 in November while the unemployment rate held at 4.1%, according to the Dow Jones consensus.",
-        "published": "Fri, 04 Dec 2026 14:14:58 GMT",
+        "published": "Fri, 04 Dec 2026 15:20:00 GMT",
         "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
@@ -1133,25 +1142,11 @@
           "科技權值AAPL"
         ],
         "hit_tickers": []
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Apple and Nvidia Can't Make Their Chips Without This Foundry Company. Here's Why Its Stock Could Soar.",
-        "summary": "Nvidia and Apple are chasing AI in very different ways, but both depend on the same chip manufacturer, and its growth numbers are accelerating.",
-        "published": "Fri, 04 Dec 2026 12:55:02 +0000",
-        "url": "https://www.fool.com/investing/2026/12/04/apple-and-nvidia-can-t-make-their-chips-without-this-foundry-company-here-s-why-its-stock-could-soar/?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "AI龍頭NVDA",
-          "科技權值AAPL"
-        ],
-        "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-04 22:17:24",
+    "updated_at": "2026-12-04 23:20:27",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 3,
@@ -1165,16 +1160,16 @@
         "symbol": "VTI",
         "label": "美股全市場核心",
         "role": "CORE",
-        "price": 364.87,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 373.19,
+        "price": 361.86,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 373.09,
         "weekly_mtf_ok": false,
-        "avwap60": 369.3,
+        "avwap60": 369.21,
         "above_avwap60": false,
-        "atr14": 7.5,
-        "atr_pct": 2.06,
-        "chandelier_stop_2_5x": 355.49,
-        "stop_distance_pct": -2.57,
+        "atr14": 7.4,
+        "atr_pct": 2.04,
+        "chandelier_stop_2_5x": 355.76,
+        "stop_distance_pct": -1.69,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
       },
@@ -1182,16 +1177,16 @@
         "symbol": "DIA",
         "label": "道瓊藍籌核心",
         "role": "CORE",
-        "price": 511.73,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 521.24,
+        "price": 512.09,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 521.1,
         "weekly_mtf_ok": false,
-        "avwap60": 515.01,
+        "avwap60": 514.86,
         "above_avwap60": false,
-        "atr14": 8.84,
-        "atr_pct": 1.73,
-        "chandelier_stop_2_5x": 502.35,
-        "stop_distance_pct": -1.83,
+        "atr14": 8.67,
+        "atr_pct": 1.69,
+        "chandelier_stop_2_5x": 502.76,
+        "stop_distance_pct": -1.82,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
       },
@@ -1199,15 +1194,15 @@
         "symbol": "GLD",
         "label": "黃金避險穩定器",
         "role": "CORE",
-        "price": 342.82,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 379.6,
+        "price": 341.3,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 379.29,
         "weekly_mtf_ok": false,
-        "avwap60": 366.73,
+        "avwap60": 366.04,
         "above_avwap60": false,
-        "atr14": 8.15,
+        "atr14": 8.12,
         "atr_pct": 2.38,
-        "chandelier_stop_2_5x": 337.68,
+        "chandelier_stop_2_5x": 336.18,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
@@ -1216,15 +1211,15 @@
         "symbol": "SGOV",
         "label": "短債現金盾",
         "role": "CORE",
-        "price": 100.44,
-        "price_source": "統一金贏島即時 (20261203)",
+        "price": 100.47,
+        "price_source": "統一金贏島即時 (20261204)",
         "ma100_20w": 100.57,
         "weekly_mtf_ok": false,
         "avwap60": 100.56,
         "above_avwap60": false,
         "atr14": 0.04,
         "atr_pct": 0.04,
-        "chandelier_stop_2_5x": 98.93,
+        "chandelier_stop_2_5x": 98.96,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
@@ -1233,16 +1228,16 @@
         "symbol": "GOOGL",
         "label": "Alphabet 持股",
         "role": "SATELLITE",
-        "price": 291.71,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 328.78,
+        "price": 287.65,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 327.95,
         "weekly_mtf_ok": false,
-        "avwap60": 310.73,
+        "avwap60": 310.42,
         "above_avwap60": false,
-        "atr14": 12.13,
-        "atr_pct": 4.16,
-        "chandelier_stop_2_5x": 269.66,
-        "stop_distance_pct": -7.56,
+        "atr14": 11.95,
+        "atr_pct": 4.15,
+        "chandelier_stop_2_5x": 270.11,
+        "stop_distance_pct": -6.1,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
       },
@@ -1250,16 +1245,16 @@
         "symbol": "ITA",
         "label": "美國軍工防禦",
         "role": "SATELLITE",
-        "price": 73.74,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 73.87,
+        "price": 73.92,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 73.82,
         "weekly_mtf_ok": false,
-        "avwap60": 70.08,
+        "avwap60": 70.04,
         "above_avwap60": true,
-        "atr14": 1.69,
-        "atr_pct": 2.29,
-        "chandelier_stop_2_5x": 69.52,
-        "stop_distance_pct": -5.73,
+        "atr14": 1.63,
+        "atr_pct": 2.2,
+        "chandelier_stop_2_5x": 69.85,
+        "stop_distance_pct": -5.51,
         "verdict": "WATCH_PULLBACK",
         "verdict_zh": "🟡 兩項達標（觀察拉回）"
       },
@@ -1267,16 +1262,16 @@
         "symbol": "PGR",
         "label": "前進保險防禦",
         "role": "SATELLITE",
-        "price": 228.37,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 219.37,
+        "price": 233.21,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 219.65,
         "weekly_mtf_ok": true,
-        "avwap60": 221.06,
+        "avwap60": 221.11,
         "above_avwap60": true,
-        "atr14": 5.23,
-        "atr_pct": 2.29,
-        "chandelier_stop_2_5x": 224.94,
-        "stop_distance_pct": -1.5,
+        "atr14": 5.37,
+        "atr_pct": 2.3,
+        "chandelier_stop_2_5x": 225.71,
+        "stop_distance_pct": -3.22,
         "verdict": "ALL_3_PASS",
         "verdict_zh": "🏆 三劍共振（可布局/續抱）"
       },
@@ -1284,15 +1279,15 @@
         "symbol": "NVDA",
         "label": "AI 算力龍頭",
         "role": "SATELLITE",
-        "price": 150.57,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 205.9,
+        "price": 138.97,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 205.17,
         "weekly_mtf_ok": false,
-        "avwap60": 181.19,
+        "avwap60": 180.46,
         "above_avwap60": false,
-        "atr14": 12.85,
-        "atr_pct": 8.53,
-        "chandelier_stop_2_5x": 148.31,
+        "atr14": 12.95,
+        "atr_pct": 9.32,
+        "chandelier_stop_2_5x": 136.89,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
@@ -1301,16 +1296,16 @@
         "symbol": "TSM",
         "label": "台積電 ADR",
         "role": "SATELLITE",
-        "price": 376.05,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 414.85,
+        "price": 360.51,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 414.26,
         "weekly_mtf_ok": false,
-        "avwap60": 402.54,
+        "avwap60": 402.1,
         "above_avwap60": false,
-        "atr14": 22.76,
-        "atr_pct": 6.05,
-        "chandelier_stop_2_5x": 356.46,
-        "stop_distance_pct": -5.21,
+        "atr14": 22.84,
+        "atr_pct": 6.34,
+        "chandelier_stop_2_5x": 355.1,
+        "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
       },
@@ -1318,16 +1313,16 @@
         "symbol": "LLY",
         "label": "禮來生技防禦",
         "role": "SATELLITE",
-        "price": 1390.95,
-        "price_source": "統一金贏島即時 (20261203)",
-        "ma100_20w": 1241.03,
+        "price": 1410.47,
+        "price_source": "統一金贏島即時 (20261204)",
+        "ma100_20w": 1243.57,
         "weekly_mtf_ok": true,
-        "avwap60": 1299.52,
+        "avwap60": 1301.99,
         "above_avwap60": true,
-        "atr14": 38.99,
+        "atr14": 39.43,
         "atr_pct": 2.8,
-        "chandelier_stop_2_5x": 1346.03,
-        "stop_distance_pct": -3.23,
+        "chandelier_stop_2_5x": 1344.92,
+        "stop_distance_pct": -4.65,
         "verdict": "ALL_3_PASS",
         "verdict_zh": "🏆 三劍共振（可布局/續抱）"
       },
