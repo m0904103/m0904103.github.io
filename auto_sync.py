@@ -671,6 +671,9 @@ def sync_once():
 
             stock_obj["close"] = final_price
             stock_obj["price"] = final_price
+            stock_obj["open"] = round(day_open, 2)
+            stock_obj["high"] = round(max(day_high, final_price), 2)
+            stock_obj["low"] = round(min(day_low, final_price), 2)
             stock_obj["price_source"] = price_source
             stock_obj["ma60"] = ma60
             stock_obj["change"] = change

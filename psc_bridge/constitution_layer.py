@@ -91,8 +91,8 @@ def audit_signal(stock: Dict[str, Any], market_vix: float = 20.0) -> Constitutio
 
     is_buy_like = orig_sig.lower() in ("strong buy", "buy", "強力買進", "買進")
 
-    # 顏老師憲法 Y1：未站上 60 日季線，絕不准 Strong Buy / Buy
-    if is_buy_like and ARTICLES["Y1_REQUIRE_ABOVE_MA60_FOR_BUY"]:
+    # 顏老師憲法 Y1：未站上 60 日季線，絕不准 Strong Buy / Buy（SGOV/SHV 短債因除息貼息豁免）
+    if is_buy_like and ARTICLES["Y1_REQUIRE_ABOVE_MA60_FOR_BUY"] and symbol not in {"SGOV", "SHV"}:
         if price > 0 and ma60 > 0 and price < ma60:
             vetoes.append(f"[Y1-顏老師季線憲法] 現價 {price:.2f} < 季線 {ma60:.2f}，強制駁回買進")
             enforced = "Hold (憲法駁回:破季線)"
@@ -123,7 +123,7 @@ def audit_signal(stock: Dict[str, Any], market_vix: float = 20.0) -> Constitutio
 
     # 顏老師 × 阿村伯第 12 柱憲法 Y8：破季線當日急漲 >= 8.5% 漲停第一根，嚴禁追高
     chg_pct = float(stock.get("change_pct") or 0.0)
-    if is_buy_like and ARTICLES["Y8_FORBID_CHASE_LIMIT_UP_BELOW_MA60"]:
+    if is_buy_like and ARTICLES["Y8_FORBID_CHASE_LIMIT_UP_BELOW_MA60"] and symbol not in {"SGOV", "SHV"}:
         if price > 0 and ma60 > 0 and price < ma60 and chg_pct >= 8.5:
             vetoes.append(f"[Y8-禁追漲停第一根] 破季線反彈單日急漲 +{chg_pct:.1f}%，等拉回 Day-2/KD金叉再零股接")
             enforced = "Hold (憲法駁回:禁追破季線漲停)"

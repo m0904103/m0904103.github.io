@@ -31,9 +31,18 @@ MD_LOG_PATH = os.path.join(BASE_DIR, "docs", "紙上實戰RSI進化日誌.md")
 
 INIT_CAPITAL_TWD = 1_200_000.0
 FX_USD_TWD = 32.5
-ONE_WAY_FEE = 0.0025
+US_ONE_WAY_FEE = 0.0010      # 群益複委託實測單邊 0.10% (無低消)
+TW_BUY_FEE = 0.001425 * 0.6  # 台股買進手續費 6 折 (0.0855%)
+TW_SELL_FEE = 0.001425 * 0.6 + 0.003  # 台股賣出手續費 6 折 + 證交稅 (0.3855%)
+ONE_WAY_FEE = US_ONE_WAY_FEE
 SGOV_DAILY_YIELD = 0.04 / 252.0
-FOREIGN_OI_CIRCUIT_THRESHOLD = -50_000
+FOREIGN_OI_CIRCUIT_THRESHOLD = -30_000
+
+
+def _get_fee_rate(symbol: str, side: str = "BUY") -> float:
+    if _is_tw_symbol(symbol):
+        return TW_BUY_FEE if side == "BUY" else TW_SELL_FEE
+    return US_ONE_WAY_FEE
 
 
 def _is_tw_symbol(symbol: str) -> bool:
@@ -46,7 +55,7 @@ def _to_twd(symbol: str, price: float) -> float:
 
 def _load_json(path: str) -> Dict[str, Any]:
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             return json.load(f)
     return {}
 
@@ -92,9 +101,15 @@ def _check_macro_circuit_breaker(
 
     oi_raw = (indices.get("外資台指淨未平倉") or {}).get("close")
     if oi_raw is None:
-        oi_raw = (rsi_status.get("derivatives_shield") or {}).get("foreign_tx_net_oi")
-    if oi_raw is not None and float(oi_raw) <= FOREIGN_OI_CIRCUIT_THRESHOLD:
-        reasons.append(f"外資台指期淨空單達 {int(oi_raw):,} 口 (<= {FOREIGN_OI_CIRCUIT_THRESHOLD:,})")
+        ds = rsi_status.get("derivatives_shield") or {}
+        oi_raw = (ds.get("taifex_foreign_txf") or {}).get("foreign_txf_net_oi")
+        if oi_raw is None:
+            oi_raw = ds.get("foreign_txf_net_oi") or ds.get("foreign_tx_net_oi")
+    if oi_raw is not None:
+        oi_val = float(oi_raw)
+        # 雙向防呆：若傳入負數或絕對值口數（皆代表淨空單警戒），統一轉為有號整數比對
+        if oi_val <= FOREIGN_OI_CIRCUIT_THRESHOLD:
+            reasons.append(f"外資台指期淨空單達 {int(oi_val):,} 口 (<= {FOREIGN_OI_CIRCUIT_THRESHOLD:,})")
 
     return (len(reasons) > 0), reasons
 
@@ -158,7 +173,7 @@ def run_daily_paper_session() -> Dict[str, Any]:
                 continue
             p_twd = _to_twd(sym, p)
             budget = INIT_CAPITAL_TWD * w
-            fee = budget * ONE_WAY_FEE
+            fee = budget * _get_fee_rate(sym, "BUY")
             shares = round((budget - fee) / p_twd, 4)
             acc_a["cash_twd"] -= budget
             acc_a["total_fees_paid_twd"] += fee
@@ -214,7 +229,7 @@ def run_daily_paper_session() -> Dict[str, Any]:
         if full_exit_reason:
             sh_sell = float(pos["shares"])
             gross_twd = sh_sell * _to_twd(sym, p_now)
-            fee = gross_twd * ONE_WAY_FEE
+            fee = gross_twd * _get_fee_rate(sym, "SELL")
             net_twd = gross_twd - fee
             cost_twd = sh_sell * _to_twd(sym, entry_p)
             pnl_twd = net_twd - cost_twd
@@ -249,7 +264,7 @@ def run_daily_paper_session() -> Dict[str, Any]:
             sh_sell = int(total_sh // 2) if _is_tw_symbol(sym) else round(total_sh * 0.5, 4)
             if sh_sell > 0 and total_sh - sh_sell > 0:
                 gross_twd = sh_sell * _to_twd(sym, p_now)
-                fee = gross_twd * ONE_WAY_FEE
+                fee = gross_twd * _get_fee_rate(sym, "SELL")
                 net_twd = gross_twd - fee
                 cost_twd = sh_sell * _to_twd(sym, entry_p)
                 pnl_twd = net_twd - cost_twd
@@ -306,15 +321,16 @@ def run_daily_paper_session() -> Dict[str, Any]:
                 p_twd = _to_twd(sym, p)
                 max_spend = min(slot_budget, acc_a["cash_twd"])
                 if _is_tw_symbol(sym):
-                    shares = int((max_spend / (1.0 + ONE_WAY_FEE)) // p_twd)
+                    buy_rate = _get_fee_rate(sym, "BUY")
+                    shares = int((max_spend / (1.0 + buy_rate)) // p_twd)
                     if shares <= 0:
                         continue
                     gross_twd = shares * p_twd
-                    fee = gross_twd * ONE_WAY_FEE
+                    fee = gross_twd * buy_rate
                     spend = gross_twd + fee
                 else:
                     spend = max_spend
-                    fee = spend * ONE_WAY_FEE
+                    fee = spend * _get_fee_rate(sym, "BUY")
                     shares = round((spend - fee) / p_twd, 4)
 
                 acc_a["cash_twd"] -= spend

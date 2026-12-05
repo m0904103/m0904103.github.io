@@ -35,7 +35,7 @@ CORE_AND_SATELLITE_WATCHLIST = [
     ("DIA", "道瓊藍籌核心", "CORE"),
     ("GLD", "黃金避險穩定器", "CORE"),
     ("SGOV", "短債現金盾", "CORE"),
-    ("GOOGL", "Alphabet 持股", "SATELLITE"),
+    ("GOOGL", "Alphabet (已出清觀察)", "SATELLITE"),
     ("ITA", "美國軍工防禦", "SATELLITE"),
     ("PGR", "前進保險防禦", "SATELLITE"),
     ("NVDA", "AI 算力龍頭", "SATELLITE"),

@@ -98,7 +98,6 @@ def log_intraday_and_get_deltas(quotes, now_str):
     return deltas
 
 CORE_HOLDINGS = {
-    'GOOGL': {'psc': 'GOOGL.US', 'name': '谷歌-A (持股5股)', 'cost': 299.142, 'stop': 291.50, 'target': 315.00},
     'VTI':   {'psc': 'VTI.US',   'name': 'VTI 全美股 (15股)', 'cost': 379.00,  'stop': 0.0,    'target': 0.0},
     'DIA':   {'psc': 'DIA.US',   'name': 'DIA 道瓊 (5股)',    'cost': 524.00,  'stop': 0.0,    'target': 0.0},
     '00406A.TW': {'psc': '00406A.TW', 'name': '主動中信台灣收益 (7張)', 'cost': 8.34, 'stop': 0.0, 'target': 0.0},
@@ -221,6 +220,10 @@ def sync_all_260_and_report(push_tg=False):
             chg = round(((p - pre) / pre * 100), 2) if pre > 0 else s.get('change', 0)
             s['price'] = p
             s['close'] = p
+            if s.get('high') is not None:
+                s['high'] = round(max(float(s['high']), p), 2)
+            if s.get('low') is not None:
+                s['low'] = round(min(float(s['low']), p), 2)
             s['change'] = chg
             s['price_source'] = f"統一金贏島即時 ({q['date']})"
             in_v = q['in_size']
