@@ -1,6 +1,6 @@
 {
   "engine": "Gen 31 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-06 21:20:34",
+  "updated_at": "2026-12-07 02:07:38",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -19,7 +19,7 @@
     "vix_defensive_trigger": 25.0
   },
   "snapshot": {
-    "trade_date": "2026-12-06",
+    "trade_date": "2026-12-07",
     "total_snapshotted": 267,
     "constitution_buy_passed": 3,
     "passed_buys": [
@@ -49,15 +49,15 @@
     "sample_vetoes": []
   },
   "evaluation": {
-    "newly_evaluated_5d": 0,
+    "newly_evaluated_5d": 267,
     "newly_evaluated_20d": 0,
-    "total_ledger_rows": 2919,
-    "total_tracked_days": 11,
-    "total_evaluated_5d": 1050,
+    "total_ledger_rows": 3186,
+    "total_tracked_days": 12,
+    "total_evaluated_5d": 1317,
     "total_evaluated_20d": 0,
-    "passed_buy_trades_5d": 6,
+    "passed_buy_trades_5d": 9,
     "passed_buy_winrate_5d": 33.3,
-    "passed_buy_avg_ret_5d": -0.01,
+    "passed_buy_avg_ret_5d": -0.05,
     "vetoed_trades_5d": 0,
     "vetoed_avg_ret_5d": 0.0
   },
@@ -65,21 +65,21 @@
     "mode": "PROPOSAL_READY",
     "candidate_gen": 32,
     "baseline_oos": {
-      "trades": 25,
-      "win_rate": 48.0,
-      "avg_ret": -0.22,
+      "trades": 36,
+      "win_rate": 52.78,
+      "avg_ret": -0.16,
       "max_drawdown": 4.17
     },
     "candidate_oos": {
-      "trades": 15,
-      "win_rate": 66.67,
-      "avg_ret": 1.1,
+      "trades": 19,
+      "win_rate": 78.95,
+      "avg_ret": 1.3,
       "max_drawdown": 3.18
     },
-    "message": "發現更優候選世代 Gen 32 (OOS 勝率 48.0% -> 66.67%)，已通過憲法審計，待司令官核准！"
+    "message": "發現更優候選世代 Gen 32 (OOS 勝率 52.78% -> 78.95%)，已通過憲法審計，待司令官核准！"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-06 21:20:22",
+    "updated_at": "2026-12-07 02:06:56",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -309,9 +309,9 @@
       ]
     },
     "factor_mutual_information_5d": {
-      "score_mi": 0.0427,
-      "rsi14_mi": 0.0271,
-      "bias_ma60_mi": 0.157
+      "score_mi": 0.0349,
+      "rsi14_mi": 0.0172,
+      "bias_ma60_mi": 0.1388
     }
   },
   "financial_audit": {
@@ -627,7 +627,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-06 21:20:24",
+    "updated_at": "2026-12-07 02:07:04",
     "macro_stress_score": 66.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -657,8 +657,8 @@
       "usdtwd": {
         "ticker": "TWD=X",
         "price": 33.039,
-        "chg_1d_pct": 0.23,
-        "chg_5d_pct": 0.37,
+        "chg_1d_pct": 0.37,
+        "chg_5d_pct": 0.16,
         "chg_20d_pct": 0.93,
         "label": "美元兌新台幣 (USD/TWD)"
       },
@@ -699,7 +699,7 @@
       "usdtwd": 33.039,
       "big_mac_implied_ppp": 13.18,
       "twd_ppp_undervaluation_pct": 60.1,
-      "usdtwd_5d_chg_pct": 0.37,
+      "usdtwd_5d_chg_pct": 0.16,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
@@ -826,7 +826,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-06 21:20:26",
+    "updated_at": "2026-12-07 02:07:09",
     "liquidity_stress_score": 82.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -862,7 +862,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-06 21:20:34",
+    "updated_at": "2026-12-07 02:07:38",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -880,8 +880,8 @@
     "classifier_confusion_matrix": {
       "tp": 0,
       "fp": 0,
-      "fn": 809,
-      "tn": 241,
+      "fn": 969,
+      "tn": 348,
       "precision_pct": 0.0,
       "recall_pct": 0.0,
       "f1_score": 0.0
@@ -908,7 +908,7 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-06 21:20:30",
+    "generated_at": "2026-12-07 02:07:15",
     "sources_status": {
       "total_fetched": 69,
       "unique_articles": 62,
@@ -918,23 +918,22 @@
     "news_regime": "YELLOW_CAUTION",
     "summary_counts": {
       "red_nuke_alerts": 1,
-      "yellow_watch": 19,
-      "noise_filtered_out": 42
+      "yellow_watch": 17,
+      "noise_filtered_out": 44
     },
     "red_nuke_top": [
       {
-        "source": "鉅亨網(headline)",
-        "title": "AI威脅比特幣安全？Anthropic研究引爆加密貨幣恐慌、比特幣5天暴跌逾25%",
-        "summary": "Anthropic公布4篇密碼學研究，稱Claude在格密碼學找到新量子演算法，市場憂AI助攻破解現行加密。 NSA 12月2日籲加速轉向後量子密碼學，OpenAI、Google、微軟等8家科技業者聯合聲明響應。 比特幣5天跌25.64%；13個沉寂近17年的地址同日活躍，轉出約1100枚。",
-        "published": "2026-12-06 06:10 UTC",
-        "url": "https://news.cnyes.com/news/id/6681737",
+        "source": "GoogleNews_MacroRisk",
+        "title": "‘The Mother Of All Financial Crises’—$41 Trillion Fed ‘Error’ Predicted To Trigger Massive 2027 Gold And Bitcoin Price Crash - Forbes",
+        "summary": "‘The Mother Of All Financial Crises’—$41 Trillion Fed ‘Error’ Predicted To Trigger Massive 2027 Gold And Bitcoin Price Crash Forbes",
+        "published": "Thu, 03 Dec 2026 01:18:13 GMT",
+        "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPd09TSlVieUxMZEV3ZFJ2VUY3R0txU2FZVHVmdVZNQ1owbEM0WkR6RjFibG45RVBlTHUzZjJWTnZCcGdORlhSWkRjTWZxMWdwVjZnTjBlR1g5U0RXTzk3R3daWXYtUzdkR1FjYmE5Z0M3dlRvSk1ENDhWZUIyXzRjWHU5UW1XOTIzck1SMkNXNTVMNVhMcFdNckR2NER5eTItV2FIb0tUR09sTHJRNnlNNkJIWElkTXBHOExfRF96LVlBOEZ2d3dTR05IcEJfWmtPWjIxdjcwTS1IYS1tTVptY21Nd3JMdHlnblpyMTNTN0t4NVhqbHhwSl82dmxxMU9CdUdvQi1R?oc=5",
         "level": "RED_NUKE",
-        "risk_score": 99,
+        "risk_score": 81,
         "tags": [
-          "重挫警報",
-          "追蹤GOOGL",
-          "AI產業鏈",
-          "持股GOOGL"
+          "市場崩盤",
+          "聯準會",
+          "黃金動態"
         ],
         "hit_tickers": []
       }
@@ -973,6 +972,22 @@
         "hit_tickers": []
       },
       {
+        "source": "鉅亨網(headline)",
+        "title": "「美國面臨的是通縮」 川普要求大幅降息：高利率致房市「死寂」 Fed難辭其咎",
+        "summary": "川普在Truth Social施壓Fed，要求大幅降息，稱美國利率過高，應降低借貸成本以協助管理債務。 他主張美國目前是「通縮」而非「通膨」，並表示省下資金應用於償還債務，稱「聯準會必須迅速行動」。 川普並指Fed政策讓美國房市陷入「死寂」，警告其他產業恐跟進；相關發言受加密貨幣及風險資產關注。",
+        "published": "2026-12-06 16:00 UTC",
+        "url": "https://news.cnyes.com/news/id/6682124",
+        "level": "YELLOW_WATCH",
+        "risk_score": 72,
+        "tags": [
+          "聯準會",
+          "利率政策",
+          "川普政策",
+          "通膨數據"
+        ],
+        "hit_tickers": []
+      },
+      {
         "source": "鉅亨網(us_stock)",
         "title": "買比特幣想分散風險？彭博專欄：你可能只是繞路押注AI",
         "summary": "Levin稱比特幣周四跌至兩年低點，AI與量子運算威脅加密安全的擔憂，也動搖「數位黃金」定位。 他指出比特幣近年常與那斯達克100、科技股同跌共漲，今年更是股票跌時跟跌、反彈卻落後。 依其數據，比特幣三年漲31%、標普500漲68%，波動率逾兩倍，納入組合未必提升風險調整報酬。",
@@ -998,21 +1013,6 @@
         "tags": [
           "追蹤GOOGL",
           "科技權值AAPL",
-          "持股GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Constellation’s Google Deal Is Large. The First Added Power Is Still Years Away",
-        "summary": "Our list of the 10 Most Popular Utility Stocks Among Hedge Funds Heading into 2027 ranks Constellation Energy Corporation (NASDAQ:CEG) sixth. Meeting new electr",
-        "published": "Sun, 06 Dec 2026 00:45:10 +0000",
-        "url": "https://finance.yahoo.com/energy/articles/constellation-google-deal-large-first-004510213.html?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 54,
-        "tags": [
-          "那斯達克",
-          "追蹤GOOGL",
           "持股GOOGL"
         ],
         "hit_tickers": []
@@ -1049,6 +1049,20 @@
       },
       {
         "source": "鉅亨網(us_stock)",
+        "title": "本週操盤筆記：Fed升息在即、澳紐瑞加利率決議、中國出口與CPI",
+        "summary": "Fed本週料升息1碼至4%~4.25%，並發布最新經濟預測與點陣圖。 中國週二公布11月貿易數據、週三公布CPI/PPI；市場關注通縮壓力與內需。 澳洲、紐西蘭、加拿大、瑞士央行將決議利率，日本則有GDP終值、家庭支出與PPI。",
+        "published": "2026-12-06 13:50 UTC",
+        "url": "https://news.cnyes.com/news/id/6681400",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "CPI通膨",
+          "利率政策"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
         "title": "「我一個字也不信」！共和黨重砲質詢黃仁勳 川普力挺遇考驗",
         "summary": "共和黨參議員在聽證會重砲質詢黃仁勳晶片走私與國安疑慮，瑞克茲直言「你說的話，我一個字也不信」。 班克斯、甘迺迪等人要求黃仁勳再度作證；參院也擬傳喚輝達董事會成員，調查恐難迅速收尾。 川普力挺黃仁勳但國會仍擴大追問，白宮持股、捐款與利益衝突也成焦點。",
         "published": "2026-12-05 12:30 UTC",
@@ -1062,65 +1076,51 @@
         "hit_tickers": []
       },
       {
-        "source": "鉅亨網(us_stock)",
-        "title": "Google、Mozilla將淘汰P-256加密標準！NSA警告AI威脅加劇",
-        "summary": "Google明年3月15日起，Chrome將對採用P-256憑證的網站顯示整頁警告。 Mozilla也將逐步替換依賴P-256的數位憑證與瀏覽器元件，時程未定。 NSA警告AI新興威脅恐危及現有加密，業界加速轉向後量子密碼學。",
-        "published": "2026-12-05 10:10 UTC",
-        "url": "https://news.cnyes.com/news/id/6681489",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "追蹤GOOGL",
-          "持股GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(headline)",
-        "title": "台股進入類股分化期 法人：聚焦FOMC、美CPI風向二大變數",
-        "summary": "",
-        "published": "2026-12-06 05:22 UTC",
-        "url": "https://news.cnyes.com/news/id/6680915",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "FOMC會議",
-          "CPI通膨"
-        ],
-        "hit_tickers": []
-      },
-      {
         "source": "YahooFinance_Watchlist",
-        "title": "Lam Research Is Down 11% in a Month. TSMC’s CEO Tells Customers “I Don’t Have Any More Wafers to Share”",
-        "summary": "Key TakeawaysLam Research fell 11% in the past month as election worries, China curbs and a report on OpenAI’s stalled revenue hit chip stocks, dragging Applied",
-        "published": "Sat, 05 Dec 2026 19:06:32 +0000",
-        "url": "https://www.tikr.com/blog/lam-research-is-down-11-in-a-month-tsmcs-ceo-tells-customers-i-dont-have-any-more-wafers-to-share?ref=yahoofinance&tlnk=yf-261205-5262w2j5&.tsrc=rss",
+        "title": "Follow the Smart Money: Billionaire Investor George Soros Was Recently Buying These 4 AI Stocks",
+        "summary": "Soros was buying shares of Intel, TSMC, Alphabet, and Meta Platforms in Q3.",
+        "published": "Sun, 06 Dec 2026 12:40:02 +0000",
+        "url": "https://www.fool.com/investing/2026/12/06/follow-the-smart-money-billionaire-investor-george-soros-was-recently-buying-these-4-ai-stocks/?.tsrc=rss",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
           "台積電",
-          "AI產業鏈"
+          "追蹤GOOGL"
         ],
         "hit_tickers": []
       },
       {
-        "source": "YahooFinance_Watchlist",
-        "title": "TSMC Is Down 26% From Its October High, but C.C. Wei Doesn’t Have “Any More Wafers to Share”",
-        "summary": "Key TakeawaysTSMC stock is down 26% from its Oct. 5 high in an AI chip selloff that also dragged down Nvidia.",
-        "published": "Sat, 05 Dec 2026 15:36:33 +0000",
-        "url": "https://www.tikr.com/blog/tsmc-is-down-26-from-its-october-high-but-c-c-wei-doesnt-have-any-more-wafers-to-share?ref=yahoofinance&tlnk=yf-261205-hqfg3gwh&.tsrc=rss",
+        "source": "GoogleNews_MacroRisk",
+        "title": "Gold rose during four of the last five Fed hiking cycles. Here’s what investors are missing - Fortune",
+        "summary": "Gold rose during four of the last five Fed hiking cycles. Here’s what investors are missing Fortune",
+        "published": "Fri, 04 Dec 2026 10:45:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbW1rekZseUozVGR6cVNJWW5kbXYxaDROVmNNY3BqVEhnTTRHTWRIdHg4YjZEUHhBU3NKQ2ZuMG5UUWMwOWNaU1Q3NHpXb2RjMGUwWVpUZm5PMjU3Z3A2MnItMlZySWcxRjlxZWtKVnpZWnF5MGl3T0RrU0VGZHpHVQ?oc=5",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "AI龍頭NVDA",
-          "台積電"
+          "聯準會",
+          "黃金動態"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "GoogleNews_MacroRisk",
+        "title": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains - Yahoo Finance",
+        "summary": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains Yahoo Finance",
+        "published": "Fri, 04 Dec 2026 09:50:07 GMT",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQjNka25IcFQ0VG9fX0ZOMkhmVXdFbVNxSk9Ma09vNzA0VUx5dkpseVNySWxWNldGWmJzcF9HSFFHSzdBTXItV1Bqd09QaVc5dVU4akxvdW9xZnFDSElPak1sQmlKRlRkZGhaT2NkcDJwczJLOWNhQXZDd05ObjVEY2tqR1hOVnpJLWI0MTFDN0JZNk1GY0FJ?oc=5",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "聯準會",
+          "黃金動態"
         ],
         "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-06 21:20:34",
+    "updated_at": "2026-12-07 02:07:38",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 3,
@@ -1387,5 +1387,5 @@
       }
     ]
   },
-  "pending_commander_approvals": 26
+  "pending_commander_approvals": 27
 }
