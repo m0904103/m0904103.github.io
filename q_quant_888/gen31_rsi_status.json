@@ -1,6 +1,6 @@
 {
-  "engine": "Gen 31 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-09 15:32:58",
+  "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
+  "updated_at": "2026-12-09 16:25:25",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -8,14 +8,14 @@
     "immutable": true
   },
   "live_vix": 21.83,
-  "active_gen": 31,
+  "active_gen": 32,
   "active_params": {
     "score_threshold_strong_buy": 80.0,
-    "score_threshold_buy": 65.0,
-    "max_bias_ma60_pct": 15.0,
+    "score_threshold_buy": 75.0,
+    "max_bias_ma60_pct": 14.0,
     "min_rs_20d_pct": 0.0,
     "rsi_entry_low": 42.0,
-    "rsi_entry_high": 68.0,
+    "rsi_entry_high": 64.0,
     "vix_defensive_trigger": 25.0
   },
   "snapshot": {
@@ -62,24 +62,17 @@
     "vetoed_avg_ret_5d": 0.07
   },
   "evolution": {
-    "mode": "PROPOSAL_READY",
-    "candidate_gen": 32,
+    "mode": "ACTIVE_GEN_OPTIMAL",
     "baseline_oos": {
-      "trades": 47,
-      "win_rate": 63.83,
-      "avg_ret": 0.25,
-      "max_drawdown": 4.17
-    },
-    "candidate_oos": {
       "trades": 29,
       "win_rate": 79.31,
       "avg_ret": 1.02,
       "max_drawdown": 1.56
     },
-    "message": "發現更優候選世代 Gen 32 (OOS 勝率 63.83% -> 79.31%)，已通過憲法審計，待司令官核准！"
+    "message": "已完成影子遞迴掃描，現行 Gen 32 仍為 OOS 最優解，維持現行參數不變。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-09 15:32:03",
+    "updated_at": "2026-12-09 16:24:45",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -627,14 +620,14 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-09 15:32:08",
+    "updated_at": "2026-12-09 16:24:49",
     "macro_stress_score": 66.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
     "action_note": "停滯性通膨與關稅摩擦警戒！維持 55%~70% 高現金水位，避開高關稅轉口股與高本益比 AI 股。",
     "stress_drivers": [
       "美債10Y殖利率飆至 5.00% (>4.75% 財政赤字殺估值紅線)",
-      "WTI原油走揚 $82.43 (20日 -5.1%) — 需防能源通膨反撲",
+      "WTI原油走揚 $82.71 (20日 -4.8%) — 需防能源通膨反撲",
       "VIX=21.83 處於震盪防禦區"
     ],
     "live_telemetry": {
@@ -648,31 +641,31 @@
       },
       "dxy": {
         "ticker": "DX-Y.NYB",
-        "price": 104.822,
-        "chg_1d_pct": 0.08,
-        "chg_5d_pct": -0.02,
-        "chg_20d_pct": 3.12,
+        "price": 104.778,
+        "chg_1d_pct": 0.04,
+        "chg_5d_pct": -0.06,
+        "chg_20d_pct": 3.08,
         "label": "美元指數 (DXY)"
       },
       "usdtwd": {
         "ticker": "TWD=X",
-        "price": 33.018,
-        "chg_1d_pct": 0.16,
-        "chg_5d_pct": 0.36,
-        "chg_20d_pct": 0.79,
+        "price": 33.031,
+        "chg_1d_pct": 0.2,
+        "chg_5d_pct": 0.4,
+        "chg_20d_pct": 0.83,
         "label": "美元兌新台幣 (USD/TWD)"
       },
       "wti_oil": {
         "ticker": "CL=F",
-        "price": 82.43,
-        "chg_1d_pct": 0.17,
-        "chg_5d_pct": -5.24,
-        "chg_20d_pct": -5.09,
+        "price": 82.71,
+        "chg_1d_pct": 0.51,
+        "chg_5d_pct": -4.92,
+        "chg_20d_pct": -4.77,
         "label": "WTI 原油期貨 (USD/桶)"
       },
       "gold": {
         "ticker": "GC=F",
-        "price": 3783.8,
+        "price": 3783.7,
         "chg_1d_pct": -0.35,
         "chg_5d_pct": 2.83,
         "chg_20d_pct": -8.04,
@@ -696,10 +689,10 @@
       }
     },
     "taiwan_ppp_fx_gauge": {
-      "usdtwd": 33.018,
+      "usdtwd": 33.031,
       "big_mac_implied_ppp": 13.18,
       "twd_ppp_undervaluation_pct": 60.1,
-      "usdtwd_5d_chg_pct": 0.36,
+      "usdtwd_5d_chg_pct": 0.4,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
@@ -826,7 +819,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-09 15:32:13",
+    "updated_at": "2026-12-09 16:24:54",
     "liquidity_stress_score": 82.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -862,7 +855,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-09 15:32:57",
+    "updated_at": "2026-12-09 16:25:24",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -908,27 +901,18 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-09 15:32:36",
+    "generated_at": "2026-12-09 16:25:01",
     "sources_status": {
-      "total_fetched": 39,
-      "unique_articles": 38,
-      "feed_errors": [
-        {
-          "source": "鉅亨網(us_stock)",
-          "error": "The read operation timed out"
-        },
-        {
-          "source": "鉅亨網(headline)",
-          "error": "The read operation timed out"
-        }
-      ]
+      "total_fetched": 69,
+      "unique_articles": 65,
+      "feed_errors": []
     },
     "news_risk_temperature": 30,
     "news_regime": "GREEN_CALM",
     "summary_counts": {
       "red_nuke_alerts": 0,
-      "yellow_watch": 19,
-      "noise_filtered_out": 19
+      "yellow_watch": 27,
+      "noise_filtered_out": 38
     },
     "red_nuke_top": [],
     "yellow_watch_top": [
@@ -949,6 +933,106 @@
         "hit_tickers": [
           "NVDA"
         ]
+      },
+      {
+        "source": "鉅亨網(headline)",
+        "title": "連30個月綠燈護體！美經濟韌性強 富坦曝2027年靠「雙引擎」點燃多頭",
+        "summary": "富蘭克林美國經濟儀表板11月連30個月亮綠燈，12項指標中僅就業信心偏弱，顯示美國經濟仍具韌性。 富蘭克林證券投顧指通膨未退、聯準會升息壓力續存，年底市場波動加劇，建議以平衡型基金、債券與定期定額布局。 富蘭克林看好2027年AI建設與消費雙引擎，並建議配置約10%黃金及貴金屬基金分散風險。",
+        "published": "2026-12-09 06:47 UTC",
+        "url": "https://news.cnyes.com/news/id/6685930",
+        "level": "YELLOW_WATCH",
+        "risk_score": 72,
+        "tags": [
+          "聯準會",
+          "利率政策",
+          "通膨數據",
+          "黃金動態"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "方舟「木頭姐」大幅調倉 減碼輝達480萬美元 加碼特斯拉與火箭實驗室",
+        "summary": "ARK Invest周二拋售輝達，套現約480萬美元，並加碼特斯拉8,154股與火箭實驗室42,297股。 輝達面臨治理與監管風暴，含財報「重大缺陷」、10-Q延遲申報及美司法部涉25億美元晶片轉運案。 特斯拉股價重挫10.4%後，ARK趁回檔買進；火箭實驗室則獲NASA最高3,680萬美元合約。",
+        "published": "2026-12-09 07:40 UTC",
+        "url": "https://news.cnyes.com/news/id/6685874",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "AI龍頭NVDA",
+          "財報動態"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "Fed決策前夕爆白宮幕僚私下電郵施壓 川普隔空喊話：若降息美國GDP可達25%",
+        "summary": "川普助理Natalie Harp寄信給Fed理事，轉達川普要求降息；內容與他在Truth Social貼文相似。 川普稱美國利率應為全球最低，並指若降息，經濟成長率可由4.3%升至20%至25%。 Fed周三(9日)料升息1碼；目前政策利率區間3.75%至4%，Fed強調決策應獨立於政治。",
+        "published": "2026-12-09 06:40 UTC",
+        "url": "https://news.cnyes.com/news/id/6685602",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "利率政策",
+          "川普政策"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "AI界年底終局之戰開打！OpenAI新模型GPT-6.3疑曝灰度測試 速度更快、成本不到對手一半",
+        "summary": "爆料者稱發現GPT-Saffron、GPT-Marigold代號，外界推測對應未發布的GPT-6.3 Astra與Sol 測試顯示Astra做3D直升機場景耗時60分、成本4.2美元，勝Claude Opus 5.6的66分、9.8美元 業界估年底AI模型將在3D視覺、前端與程式碼生成掀起新一輪競爭",
+        "published": "2026-12-09 05:20 UTC",
+        "url": "https://news.cnyes.com/news/id/6685572",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "黃金動態",
+          "AI產業鏈"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(headline)",
+        "title": "黃仁勳國會聽證敲警鐘！城堡證券示警AI最大瓶頸易主：選民與監管壓力已超越晶片、電力",
+        "summary": "專家警告AI硬壁壘已從晶片、電力與資本，轉為民眾是否接受AI部署後果。 民調顯示76%美國人認為政府管AI太少，擔心AI環境後果者升至53%，跨黨派升溫。 AI面臨偏鷹Fed、懷疑民意與國會壓力；輝達10-Q與黃仁勳聽證、11月CPI將接連登場。",
+        "published": "2026-12-09 08:20 UTC",
+        "url": "https://news.cnyes.com/news/id/6685570",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "CPI通膨",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(headline)",
+        "title": "全球股市跌近9%它卻創高！8成藥廠導入AI研發 生技股逆襲迎2027年黃金期",
+        "summary": "NBI 12月初創歷史新高，近3個月全球股票型基金平均跌8.8%，生技股逆勢抗跌 生技股與那斯達克100相關係數僅0.22，與費半0.23，適合分散科技股震盪風險 大藥廠握逾5000億美元併購資金，AI導入研發加速，生技2027年看多",
+        "published": "2026-12-09 08:03 UTC",
+        "url": "https://news.cnyes.com/news/id/6686086",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "黃金動態",
+          "那斯達克"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(headline)",
+        "title": "恐怖星期四 該如何應對才能趨吉避凶??",
+        "summary": "Fed明晨決策、點陣圖及華許記者會，晚間美國11月CPI公布，牽動台股走勢 輝達10-Q補繳期限進入關鍵時段，12/11黃仁勳閉門聽證會也增添AI疑慮 台股今跌343點、成交量創今年第二低；分析師稱12月歷來強勢，待不確定性釐清後可留意年底作帳",
+        "published": "2026-12-09 07:54 UTC",
+        "url": "https://news.cnyes.com/news/id/6686085",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "CPI通膨",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
       },
       {
         "source": "CNBC_TopNews",
@@ -1005,109 +1089,11 @@
           "川普政策"
         ],
         "hit_tickers": []
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "What Is DoorDash (DASH) Planning With Drone Delivery In 50 U.S. Communities?",
-        "summary": "DoorDash (NasdaqGS:DASH) and Alphabet subsidiary Wing plan to expand drone delivery to 50 U.S. communities by 2027. The partners intend to target major metropol",
-        "published": "Wed, 09 Dec 2026 05:42:17 +0000",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/doordash-dash-planning-drone-delivery-054217116.html?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "那斯達克",
-          "追蹤GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Synopsys Reports Strong Demand for Its AI Chip Design Tools",
-        "summary": "The chip design firm counts hyperscalers like Amazon, Google, Microsoft, and Meta among its customers.",
-        "published": "Tue, 08 Dec 2026 23:12:00 +0000",
-        "url": "https://finance.yahoo.com/m/c7b02441-fb7c-33ff-9ab9-b32d885760c8/synopsys-reports-strong.html?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "追蹤GOOGL",
-          "持股GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold ticks up with Fed rate decision on tap - Reuters",
-        "summary": "Gold ticks up with Fed rate decision on tap Reuters",
-        "published": "Wed, 09 Dec 2026 04:21:44 GMT",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold Prices Fall Ahead of Fed Decision - WSJ",
-        "summary": "Gold Prices Fall Ahead of Fed Decision WSJ",
-        "published": "Wed, 09 Dec 2026 02:18:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOc1VLQ1k2bHo1bU53ck4xU0tLYmZqMFpiNlRQM1BGMWVjcjlyNG1Tcm02cVhJRHNHYTlrUjV4Z2tDMTZCc1lQTFZJckg4SWhULWNfM3Fqc0trMjNaX2dDQzFzYWI1bWJUTVZEeWIyWlNtTU9JUlhYc3g5R0R4anNrNmMxOE1qN1FsQTlxemp3?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold Trades in Narrow Range Ahead of Fed Interest-Rate Decision - Bloomberg",
-        "summary": "Gold Trades in Narrow Range Ahead of Fed Interest-Rate Decision Bloomberg",
-        "published": "Wed, 09 Dec 2026 05:36:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUE9wS19OTDQwQV8yUWJVXzlqdzBHdF85QjE0MGJQZDlJeFd2MVFKS0gtR25IeFJLVU14TlBYNFhKTHEwTFU1X09LMnozN2RQTlhDUFhTTGpXalZNZm5iamVmOWl1MjdoQzk5V3dkaG9FLWhac0lTZkdzSHNMUHRwX3l4N0RycTk3UmQ1V1NST3BLdk5mN2JiVkRaX1M5WlktRXRnVzBaSnJ3eFZQc1FGajZtdHk?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold price could struggle for another 3-6 months as Fed tightening weighs on demand – Metals Focus - Kitco",
-        "summary": "Gold price could struggle for another 3-6 months as Fed tightening weighs on demand – Metals Focus Kitco",
-        "published": "Tue, 08 Dec 2026 21:03:53 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxORXdnNk5XVk9UNVNkNDlpb281dTZZQTZkMDRMUldXazlVWEQxZC1FdGdFMzYwNWt2U29hVHpYMWp4Mm5ZVDZTTklVd0hVU1NPRFJLUmF3cEJ6Q2RSeWJvY0FfZG5MNEFRNld2S0V4alU4U2hjTHZMMXk4bGRSaEwwbVQ3cEFoamg0ZE94N3BpNHNKY1VkUnRoRU9DSkYtMkQ2Z2hud2U3dDRheWxyUTdSZGc5UzRCNm1UcHln?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold holds near three-week high as investors brace for Federal Reserve decision - Yahoo Finance Australia",
-        "summary": "Gold holds near three-week high as investors brace for Federal Reserve decision Yahoo Finance Australia",
-        "published": "Wed, 09 Dec 2026 02:54:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVVVUT2gxaHZzc2dob1N1ejhnWUJxczVnUUZwMnBqcm1pa0V4TkI0d2t1aXc5X1pmTHQwSGRpc002MlFHVHE0cVplRkw1MzhlSURLUnlFeFpjYkFEWmd1ejNJU0JRWHVyYjhfVkVlU2JRY3c0NHU1eFk4bGdPNnFEbA?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-09 15:32:57",
+    "updated_at": "2026-12-09 16:25:24",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 3,
@@ -1374,5 +1360,5 @@
       }
     ]
   },
-  "pending_commander_approvals": 62
+  "pending_commander_approvals": 61
 }
