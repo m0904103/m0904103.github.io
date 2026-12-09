@@ -420,8 +420,15 @@ def sync_all_260_and_report(push_tg=False):
                 existing_files = [f for f in add_candidates if os.path.exists(os.path.join(BASE_DIR, f))]
                 subprocess.run(['git', 'add'] + existing_files, cwd=BASE_DIR, check=False, startupinfo=si, creationflags=cf)
                 res = subprocess.run(['git', 'commit', '-m', f'auto(psc): sync live quotes {now_str}'], cwd=BASE_DIR, capture_output=True, text=True, startupinfo=si, creationflags=cf)
+                stashed = subprocess.run(['git', 'stash', 'push', '-m', 'auto-psc-sync'], cwd=BASE_DIR, capture_output=True, text=True, startupinfo=si, creationflags=cf)
                 subprocess.run(['git', 'fetch', 'origin', 'main'], cwd=BASE_DIR, check=False, startupinfo=si, creationflags=cf)
                 subprocess.run(['git', 'merge', '-X', 'ours', '--no-edit', 'origin/main'], cwd=BASE_DIR, check=False, startupinfo=si, creationflags=cf)
+                if stashed.returncode == 0 and 'No local changes' not in (stashed.stdout or ''):
+                    pop_res = subprocess.run(['git', 'stash', 'pop'], cwd=BASE_DIR, capture_output=True, text=True, startupinfo=si, creationflags=cf)
+                    if pop_res.returncode != 0:
+                        subprocess.run(['git', 'checkout', '--ours', '--', '.'], cwd=BASE_DIR, check=False, startupinfo=si, creationflags=cf)
+                        subprocess.run(['git', 'reset', 'HEAD'], cwd=BASE_DIR, check=False, startupinfo=si, creationflags=cf)
+                        subprocess.run(['git', 'stash', 'drop'], cwd=BASE_DIR, check=False, startupinfo=si, creationflags=cf)
                 push_res = subprocess.run(['git', '-c', 'http.postBuffer=524288000', 'push', 'origin', 'main'], cwd=BASE_DIR, capture_output=True, text=True, startupinfo=si, creationflags=cf)
                 log_path = os.path.join(BASE_DIR, 'psc_bridge', 'git_sync.log')
                 if push_res.returncode == 0 and res.returncode == 0:
