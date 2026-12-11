@@ -1,6 +1,6 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-11 14:44:31",
+  "updated_at": "2026-12-11 15:47:15",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -79,7 +79,7 @@
     "message": "發現更優候選世代 Gen 33 (OOS 勝率 62.5% -> 67.65%)，已通過憲法審計，待司令官核准！"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-11 14:43:53",
+    "updated_at": "2026-12-11 15:46:47",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -183,7 +183,7 @@
   "feature_engineering": {
     "source_course": "國立空中大學《資料科學的特徵工程》(Ch.3 MI / Ch.4 群組合成 / Ch.9 IQR 異常值 / Ch.11 Robust Scaling)",
     "total_processed": 267,
-    "outliers_capped_count": 5,
+    "outliers_capped_count": 4,
     "sample_outliers": [
       {
         "symbol": "6245.TWO",
@@ -201,19 +201,13 @@
         "symbol": "APP",
         "market": "US",
         "bias_ma60": 33.94,
-        "capped_to": 26.99
-      },
-      {
-        "symbol": "MSTR",
-        "market": "US",
-        "bias_ma60": -49.12,
-        "capped_to": -48.96
+        "capped_to": 28.4
       },
       {
         "symbol": "SMR",
         "market": "US",
-        "bias_ma60": -51.57,
-        "capped_to": -48.96
+        "bias_ma60": -50.7,
+        "capped_to": -49.8
       }
     ],
     "market_robust_stats": {
@@ -226,7 +220,7 @@
       "US": {
         "count": 126,
         "bias_ma60_median": -8.02,
-        "bias_ma60_iqr": 18.9875,
+        "bias_ma60_iqr": 19.55,
         "score_median": 37.0
       }
     },
@@ -274,35 +268,35 @@
           "name": "AppLovin",
           "price": 438.37,
           "bias_ma60": 33.94,
-          "fe_composite_z": 1.015
+          "fe_composite_z": 1.022
         },
         {
           "symbol": "MA",
           "name": "萬事達",
-          "price": 663.34,
-          "bias_ma60": 7.1,
-          "fe_composite_z": 0.989
+          "price": 668.92,
+          "bias_ma60": 8.0,
+          "fe_composite_z": 0.997
         },
         {
           "symbol": "ITA",
           "name": "美國航太國防ETF",
           "price": 72.42,
           "bias_ma60": 3.24,
-          "fe_composite_z": 0.918
+          "fe_composite_z": 0.912
         },
         {
           "symbol": "PAYX",
           "name": "沛齊",
-          "price": 112.68,
-          "bias_ma60": 1.6,
-          "fe_composite_z": 0.702
+          "price": 112.59,
+          "bias_ma60": 1.51,
+          "fe_composite_z": 0.696
         },
         {
           "symbol": "ZS",
           "name": "Zscaler",
           "price": 262.33,
           "bias_ma60": 17.58,
-          "fe_composite_z": 0.702
+          "fe_composite_z": 0.688
         }
       ]
     },
@@ -621,15 +615,15 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-11 14:43:58",
+    "updated_at": "2026-12-11 15:46:52",
     "macro_stress_score": 86.0,
     "macro_regime": "RED_GEOPOLITICAL_SHOCK",
     "recommended_cash_floor_pct": 70,
     "action_note": "總經地緣高壓紅燈！嚴守 70% 現金堡壘，僅配置關稅絕緣(SGOV/PGR/LLY)與地緣對沖(XLE/GLD/ITA)。",
     "stress_drivers": [
       "美債10Y殖利率飆至 4.93% (>4.75% 財政赤字殺估值紅線)",
-      "WTI原油走揚 $79.41 (20日 -8.2%) — 需防能源通膨反撲",
-      "強勢美元 DXY=105.59 (>=105) 抽離新興市場與台股流動性",
+      "WTI原油走揚 $78.88 (20日 -8.8%) — 需防能源通膨反撲",
+      "強勢美元 DXY=105.39 (>=105) 抽離新興市場與台股流動性",
       "VIX=26.23 進入高波動警戒區"
     ],
     "live_telemetry": {
@@ -643,34 +637,34 @@
       },
       "dxy": {
         "ticker": "DX-Y.NYB",
-        "price": 105.592,
-        "chg_1d_pct": -0.07,
-        "chg_5d_pct": 0.66,
-        "chg_20d_pct": 2.61,
+        "price": 105.392,
+        "chg_1d_pct": -0.26,
+        "chg_5d_pct": 0.47,
+        "chg_20d_pct": 2.41,
         "label": "美元指數 (DXY)"
       },
       "usdtwd": {
         "ticker": "TWD=X",
-        "price": 33.05,
+        "price": 33.048,
         "chg_1d_pct": 0.15,
-        "chg_5d_pct": 0.4,
+        "chg_5d_pct": 0.39,
         "chg_20d_pct": 0.29,
         "label": "美元兌新台幣 (USD/TWD)"
       },
       "wti_oil": {
         "ticker": "CL=F",
-        "price": 79.41,
-        "chg_1d_pct": -3.05,
-        "chg_5d_pct": -4.5,
-        "chg_20d_pct": -8.23,
+        "price": 78.88,
+        "chg_1d_pct": -3.7,
+        "chg_5d_pct": -5.14,
+        "chg_20d_pct": -8.84,
         "label": "WTI 原油期貨 (USD/桶)"
       },
       "gold": {
         "ticker": "GC=F",
-        "price": 3676.8,
-        "chg_1d_pct": -1.84,
-        "chg_5d_pct": -2.82,
-        "chg_20d_pct": -8.09,
+        "price": 3702.2,
+        "chg_1d_pct": -1.16,
+        "chg_5d_pct": -2.14,
+        "chg_20d_pct": -7.46,
         "label": "黃金期貨 (USD/盎司)"
       },
       "spx": {
@@ -691,10 +685,10 @@
       }
     },
     "taiwan_ppp_fx_gauge": {
-      "usdtwd": 33.05,
+      "usdtwd": 33.048,
       "big_mac_implied_ppp": 13.18,
       "twd_ppp_undervaluation_pct": 60.1,
-      "usdtwd_5d_chg_pct": 0.4,
+      "usdtwd_5d_chg_pct": 0.39,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
@@ -821,7 +815,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-11 14:44:04",
+    "updated_at": "2026-12-11 15:46:56",
     "liquidity_stress_score": 94.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -857,7 +851,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-11 14:44:31",
+    "updated_at": "2026-12-11 15:47:15",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -883,13 +877,13 @@
     },
     "market_fat_tail_audit": {
       "sample_size": 267,
-      "mean_ma60_bias_pct": -14.6,
+      "mean_ma60_bias_pct": -14.54,
       "std_ma60_bias_pct": 14.42,
       "skewness": 0.013,
-      "excess_kurtosis": 0.119,
+      "excess_kurtosis": 0.115,
       "below_ma60_breadth_pct": 86.5,
       "tail_status": "NORMAL_DISPERSION",
-      "note": "市場橫斷面分佈正常 (Skew=0.01, Kurt=0.12)，86.5% 個股在季線下。"
+      "note": "市場橫斷面分佈正常 (Skew=0.01, Kurt=0.11)，86.5% 個股在季線下。"
     },
     "half_kelly_position_sizing": {
       "assumed_win_rate_pct": 58.0,
@@ -903,23 +897,18 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-11 14:44:17",
+    "generated_at": "2026-12-11 15:47:01",
     "sources_status": {
-      "total_fetched": 54,
-      "unique_articles": 54,
-      "feed_errors": [
-        {
-          "source": "鉅亨網(headline)",
-          "error": "The read operation timed out"
-        }
-      ]
+      "total_fetched": 69,
+      "unique_articles": 63,
+      "feed_errors": []
     },
-    "news_risk_temperature": 100,
+    "news_risk_temperature": 84,
     "news_regime": "RED_ALERT",
     "summary_counts": {
-      "red_nuke_alerts": 4,
-      "yellow_watch": 21,
-      "noise_filtered_out": 29
+      "red_nuke_alerts": 3,
+      "yellow_watch": 23,
+      "noise_filtered_out": 37
     },
     "red_nuke_top": [
       {
@@ -953,19 +942,6 @@
         "hit_tickers": [
           "SPY"
         ]
-      },
-      {
-        "source": "鉅亨網(us_stock)",
-        "title": "記憶體股暴跌後能進場？瑞銀仍喊買這三檔個股",
-        "summary": "瑞銀下修2027年NAND需求成長至21%，低於供給24%，並預估明年第三季NAND將轉跌。 中國客戶採購轉趨保守，雲端業者下修SSD計畫，智慧手機與模組業者需求也轉弱。 瑞銀仍看好記憶體現金創造力，維持三星首選，SK海力士、美光同列買進。",
-        "published": "2026-12-11 01:04 UTC",
-        "url": "https://news.cnyes.com/news/id/6689824",
-        "level": "RED_NUKE",
-        "risk_score": 80,
-        "tags": [
-          "重挫警報"
-        ],
-        "hit_tickers": []
       },
       {
         "source": "CNBC_TopNews",
@@ -1125,6 +1101,20 @@
       },
       {
         "source": "鉅亨網(us_stock)",
+        "title": "好市多財報報喜、關稅退款回饋降價！囤貨潮帶動計劃外消費 連1,300美元按摩椅都賣得更好",
+        "summary": "好市多Q1營收757.7億美元、EPS 5.66美元優於預期，關稅退款約4.89億美元挹注EPS 0.26美元 全球會員續約率回升至90%，付費會員8,460萬；財務長稱將以退款降價帕瑪森起司絲、橄欖油等 系統故障引發囤貨帶動11月銷售年增近12%，執行長估2028會計年度末賣場增至1,000家",
+        "published": "2026-12-11 06:50 UTC",
+        "url": "https://news.cnyes.com/news/id/6689872",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "關稅政策",
+          "財報動態"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
         "title": "輝達利空出盡了嗎？10-Q揭監管、治理與成長風險 華爾街看法分歧",
         "summary": "輝達10-Q確認ICFR重大缺失無須重編財報，但揭露出口管制、公司治理與新雲端客戶風險。 美國司法部、SEC、商務部調查潛在違規；台灣一名客戶出貨合規審查，罰款恐重大。 分析師稱新雲端業者貢獻60%營收增量，建設延誤或影響成長，股價承壓。",
         "published": "2026-12-11 05:10 UTC",
@@ -1150,25 +1140,11 @@
           "AI龍頭NVDA"
         ],
         "hit_tickers": []
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?",
-        "summary": "N-able, Inc. has made Cove Data Protection for Google Workspace generally available, allowing managed service providers and IT teams to protect Gmail, Drive, Ca",
-        "published": "Fri, 11 Dec 2026 06:23:43 +0000",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "追蹤GOOGL",
-          "持股GOOGL"
-        ],
-        "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-11 14:44:31",
+    "updated_at": "2026-12-11 15:47:15",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 2,
@@ -1232,7 +1208,7 @@
         "symbol": "SGOV",
         "label": "短債現金盾",
         "role": "CORE",
-        "price": 100.5,
+        "price": 100.51,
         "price_source": "統一金贏島即時 (20261210)",
         "ma100_20w": 100.56,
         "weekly_mtf_ok": false,
@@ -1240,7 +1216,7 @@
         "above_avwap60": false,
         "atr14": 0.04,
         "atr_pct": 0.04,
-        "chandelier_stop_2_5x": 98.99,
+        "chandelier_stop_2_5x": 99.0,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
@@ -1266,16 +1242,16 @@
         "symbol": "ITA",
         "label": "美國軍工防禦",
         "role": "SATELLITE",
-        "price": 72.42,
+        "price": 72.83,
         "price_source": "統一金贏島即時 (20261210)",
         "ma100_20w": 73.66,
         "weekly_mtf_ok": false,
-        "avwap60": 70.07,
+        "avwap60": 70.08,
         "above_avwap60": true,
         "atr14": 1.67,
-        "atr_pct": 2.31,
+        "atr_pct": 2.29,
         "chandelier_stop_2_5x": 69.82,
-        "stop_distance_pct": -3.59,
+        "stop_distance_pct": -4.13,
         "verdict": "WATCH_PULLBACK",
         "verdict_zh": "🟡 兩項達標（觀察拉回）"
       },
@@ -1283,15 +1259,15 @@
         "symbol": "PGR",
         "label": "前進保險防禦",
         "role": "SATELLITE",
-        "price": 227.33,
+        "price": 228.1,
         "price_source": "統一金贏島即時 (20261210)",
-        "ma100_20w": 220.48,
+        "ma100_20w": 220.49,
         "weekly_mtf_ok": true,
         "avwap60": 221.76,
         "above_avwap60": true,
         "atr14": 5.08,
-        "atr_pct": 2.24,
-        "chandelier_stop_2_5x": 223.92,
+        "atr_pct": 2.23,
+        "chandelier_stop_2_5x": 224.68,
         "stop_distance_pct": -1.5,
         "verdict": "ALL_3_PASS",
         "verdict_zh": "🏆 三劍共振（可布局/續抱）"
@@ -1434,5 +1410,5 @@
       }
     ]
   },
-  "pending_commander_approvals": 71
+  "pending_commander_approvals": 72
 }
