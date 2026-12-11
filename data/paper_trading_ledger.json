@@ -4,7 +4,7 @@
   "fx_reference_usd_twd": 32.5,
   "one_way_fee_pct": 0.1,
   "account_A_gen32": {
-    "cash_twd": 90023.16468419899,
+    "cash_twd": 164105.7349197365,
     "core_positions": {
       "VTI": {
         "shares": 40.9914,
@@ -44,22 +44,9 @@
         "tp1_price": 1531.62,
         "half1_exited": false,
         "exit_mode": "GEN36_CLOSING_DUAL_TRACK"
-      },
-      "PGR": {
-        "shares": 10.2215,
-        "entry_price": 226.57,
-        "peak_price": 231.57,
-        "entry_date": "2026-12-02",
-        "price_source": "Yahoo",
-        "stop_price": 217.51,
-        "stop_half_entry_low": 217.51,
-        "stop_half_ma60": 223.76,
-        "tp1_price": 249.23,
-        "half1_exited": false,
-        "exit_mode": "GEN36_CLOSING_DUAL_TRACK"
       }
     },
-    "total_fees_paid_twd": 3725.8125852788908,
+    "total_fees_paid_twd": 3799.969312241391,
     "closed_trades": [
       {
         "symbol": "PGR",
@@ -80,6 +67,16 @@
         "net_return_pct": 12.74,
         "pnl_twd": 10166.0,
         "reason": "收盤跌破無條件清倉線 (67.1)"
+      },
+      {
+        "symbol": "PGR",
+        "entry_date": "2026-12-02",
+        "exit_date": "2026-12-11",
+        "entry_price": 226.57,
+        "exit_price": 223.23,
+        "net_return_pct": -1.57,
+        "pnl_twd": -1184.0,
+        "reason": "收盤跌破 60MA 季線生命線 (223.9)"
       }
     ],
     "daily_equity_curve": [
@@ -133,9 +130,9 @@
       },
       {
         "date": "2026-12-11",
-        "equity_twd": 1181882.0,
-        "return_pct": -1.51,
-        "cash_twd": 90023.0
+        "equity_twd": 1182908.0,
+        "return_pct": -1.42,
+        "cash_twd": 164106.0
       }
     ]
   },
@@ -186,8 +183,8 @@
       },
       {
         "date": "2026-12-11",
-        "equity_twd": 1157333.0,
-        "return_pct": -3.56
+        "equity_twd": 1160297.0,
+        "return_pct": -3.31
       }
     ]
   },
@@ -299,20 +296,29 @@
       "price": 67.0,
       "pnl_twd": 10166.0,
       "note": "🔴 [衛星雙軌全出] 賣出 2355.TW @ 67.0 (收盤跌破無條件清倉線 (67.1), 損益 +10,166 元)"
+    },
+    {
+      "date": "2026-12-11",
+      "action": "SELL_FULL",
+      "symbol": "PGR",
+      "price": 223.23,
+      "pnl_twd": -1184.0,
+      "note": "🔴 [衛星雙軌全出] 賣出 PGR @ 223.23 (收盤跌破 60MA 季線生命線 (223.9), 損益 -1,184 元)"
     }
   ],
-  "updated_at": "2026-12-11 12:11:10",
+  "updated_at": "2026-12-11 22:33:16",
   "latest_summary": {
     "date": "2026-12-11",
-    "account_A_equity_twd": 1181882.0,
-    "account_A_return_pct": -1.51,
-    "account_B_vti_equity_twd": 1157333.0,
-    "account_B_vti_return_pct": -3.56,
-    "alpha_vs_vti_pct": 2.05,
-    "active_satellite_positions": 2,
-    "closed_satellite_trades": 2,
-    "total_fees_paid_twd": 3726.0,
+    "account_A_equity_twd": 1182908.0,
+    "account_A_return_pct": -1.42,
+    "account_B_vti_equity_twd": 1160297.0,
+    "account_B_vti_return_pct": -3.31,
+    "alpha_vs_vti_pct": 1.89,
+    "active_satellite_positions": 1,
+    "closed_satellite_trades": 3,
+    "total_fees_paid_twd": 3800.0,
     "today_actions": [
+      "🔴 [衛星雙軌全出] 賣出 PGR @ 223.23 (收盤跌破 60MA 季線生命線 (223.9), 損益 -1,184 元)",
       "🛡️ [大盤斷路器鎖槍] 禁止新開衛星買單：Kelly-Jiang 尾部風險達 RED_ALERT 跌停飽和警戒；V4_Yen_TW_Macro 大盤季線鎖槍 (market_ok=False)；外資台指期淨空單達 -96,653 口 (<= -30,000)"
     ]
   }
