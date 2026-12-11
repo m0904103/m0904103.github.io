@@ -1,13 +1,13 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-11 17:53:14",
+  "updated_at": "2026-12-11 19:09:28",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
     "articles_count": 15,
     "immutable": true
   },
-  "live_vix": 27.18,
+  "live_vix": 25.73,
   "active_gen": 32,
   "active_params": {
     "score_threshold_strong_buy": 80.0,
@@ -21,28 +21,14 @@
   "snapshot": {
     "trade_date": "2026-12-11",
     "total_snapshotted": 267,
-    "constitution_buy_passed": 3,
+    "constitution_buy_passed": 1,
     "passed_buys": [
-      {
-        "symbol": "ITA",
-        "name": "美國航太國防ETF",
-        "market": "US",
-        "price": 72.42,
-        "score": 78
-      },
       {
         "symbol": "PGR",
         "name": "Progressive 前進保險",
         "market": "US",
         "price": 227.33,
         "score": 82
-      },
-      {
-        "symbol": "SGOV",
-        "name": "iShares 0-3月美國短債",
-        "market": "US",
-        "price": 100.5,
-        "score": 88
       }
     ],
     "constitution_vetoed": 0,
@@ -79,7 +65,7 @@
     "message": "發現更優候選世代 Gen 33 (OOS 勝率 62.5% -> 67.65%)，已通過憲法審計，待司令官核准！"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-11 17:52:36",
+    "updated_at": "2026-12-11 19:09:17",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -270,13 +256,6 @@
       ],
       "US": [
         {
-          "symbol": "ITA",
-          "name": "美國航太國防ETF",
-          "price": 72.42,
-          "bias_ma60": 3.24,
-          "fe_composite_z": 0.918
-        },
-        {
           "symbol": "MA",
           "name": "萬事達",
           "price": 663.34,
@@ -289,6 +268,13 @@
           "price": 438.37,
           "bias_ma60": 33.94,
           "fe_composite_z": 0.895
+        },
+        {
+          "symbol": "ITA",
+          "name": "美國航太國防ETF",
+          "price": 72.42,
+          "bias_ma60": 3.24,
+          "fe_composite_z": 0.888
         },
         {
           "symbol": "ABNB",
@@ -600,11 +586,11 @@
       "error": "Expecting value: line 1 column 1 (char 0)",
       "shield_status": "UNAVAILABLE"
     },
-    "vix_daily_1sigma_move_pct": 1.71,
+    "vix_daily_1sigma_move_pct": 1.62,
     "leveraged_etf_annual_vol_drag_pct": {
-      "2x_long_etf_00637L": 7.39,
-      "1x_inverse_etf_00632R": 7.39,
-      "warning": "在 VIX=27.18 環境下，盤整一年單純波動耗損即吃掉 -7.39%，嚴禁長期死抱正2/反1！"
+      "2x_long_etf_00637L": 6.62,
+      "1x_inverse_etf_00632R": 6.62,
+      "warning": "在 VIX=25.73 環境下，盤整一年單純波動耗損即吃掉 -6.62%，嚴禁長期死抱正2/反1！"
     },
     "user_00406A_50pct_hedge_plan": {
       "portfolio_value_twd": 46340.0,
@@ -621,15 +607,15 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-11 17:52:41",
+    "updated_at": "2026-12-11 19:09:19",
     "macro_stress_score": 72.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
     "action_note": "停滯性通膨與關稅摩擦警戒！維持 55%~70% 高現金水位，避開高關稅轉口股與高本益比 AI 股。",
     "stress_drivers": [
       "美債10Y殖利率飆至 4.93% (>4.75% 財政赤字殺估值紅線)",
-      "強勢美元 DXY=105.14 (>=105) 抽離新興市場與台股流動性",
-      "VIX=27.18 進入高波動警戒區"
+      "強勢美元 DXY=105.08 (>=105) 抽離新興市場與台股流動性",
+      "VIX=25.73 進入高波動警戒區"
     ],
     "live_telemetry": {
       "us10y": {
@@ -642,34 +628,34 @@
       },
       "dxy": {
         "ticker": "DX-Y.NYB",
-        "price": 105.142,
-        "chg_1d_pct": -0.5,
-        "chg_5d_pct": 0.23,
-        "chg_20d_pct": 2.17,
+        "price": 105.079,
+        "chg_1d_pct": -0.56,
+        "chg_5d_pct": 0.17,
+        "chg_20d_pct": 2.11,
         "label": "美元指數 (DXY)"
       },
       "usdtwd": {
         "ticker": "TWD=X",
-        "price": 33.047,
-        "chg_1d_pct": 0.15,
-        "chg_5d_pct": 0.39,
-        "chg_20d_pct": 0.28,
+        "price": 33.044,
+        "chg_1d_pct": 0.14,
+        "chg_5d_pct": 0.38,
+        "chg_20d_pct": 0.27,
         "label": "美元兌新台幣 (USD/TWD)"
       },
       "wti_oil": {
         "ticker": "CL=F",
-        "price": 77.98,
-        "chg_1d_pct": -4.8,
-        "chg_5d_pct": -6.22,
-        "chg_20d_pct": -9.88,
+        "price": 77.19,
+        "chg_1d_pct": -5.76,
+        "chg_5d_pct": -7.17,
+        "chg_20d_pct": -10.79,
         "label": "WTI 原油期貨 (USD/桶)"
       },
       "gold": {
         "ticker": "GC=F",
-        "price": 3747.2,
-        "chg_1d_pct": 0.04,
-        "chg_5d_pct": -0.95,
-        "chg_20d_pct": -6.33,
+        "price": 3751.2,
+        "chg_1d_pct": 0.14,
+        "chg_5d_pct": -0.85,
+        "chg_20d_pct": -6.23,
         "label": "黃金期貨 (USD/盎司)"
       },
       "spx": {
@@ -690,10 +676,10 @@
       }
     },
     "taiwan_ppp_fx_gauge": {
-      "usdtwd": 33.047,
+      "usdtwd": 33.044,
       "big_mac_implied_ppp": 13.18,
       "twd_ppp_undervaluation_pct": 60.1,
-      "usdtwd_5d_chg_pct": 0.39,
+      "usdtwd_5d_chg_pct": 0.38,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
@@ -820,7 +806,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-11 17:52:46",
+    "updated_at": "2026-12-11 19:09:20",
     "liquidity_stress_score": 94.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -856,7 +842,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-11 17:53:13",
+    "updated_at": "2026-12-11 19:09:28",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -902,23 +888,18 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-11 17:53:00",
+    "generated_at": "2026-12-11 19:09:24",
     "sources_status": {
-      "total_fetched": 54,
-      "unique_articles": 54,
-      "feed_errors": [
-        {
-          "source": "鉅亨網(headline)",
-          "error": "The read operation timed out"
-        }
-      ]
+      "total_fetched": 69,
+      "unique_articles": 69,
+      "feed_errors": []
     },
     "news_risk_temperature": 84,
     "news_regime": "RED_ALERT",
     "summary_counts": {
       "red_nuke_alerts": 3,
-      "yellow_watch": 20,
-      "noise_filtered_out": 31
+      "yellow_watch": 23,
+      "noise_filtered_out": 43
     },
     "red_nuke_top": [
       {
@@ -938,22 +919,6 @@
         "hit_tickers": []
       },
       {
-        "source": "CNBC_TopNews",
-        "title": "Nvidia’s China problem: A map through the indictments",
-        "summary": "It began as a question about where Nvidia's AI chips were going. The answers led to a Singapore chip buyer, a reported affair with an alleged Chinese spy and po",
-        "published": "Thu, 10 Dec 2026 17:31:32 GMT",
-        "url": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
-        "level": "RED_NUKE",
-        "risk_score": 83,
-        "tags": [
-          "遭起訴/調查",
-          "AI龍頭NVDA"
-        ],
-        "hit_tickers": [
-          "SPY"
-        ]
-      },
-      {
         "source": "鉅亨網(us_stock)",
         "title": "Fed鷹派升息、科技股暴跌帶動避險買盤！美債需求增 可望連三日上漲",
         "summary": "Fed鷹派升息、NVDA防堵晶片走私再打擊AI交易，投資人轉向美債避險，價格可望連3天上漲 台灣、南韓、日本股市周五領跌亞洲；10年期美債殖利率降4個基點至4.87%，5年期降至4.72% BofA估Fed將在接連幾次會議升息，2年期美債殖利率仍有上升空間，殖利率曲線恐再趨平",
@@ -967,26 +932,23 @@
           "美債殖利率"
         ],
         "hit_tickers": []
+      },
+      {
+        "source": "CNBC_TopNews",
+        "title": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+        "summary": "Affirm receives FDIC approval to establish its own bank, giving the BNPL lender a potentially cheaper source of funding as interest rates rise.",
+        "published": "Thu, 10 Dec 2026 18:22:39 GMT",
+        "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+        "level": "RED_NUKE",
+        "risk_score": 80,
+        "tags": [
+          "FDIC接管銀行",
+          "聯準會"
+        ],
+        "hit_tickers": []
       }
     ],
     "yellow_watch_top": [
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "S&P 500, Nasdaq Futures Dip As Risks Around AI Funding Emerge Amid Bets For More Rate Hikes — NVDA, AFRM, HIMS, CAT In Focus",
-        "summary": "Nvidia-backed Nscale paused construction on a data center linked to Anthropic.",
-        "published": "Fri, 11 Dec 2026 00:12:25 +0000",
-        "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-dip-as-risks-around-ai-funding-emerge-amid-bets-for-more-rate-hikes-nvda-afrm-hims-cat-in-focus/cN5FqyUR9Ua?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 74,
-        "tags": [
-          "美股大盤",
-          "那斯達克",
-          "AI龍頭NVDA"
-        ],
-        "hit_tickers": [
-          "NVDA"
-        ]
-      },
       {
         "source": "YahooFinance_Watchlist",
         "title": "'Broke This Promise': Google Engineer Quits After 14 Years Over Abandoned Pledge on AI Weapons Ban",
@@ -1021,6 +983,22 @@
         "hit_tickers": []
       },
       {
+        "source": "GoogleNews_MacroRisk",
+        "title": "Gold rises on softer oil and yields, set for weekly loss on Fed rate-hike bets - Reuters",
+        "summary": "Gold rises on softer oil and yields, set for weekly loss on Fed rate-hike bets Reuters",
+        "published": "Fri, 11 Dec 2026 10:11:24 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
+        "level": "YELLOW_WATCH",
+        "risk_score": 72,
+        "tags": [
+          "聯準會",
+          "殖利率變動",
+          "黃金動態",
+          "原油動態"
+        ],
+        "hit_tickers": []
+      },
+      {
         "source": "鉅亨網(us_stock)",
         "title": "Fed鷹派升息壓平殖利率曲線 銀行股提前拉響衰退警報",
         "summary": "Fed升息後美債長短期利差縮至約13個基點，為2024年12月來最小，若再反映2027年升息預期，曲線恐重回倒掛 分析師Kramer指曲線趨平可能壓抑銀行放款、拖慢信用擴張，並使股市估值承壓，市場憂心升至衰退風險 XLF與KRE等銀行ETF走弱、黃金也承壓；他認為曲線是否跌破零是後續關鍵",
@@ -1032,6 +1010,51 @@
           "利率政策",
           "美債殖利率",
           "黃金動態"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(headline)",
+        "title": "蘋果攜手LG進軍智慧家庭市場 推出全新軟硬體追趕亞馬遜、Google",
+        "summary": "蘋果在美國開賣 7 款智慧家庭裝置，含 LG 合作視訊門鈴、警報攝影機、溫控器 Apple Home Collection 含室內外攝影機、智慧門鎖、感測器 Parks 指蘋果主控平台僅 10%，低於亞馬遜34%、Google13%；但80%用戶考慮換平台，市場2032年估達4,502億美元",
+        "published": "2026-12-11 11:00 UTC",
+        "url": "https://news.cnyes.com/news/id/6690972",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "追蹤GOOGL",
+          "科技權值AAPL",
+          "持股GOOGL"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(headline)",
+        "title": "AI債務風暴來襲！大盤崩跌，資金避風港?!",
+        "summary": "台股開低走低，終場跌2065.73點至36814.39點，三大法人合計賣超707.89億元。 美國通膨與AI資料中心融資疑慮升溫，Nscale傳停工，拖累美股與台指期重挫。 上市櫃11月營收6.77兆創新高，台積電、鴻海、聯發科營收亮眼，AI供應鏈續受惠。",
+        "published": "2026-12-11 10:53 UTC",
+        "url": "https://news.cnyes.com/news/id/6691013",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "通膨數據",
+          "台積電",
+          "美股盤勢"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "YahooFinance_Watchlist",
+        "title": "Lam Research Lost 16% in a Week. Citi Still Sees 88% Upside From Here",
+        "summary": "Key TakeawaysLam Research fell 16% in a week, along with Applied Materials and TSMC, after an OpenAI report, a Micron downgrade and a Fed hike. TSMC’s CEO wants",
+        "published": "Fri, 11 Dec 2026 10:05:20 +0000",
+        "url": "https://www.tikr.com/blog/lam-research-lost-16-in-a-week-citi-still-sees-88-upside-from-here?ref=yahoofinance&tlnk=yf-261211-9m92r2fm&.tsrc=rss",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "聯準會",
+          "台積電",
+          "AI產業鏈"
         ],
         "hit_tickers": []
       },
@@ -1066,21 +1089,6 @@
         "hit_tickers": []
       },
       {
-        "source": "YahooFinance_Watchlist",
-        "title": "A 67-Year-Old Moved $100,000 of Her IRA Into Gold the Day It Hit a Record. It’s Worth $71,125 Now, and Selling Would Lock In the Loss",
-        "summary": "She moved $100,000 of her IRA into the biggest gold fund at its Jan. 29 record. GLD has since fallen 29%, leaving $71,125. Why selling now would make the loss p",
-        "published": "Fri, 11 Dec 2026 00:13:00 +0000",
-        "url": "https://247wallst.com/personal-finance/2026/12/10/a-67-year-old-moved-100000-of-her-ira-into-gold-the-day-it-hit-a-record-its-worth-71125-now-and-selling-would-lock-in-the-loss/?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 38,
-        "tags": [
-          "黃金動態"
-        ],
-        "hit_tickers": [
-          "GLD"
-        ]
-      },
-      {
         "source": "鉅亨網(us_stock)",
         "title": "好市多財報報喜、關稅退款回饋降價！囤貨潮帶動計劃外消費 連1,300美元按摩椅都賣得更好",
         "summary": "好市多Q1營收757.7億美元、EPS 5.66美元優於預期，關稅退款約4.89億美元挹注EPS 0.26美元 全球會員續約率回升至90%，付費會員8,460萬；財務長稱將以退款降價帕瑪森起司絲、橄欖油等 系統故障引發囤貨帶動11月銷售年增近12%，執行長估2028會計年度末賣場增至1,000家",
@@ -1109,51 +1117,23 @@
         "hit_tickers": []
       },
       {
-        "source": "YahooFinance_Watchlist",
-        "title": "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?",
-        "summary": "N-able, Inc. has made Cove Data Protection for Google Workspace generally available, allowing managed service providers and IT teams to protect Gmail, Drive, Ca",
-        "published": "Fri, 11 Dec 2026 06:23:43 +0000",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
+        "source": "鉅亨網(headline)",
+        "title": "這週盤面震盪這麼大、很多人抱股睡不好、該買、該賣、還是該等待？",
+        "summary": "台股重挫2065點、收36814點，主因AI雲端業者Nscale傳融資問題停建資料中心，加上通膨與Fed升息陰影壓抑科技股。 技術面短線仍在築底，需觀察35442點低點、10日線與月線能否站回，以及外資、台指期空單、台幣與融資變化。",
+        "published": "2026-12-11 09:29 UTC",
+        "url": "https://news.cnyes.com/news/id/6690848",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "追蹤GOOGL",
-          "持股GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Spot gold set for biggest intraday drop in over one month as Fed outlook weighs - CNBC",
-        "summary": "Spot gold set for biggest intraday drop in over one month as Fed outlook weighs CNBC",
-        "published": "Thu, 10 Dec 2026 05:22:03 GMT",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBpVVlMc0R6NGFtY3FDekNXRm1sV1pHUlFvRmp5Nzh4VDZtWjNuS1RSR0U3ZUNZdGl3TGFJWnM2eU9vcU5Gdi1XYkFXcXRmM1g5V0lmd3o4eVlmVnpndlRlb3Z1S2FLT3JQc3ZYeWRPSUJHd2syRkpiSmhZLS1jd9IBgwFBVV95cUxQUlhUNWo3UXk3WnhUZHlnMlYtcHF3NzNLRlpjYUNua3R1aWdlRUFORE1zYjJLYUprS0xPY3NmMG9tNkozNWtZR2NJVDFvZjFTNFlaQlhCOWdral8xb2wydTdQZzBPeGJ5UDB1Z2ozNXdaeHhvaXFGQzlpSUJSaFpxQXNCaw?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 - Kitco",
-        "summary": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 Kitco",
-        "published": "Wed, 09 Dec 2026 19:11:23 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
+          "利率政策",
+          "通膨數據"
         ],
         "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-11 17:53:13",
+    "updated_at": "2026-12-11 19:09:28",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 2,
@@ -1419,5 +1399,5 @@
       }
     ]
   },
-  "pending_commander_approvals": 74
+  "pending_commander_approvals": 75
 }
