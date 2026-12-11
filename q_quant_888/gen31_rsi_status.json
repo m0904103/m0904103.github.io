@@ -1,13 +1,13 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-11 20:12:45",
+  "updated_at": "2026-12-11 21:14:52",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
     "articles_count": 15,
     "immutable": true
   },
-  "live_vix": 24.95,
+  "live_vix": 25.82,
   "active_gen": 32,
   "active_params": {
     "score_threshold_strong_buy": 80.0,
@@ -79,7 +79,7 @@
     "message": "發現更優候選世代 Gen 33 (OOS 勝率 62.5% -> 67.65%)，已通過憲法審計，待司令官核准！"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-11 20:12:04",
+    "updated_at": "2026-12-11 21:14:10",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -600,11 +600,11 @@
       "error": "Expecting value: line 1 column 1 (char 0)",
       "shield_status": "UNAVAILABLE"
     },
-    "vix_daily_1sigma_move_pct": 1.57,
+    "vix_daily_1sigma_move_pct": 1.63,
     "leveraged_etf_annual_vol_drag_pct": {
-      "2x_long_etf_00637L": 6.23,
-      "1x_inverse_etf_00632R": 6.23,
-      "warning": "在 VIX=24.95 環境下，盤整一年單純波動耗損即吃掉 -6.23%，嚴禁長期死抱正2/反1！"
+      "2x_long_etf_00637L": 6.67,
+      "1x_inverse_etf_00632R": 6.67,
+      "warning": "在 VIX=25.82 環境下，盤整一年單純波動耗損即吃掉 -6.67%，嚴禁長期死抱正2/反1！"
     },
     "user_00406A_50pct_hedge_plan": {
       "portfolio_value_twd": 46340.0,
@@ -621,15 +621,16 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-11 20:12:12",
-    "macro_stress_score": 64.0,
-    "macro_regime": "ORANGE_STAGFLATION_RISK",
-    "recommended_cash_floor_pct": 55,
-    "action_note": "停滯性通膨與關稅摩擦警戒！維持 55%~70% 高現金水位，避開高關稅轉口股與高本益比 AI 股。",
+    "updated_at": "2026-12-11 21:14:17",
+    "macro_stress_score": 86.0,
+    "macro_regime": "RED_GEOPOLITICAL_SHOCK",
+    "recommended_cash_floor_pct": 70,
+    "action_note": "總經地緣高壓紅燈！嚴守 70% 現金堡壘，僅配置關稅絕緣(SGOV/PGR/LLY)與地緣對沖(XLE/GLD/ITA)。",
     "stress_drivers": [
       "美債10Y殖利率飆至 4.93% (>4.75% 財政赤字殺估值紅線)",
-      "強勢美元 DXY=105.16 (>=105) 抽離新興市場與台股流動性",
-      "VIX=24.95 處於震盪防禦區"
+      "WTI原油走揚 $78.07 (20日 -9.8%) — 需防能源通膨反撲",
+      "強勢美元 DXY=105.15 (>=105) 抽離新興市場與台股流動性",
+      "VIX=25.82 進入高波動警戒區"
     ],
     "live_telemetry": {
       "us10y": {
@@ -642,7 +643,7 @@
       },
       "dxy": {
         "ticker": "DX-Y.NYB",
-        "price": 105.156,
+        "price": 105.15,
         "chg_1d_pct": -0.49,
         "chg_5d_pct": 0.24,
         "chg_20d_pct": 2.18,
@@ -650,26 +651,26 @@
       },
       "usdtwd": {
         "ticker": "TWD=X",
-        "price": 33.042,
-        "chg_1d_pct": 0.13,
-        "chg_5d_pct": 0.38,
-        "chg_20d_pct": 0.27,
+        "price": 33.06,
+        "chg_1d_pct": 0.18,
+        "chg_5d_pct": 0.43,
+        "chg_20d_pct": 0.32,
         "label": "美元兌新台幣 (USD/TWD)"
       },
       "wti_oil": {
         "ticker": "CL=F",
-        "price": 77.28,
-        "chg_1d_pct": -5.65,
-        "chg_5d_pct": -7.06,
-        "chg_20d_pct": -10.69,
+        "price": 78.07,
+        "chg_1d_pct": -4.69,
+        "chg_5d_pct": -6.11,
+        "chg_20d_pct": -9.78,
         "label": "WTI 原油期貨 (USD/桶)"
       },
       "gold": {
         "ticker": "GC=F",
-        "price": 3754.8,
-        "chg_1d_pct": 0.24,
-        "chg_5d_pct": -0.75,
-        "chg_20d_pct": -6.14,
+        "price": 3742.8,
+        "chg_1d_pct": -0.08,
+        "chg_5d_pct": -1.07,
+        "chg_20d_pct": -6.44,
         "label": "黃金期貨 (USD/盎司)"
       },
       "spx": {
@@ -690,10 +691,10 @@
       }
     },
     "taiwan_ppp_fx_gauge": {
-      "usdtwd": 33.042,
+      "usdtwd": 33.06,
       "big_mac_implied_ppp": 13.18,
       "twd_ppp_undervaluation_pct": 60.1,
-      "usdtwd_5d_chg_pct": 0.38,
+      "usdtwd_5d_chg_pct": 0.43,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
@@ -820,7 +821,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-11 20:12:18",
+    "updated_at": "2026-12-11 21:14:23",
     "liquidity_stress_score": 94.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -856,7 +857,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-11 20:12:44",
+    "updated_at": "2026-12-11 21:14:52",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -895,27 +896,42 @@
       "assumed_payoff_ratio": 1.8,
       "full_kelly_pct": 34.7,
       "half_kelly_pct": 17.3,
-      "macro_stress_multiplier": 0.58,
-      "recommended_max_single_pos_pct": 10.1,
+      "macro_stress_multiplier": 0.44,
+      "recommended_max_single_pos_pct": 7.6,
       "constitution_a7_cap_pct": 25.0,
-      "note": "依半凱利準則與當前總經壓力 (64.0/100) 折減後，單檔個股建議上限為總資金 10.1%（嚴守憲法 <= 25.0%）。"
+      "note": "依半凱利準則與當前總經壓力 (86.0/100) 折減後，單檔個股建議上限為總資金 7.6%（嚴守憲法 <= 25.0%）。"
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-11 20:12:23",
+    "generated_at": "2026-12-11 21:14:30",
     "sources_status": {
-      "total_fetched": 69,
-      "unique_articles": 68,
+      "total_fetched": 68,
+      "unique_articles": 63,
       "feed_errors": []
     },
-    "news_risk_temperature": 66,
-    "news_regime": "YELLOW_CAUTION",
+    "news_risk_temperature": 84,
+    "news_regime": "RED_ALERT",
     "summary_counts": {
-      "red_nuke_alerts": 2,
-      "yellow_watch": 21,
-      "noise_filtered_out": 45
+      "red_nuke_alerts": 3,
+      "yellow_watch": 19,
+      "noise_filtered_out": 41
     },
     "red_nuke_top": [
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "美債殖利率曲線逼近倒掛 經濟衰退訊號呼之欲出？",
+        "summary": "Fed本周鷹派升息並預估明年再升兩次，美國10年期與2年期公債殖利率差縮至0.15個百分點，逼近倒掛。 歷史上1978年以來8次倒掛有6次後續出現衰退，平均相隔15個月；市場憂Fed再緊縮恐犯政策錯誤。 策略師建議在曲線轉陡前低配小型股與區域銀行，債市則偏好2至5年期債券。",
+        "published": "2026-12-11 13:00 UTC",
+        "url": "https://news.cnyes.com/news/id/6690691",
+        "level": "RED_NUKE",
+        "risk_score": 81,
+        "tags": [
+          "區域銀行風險",
+          "利率政策",
+          "美債殖利率"
+        ],
+        "hit_tickers": []
+      },
       {
         "source": "鉅亨網(us_stock)",
         "title": "Fed鷹派升息、科技股暴跌帶動避險買盤！美債需求增 可望連三日上漲",
@@ -966,7 +982,7 @@
         "source": "GoogleNews_MacroRisk",
         "title": "Gold rises on softer oil and yields, set for weekly loss on Fed rate-hike bets - Reuters",
         "summary": "Gold rises on softer oil and yields, set for weekly loss on Fed rate-hike bets Reuters",
-        "published": "Fri, 11 Dec 2026 10:11:24 GMT",
+        "published": "Fri, 11 Dec 2026 12:13:32 GMT",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
         "level": "YELLOW_WATCH",
         "risk_score": 72,
@@ -980,9 +996,24 @@
       },
       {
         "source": "鉅亨網(us_stock)",
+        "title": "美股何時見底？美銀列條件 股市流出千億美元只是其一",
+        "summary": "美銀認為硬著陸風險被低估，股市須流出約 1,000 億美元、投資級債流出約 500 億美元，才有望落底。 哈特尼特建議等 Fed 轉向降息、金融情勢轉鬆，再買進風險資產。 蘋果、好市多等 9 檔避險股自 10 月初上漲 19%，若資金轉進債市，恐成放空標的。",
+        "published": "2026-12-11 13:01 UTC",
+        "url": "https://news.cnyes.com/news/id/6691134",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "聯準會",
+          "利率政策",
+          "美股盤勢"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
         "title": "蘋果攜手LG進軍智慧家庭市場 推出全新軟硬體追趕亞馬遜、Google",
         "summary": "蘋果在美國開賣 7 款智慧家庭裝置，含 LG 合作視訊門鈴、警報攝影機、溫控器 Apple Home Collection 含室內外攝影機、智慧門鎖、感測器 Parks 指蘋果主控平台僅 10%，低於亞馬遜34%、Google13%；但80%用戶考慮換平台，市場2032年估達4,502億美元",
-        "published": "2026-12-11 12:00 UTC",
+        "published": "2026-12-11 12:40 UTC",
         "url": "https://news.cnyes.com/news/id/6690972",
         "level": "YELLOW_WATCH",
         "risk_score": 54,
@@ -990,21 +1021,6 @@
           "追蹤GOOGL",
           "科技權值AAPL",
           "持股GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(headline)",
-        "title": "AI債務風暴來襲！大盤崩跌，資金避風港?!",
-        "summary": "台股開低走低，終場跌2065.73點至36814.39點，三大法人合計賣超707.89億元。 美國通膨與AI資料中心融資疑慮升溫，Nscale傳停工，拖累美股與台指期重挫。 上市櫃11月營收6.77兆創新高，台積電、鴻海、聯發科營收亮眼，AI供應鏈續受惠。",
-        "published": "2026-12-11 10:53 UTC",
-        "url": "https://news.cnyes.com/news/id/6691013",
-        "level": "YELLOW_WATCH",
-        "risk_score": 54,
-        "tags": [
-          "通膨數據",
-          "台積電",
-          "美股盤勢"
         ],
         "hit_tickers": []
       },
@@ -1020,6 +1036,21 @@
           "聯準會",
           "台積電",
           "AI產業鏈"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "YahooFinance_Watchlist",
+        "title": "Elon Musk raises red flag just hours after Apple, Google and Microsoft team up on joint statement: ‘No longer secure’",
+        "summary": "AI may be raising the stakes.",
+        "published": "Fri, 11 Dec 2026 12:15:00 +0000",
+        "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-raises-red-flag-121500930.html?.tsrc=rss",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "追蹤GOOGL",
+          "科技權值AAPL",
+          "持股GOOGL"
         ],
         "hit_tickers": []
       },
@@ -1068,44 +1099,16 @@
         "hit_tickers": []
       },
       {
-        "source": "鉅亨網(us_stock)",
-        "title": "輝達利空出盡了嗎？10-Q揭監管、治理與成長風險 華爾街看法分歧",
-        "summary": "輝達10-Q確認ICFR重大缺失無須重編財報，但揭露出口管制、公司治理與新雲端客戶風險。 美國司法部、SEC、商務部調查潛在違規；台灣一名客戶出貨合規審查，罰款恐重大。 分析師稱新雲端業者貢獻60%營收增量，建設延誤或影響成長，股價承壓。",
-        "published": "2026-12-11 05:10 UTC",
-        "url": "https://news.cnyes.com/news/id/6689857",
+        "source": "CNBC_TopNews",
+        "title": "Nasdaq futures tick higher as traders try to recover from massive sell-off spurred by AI funding fears: Live updates",
+        "summary": "The artificial intelligence trade came under pressure again on Thursday, with Nvidia losing more than 5%.",
+        "published": "Fri, 11 Dec 2026 13:03:12 GMT",
+        "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "AI龍頭NVDA",
-          "財報動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(headline)",
-        "title": "這週盤面震盪這麼大、很多人抱股睡不好、該買、該賣、還是該等待？",
-        "summary": "台股重挫2065點、收36814點，主因AI雲端業者Nscale傳融資問題停建資料中心，加上通膨與Fed升息陰影壓抑科技股。 技術面短線仍在築底，需觀察35442點低點、10日線與月線能否站回，以及外資、台指期空單、台幣與融資變化。",
-        "published": "2026-12-11 09:29 UTC",
-        "url": "https://news.cnyes.com/news/id/6690848",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "利率政策",
-          "通膨數據"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?",
-        "summary": "N-able, Inc. has made Cove Data Protection for Google Workspace generally available, allowing managed service providers and IT teams to protect Gmail, Drive, Ca",
-        "published": "Fri, 11 Dec 2026 06:23:43 +0000",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "追蹤GOOGL",
-          "持股GOOGL"
+          "那斯達克",
+          "AI龍頭NVDA"
         ],
         "hit_tickers": []
       },
@@ -1122,11 +1125,25 @@
           "黃金動態"
         ],
         "hit_tickers": []
+      },
+      {
+        "source": "GoogleNews_MacroRisk",
+        "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 - Kitco",
+        "summary": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 Kitco",
+        "published": "Wed, 09 Dec 2026 19:11:23 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "聯準會",
+          "黃金動態"
+        ],
+        "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-11 20:12:44",
+    "updated_at": "2026-12-11 21:14:52",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 2,
@@ -1392,5 +1409,5 @@
       }
     ]
   },
-  "pending_commander_approvals": 76
+  "pending_commander_approvals": 77
 }
