@@ -1015,6 +1015,11 @@ def compute_dynamic_regime_and_erc(scan_data):
             'expansion': p_expand,
         },
     }
+    try:
+        import breadth_shadow
+        market_regime = breadth_shadow.evaluate_breadth_shadow(market_regime, scan_data)
+    except Exception as bs_err:
+        print(f"[BreadthShadow] 略過: {bs_err}")
 
     def build_erc_list(candidates, target_equity_pct, limit=8):
         picked = []
