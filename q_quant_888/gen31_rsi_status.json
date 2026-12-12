@@ -1,6 +1,6 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-13 04:10:16",
+  "updated_at": "2026-12-12 21:01:29",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -19,7 +19,7 @@
     "vix_defensive_trigger": 25.0
   },
   "snapshot": {
-    "trade_date": "2026-12-13",
+    "trade_date": "2026-12-12",
     "total_snapshotted": 267,
     "constitution_buy_passed": 2,
     "passed_buys": [
@@ -44,13 +44,13 @@
   "evaluation": {
     "newly_evaluated_5d": 0,
     "newly_evaluated_20d": 0,
-    "total_ledger_rows": 4788,
-    "total_tracked_days": 18,
-    "total_evaluated_5d": 2919,
+    "total_ledger_rows": 4521,
+    "total_tracked_days": 17,
+    "total_evaluated_5d": 2652,
     "total_evaluated_20d": 0,
-    "passed_buy_trades_5d": 22,
-    "passed_buy_winrate_5d": 54.5,
-    "passed_buy_avg_ret_5d": -0.02,
+    "passed_buy_trades_5d": 19,
+    "passed_buy_winrate_5d": 52.6,
+    "passed_buy_avg_ret_5d": 0.1,
     "vetoed_trades_5d": 5,
     "vetoed_avg_ret_5d": 0.06
   },
@@ -58,21 +58,21 @@
     "mode": "PROPOSAL_READY",
     "candidate_gen": 33,
     "baseline_oos": {
-      "trades": 48,
-      "win_rate": 47.92,
-      "avg_ret": -0.69,
+      "trades": 42,
+      "win_rate": 52.38,
+      "avg_ret": -0.32,
       "max_drawdown": 7.93
     },
     "candidate_oos": {
-      "trades": 41,
-      "win_rate": 53.66,
-      "avg_ret": -0.35,
+      "trades": 36,
+      "win_rate": 58.33,
+      "avg_ret": 0.05,
       "max_drawdown": 7.93
     },
-    "message": "發現更優候選世代 Gen 33 (OOS 勝率 47.92% -> 53.66%)，已通過憲法審計，待司令官核准！"
+    "message": "發現更優候選世代 Gen 33 (OOS 勝率 52.38% -> 58.33%)，已通過憲法審計，待司令官核准！"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-13 04:08:02",
+    "updated_at": "2026-12-12 21:01:16",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -199,14 +199,14 @@
       {
         "symbol": "APP",
         "market": "US",
-        "bias_ma60": 35.4,
-        "capped_to": 27.1
+        "bias_ma60": 36.25,
+        "capped_to": 27.76
       },
       {
         "symbol": "MSTR",
         "market": "US",
-        "bias_ma60": -51.57,
-        "capped_to": -48.28
+        "bias_ma60": -52.02,
+        "capped_to": -49.34
       }
     ],
     "market_robust_stats": {
@@ -218,8 +218,8 @@
       },
       "US": {
         "count": 126,
-        "bias_ma60_median": -8.61,
-        "bias_ma60_iqr": 18.845,
+        "bias_ma60_median": -8.715,
+        "bias_ma60_iqr": 19.275,
         "score_median": 37.0
       }
     },
@@ -263,46 +263,46 @@
       ],
       "US": [
         {
-          "symbol": "V",
-          "name": "威士",
-          "price": 429.4,
-          "bias_ma60": 6.41,
-          "fe_composite_z": 0.959
+          "symbol": "APP",
+          "name": "AppLovin",
+          "price": 448.46,
+          "bias_ma60": 36.25,
+          "fe_composite_z": 0.912
         },
         {
           "symbol": "MA",
           "name": "萬事達",
           "price": 661.33,
-          "bias_ma60": 6.22,
-          "fe_composite_z": 0.867
+          "bias_ma60": 6.5,
+          "fe_composite_z": 0.896
         },
         {
           "symbol": "ABNB",
           "name": "Airbnb",
-          "price": 189.61,
-          "bias_ma60": 9.9,
-          "fe_composite_z": 0.804
+          "price": 189.53,
+          "bias_ma60": 10.11,
+          "fe_composite_z": 0.802
         },
         {
-          "symbol": "NVO",
-          "name": "諾和諾德",
-          "price": 40.67,
-          "bias_ma60": 2.52,
-          "fe_composite_z": 0.66
+          "symbol": "FTNT",
+          "name": "飛塔",
+          "price": 173.14,
+          "bias_ma60": 8.46,
+          "fe_composite_z": 0.712
         },
         {
-          "symbol": "NXPI",
-          "name": "恩智浦",
-          "price": 252.0,
-          "bias_ma60": 2.36,
-          "fe_composite_z": 0.649
+          "symbol": "PANW",
+          "name": "Palo Alto",
+          "price": 439.62,
+          "bias_ma60": 16.55,
+          "fe_composite_z": 0.689
         }
       ]
     },
     "factor_mutual_information_5d": {
-      "score_mi": 0.0406,
-      "rsi14_mi": 0.0042,
-      "bias_ma60_mi": 0.0876
+      "score_mi": 0.0428,
+      "rsi14_mi": 0.0075,
+      "bias_ma60_mi": 0.0922
     }
   },
   "financial_audit": {
@@ -614,7 +614,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-13 04:08:09",
+    "updated_at": "2026-12-12 21:01:18",
     "macro_stress_score": 64.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -709,14 +709,14 @@
           "name": "艾司摩爾",
           "grade": "HIGH_EXPOSURE",
           "tag": "對中設備禁令＋歐洲能源成本曝險",
-          "price": 1313.11
+          "price": 1313.6
         },
         {
           "symbol": "NVDA",
           "name": "輝達",
           "grade": "HIGH_EXPOSURE",
           "tag": "對中晶片出口管制＋台海地緣溢價",
-          "price": 127.53
+          "price": 127.39
         },
         {
           "symbol": "2317.TW",
@@ -796,7 +796,7 @@
           "name": "Vertex Pharm",
           "grade": "INSULATED",
           "tag": "生技孤兒藥壟斷（零關稅敏感度）",
-          "price": 521.38
+          "price": 521.58
         },
         {
           "symbol": "XLE",
@@ -813,7 +813,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-13 04:08:15",
+    "updated_at": "2026-12-12 21:01:20",
     "liquidity_stress_score": 100.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -849,7 +849,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-13 04:10:15",
+    "updated_at": "2026-12-12 21:01:28",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -867,21 +867,21 @@
     "classifier_confusion_matrix": {
       "tp": 0,
       "fp": 0,
-      "fn": 1270,
-      "tn": 1649,
+      "fn": 1239,
+      "tn": 1413,
       "precision_pct": 0.0,
       "recall_pct": 0.0,
       "f1_score": 0.0
     },
     "market_fat_tail_audit": {
       "sample_size": 267,
-      "mean_ma60_bias_pct": -14.3,
-      "std_ma60_bias_pct": 14.23,
-      "skewness": -0.025,
-      "excess_kurtosis": 0.219,
+      "mean_ma60_bias_pct": -14.39,
+      "std_ma60_bias_pct": 14.34,
+      "skewness": -0.015,
+      "excess_kurtosis": 0.235,
       "below_ma60_breadth_pct": 85.8,
       "tail_status": "NORMAL_DISPERSION",
-      "note": "市場橫斷面分佈正常 (Skew=-0.03, Kurt=0.22)，85.8% 個股在季線下。"
+      "note": "市場橫斷面分佈正常 (Skew=-0.01, Kurt=0.24)，85.8% 個股在季線下。"
     },
     "half_kelly_position_sizing": {
       "assumed_win_rate_pct": 58.0,
@@ -895,7 +895,7 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-13 04:08:43",
+    "generated_at": "2026-12-12 21:01:23",
     "sources_status": {
       "total_fetched": 69,
       "unique_articles": 61,
@@ -905,8 +905,8 @@
     "news_regime": "YELLOW_CAUTION",
     "summary_counts": {
       "red_nuke_alerts": 2,
-      "yellow_watch": 23,
-      "noise_filtered_out": 36
+      "yellow_watch": 20,
+      "noise_filtered_out": 39
     },
     "red_nuke_top": [
       {
@@ -937,23 +937,6 @@
       }
     ],
     "yellow_watch_top": [
-      {
-        "source": "YahooFinance_Watchlist",
-        "title": "Gemini “Has Reached More Retail Consumers” Than Any Other Model, per Sebastian Mallaby. OpenAI Can’t Match Alphabet’s Reach",
-        "summary": "Key TakeawaysSebastian Mallaby says Alphabet (GOOG)‘s Gemini has reached more consumers than any other AI model, through Search, Android, Gmail and Apple (AAPL:",
-        "published": "Sat, 12 Dec 2026 17:06:21 +0000",
-        "url": "https://www.tikr.com/blog/sebastian-mallaby-gemini-consumer-reach-alphabet-openai?ref=yahoofinance&tlnk=yf-261212-pxw4f5hv&.tsrc=rss",
-        "level": "YELLOW_WATCH",
-        "risk_score": 74,
-        "tags": [
-          "追蹤GOOGL",
-          "科技權值AAPL",
-          "AI產業鏈"
-        ],
-        "hit_tickers": [
-          "AAPL"
-        ]
-      },
       {
         "source": "鉅亨網(us_stock)",
         "title": "美股「23小時交易」首周：輝達夜盤成交22億美元 亞洲投資人成主力",
@@ -1001,6 +984,21 @@
         "hit_tickers": []
       },
       {
+        "source": "YahooFinance_Watchlist",
+        "title": "Opinion: OpenAI, Anthropic and Google Have “a Data Network Effect,” per Nilay Patel. Alphabet’s Lead Gets Harder to Catch",
+        "summary": "Key TakeawaysThe Verge’s Nilay Patel said OpenAI, Anthropic and Google have a data network effect, where their products improve as usage grows. Alphabet has the",
+        "published": "Sat, 12 Dec 2026 11:22:41 +0000",
+        "url": "https://www.tikr.com/blog/opinion-openai-anthropic-and-google-have-a-data-network-effect-per-nilay-patel-alphabets-lead-gets-harder-to-catch?ref=yahoofinance&tlnk=yf-261212-rccvxwg6&.tsrc=rss",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "追蹤GOOGL",
+          "AI產業鏈",
+          "持股GOOGL"
+        ],
+        "hit_tickers": []
+      },
+      {
         "source": "GoogleNews_MacroRisk",
         "title": "Gold hits three-week high as Fed Chairman Warsh's remarks weigh on yields - CNBC",
         "summary": "Gold hits three-week high as Fed Chairman Warsh's remarks weigh on yields CNBC",
@@ -1012,20 +1010,6 @@
           "聯準會",
           "殖利率變動",
           "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(us_stock)",
-        "title": "下週美股大事一次看！Anthropic 3.03億股解禁、甲骨文美光財報登場、四巫日同步引爆",
-        "summary": "下週美股聚焦甲骨文、美光、Nike等財報，並有11月零售銷售、ECB利率決議與G20會議 Anthropic IPO承銷研究靜默期週一結束，約3.03億股閉鎖期屆滿，市場關注其上市後股價表現 週五迎四巫日，期貨與選擇權同步到期，嘉年華、達登財報及《復仇者聯盟》與《沙丘》同日上映受矚目",
-        "published": "2026-12-12 14:10 UTC",
-        "url": "https://news.cnyes.com/news/id/6691657",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "美股盤勢",
-          "財報動態"
         ],
         "hit_tickers": []
       },
@@ -1086,29 +1070,43 @@
         "hit_tickers": []
       },
       {
-        "source": "CNBC_TopNews",
-        "title": "Trump's approval rating on inflation just hit a new all-time low, CNBC survey shows",
-        "summary": "CNBC's All-America Economic Survey found voter approval of Trump's handling of inflation and the cost of living fell to a record low.",
-        "published": "Sat, 12 Dec 2026 13:01:01 GMT",
-        "url": "https://www.cnbc.com/2026/12/12/trump-inflation-approval-cnbc-survey.html",
+        "source": "YahooFinance_Watchlist",
+        "title": "Suppliers May Be Building for More Capex Than “We Can Actually Install,” per a Fund Manager. Bad News for Nvidia",
+        "summary": "Key TakeawaysAlger’s Ankur Crawford warned that the AI supply chain is building for more capital spending than the US may be able to install. Alphabet, Amazon, ",
+        "published": "Sat, 12 Dec 2026 12:05:47 +0000",
+        "url": "https://www.tikr.com/blog/suppliers-may-be-building-for-more-capex-than-we-can-actually-install-per-a-fund-manager-bad-news-for-nvidia?ref=yahoofinance&tlnk=yf-261212-qrrqf6hh&.tsrc=rss",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "川普政策",
-          "通膨數據"
+          "AI龍頭NVDA",
+          "追蹤GOOGL"
         ],
         "hit_tickers": []
       },
       {
         "source": "YahooFinance_Watchlist",
-        "title": "Gold Has No CEO, No Earnings and No Dividend. Here’s Why Retirees Still Buy It",
-        "summary": "Gold is down 14% this year while inflation runs hot, yet retirees keep buying a metal that pays nothing. Before you add any to your IRA, three tests decide whet",
-        "published": "Sat, 12 Dec 2026 15:00:51 +0000",
-        "url": "https://247wallst.com/personal-finance/2026/12/12/gold-has-no-ceo-no-earnings-and-no-dividend-heres-why-retirees-still-buy-it/?.tsrc=rss",
+        "title": "Google’s AI Glasses Start at $395. Snap’s $2,195 Specs Have a Big Problem",
+        "summary": "Key TakeawaysGoogle’s Gemini glasses went on sale Dec. 10 starting at $395, in frames from Warby Parker and Gentle Monster, a week after Snap began shipping its",
+        "published": "Sat, 12 Dec 2026 11:05:42 +0000",
+        "url": "https://www.tikr.com/blog/googles-ai-glasses-start-at-395-snaps-2195-specs-have-a-big-problem?ref=yahoofinance&tlnk=yf-261212-76m9jf25&.tsrc=rss",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "通膨數據",
+          "追蹤GOOGL",
+          "持股GOOGL"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "GoogleNews_MacroRisk",
+        "title": "Spot gold set for biggest intraday drop in over one month as Fed outlook weighs - CNBC",
+        "summary": "Spot gold set for biggest intraday drop in over one month as Fed outlook weighs CNBC",
+        "published": "Thu, 10 Dec 2026 05:22:03 GMT",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBpVVlMc0R6NGFtY3FDekNXRm1sV1pHUlFvRmp5Nzh4VDZtWjNuS1RSR0U3ZUNZdGl3TGFJWnM2eU9vcU5Gdi1XYkFXcXRmM1g5V0lmd3o4eVlmVnpndlRlb3Z1S2FLT3JQc3ZYeWRPSUJHd2syRkpiSmhZLS1jd9IBgwFBVV95cUxQUlhUNWo3UXk3WnhUZHlnMlYtcHF3NzNLRlpjYUNua3R1aWdlRUFORE1zYjJLYUprS0xPY3NmMG9tNkozNWtZR2NJVDFvZjFTNFlaQlhCOWdral8xb2wydTdQZzBPeGJ5UDB1Z2ozNXdaeHhvaXFGQzlpSUJSaFpxQXNCaw?oc=5",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "聯準會",
           "黃金動態"
         ],
         "hit_tickers": []
@@ -1116,7 +1114,7 @@
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-13 04:10:15",
+    "updated_at": "2026-12-12 21:01:28",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 1,
@@ -1163,7 +1161,7 @@
         "label": "黃金避險穩定器",
         "role": "CORE",
         "price": 340.79,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 378.03,
         "weekly_mtf_ok": false,
         "avwap60": 361.29,
@@ -1180,7 +1178,7 @@
         "label": "短債現金盾",
         "role": "CORE",
         "price": 100.55,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 100.56,
         "weekly_mtf_ok": false,
         "avwap60": 100.56,
@@ -1196,7 +1194,7 @@
         "symbol": "GOOGL",
         "label": "Alphabet (已出清觀察)",
         "role": "SATELLITE",
-        "price": 268.85,
+        "price": 268.78,
         "price_source": "統一金贏島即時 (20261211)",
         "ma100_20w": 324.46,
         "weekly_mtf_ok": false,
@@ -1204,7 +1202,7 @@
         "above_avwap60": false,
         "atr14": 10.37,
         "atr_pct": 3.86,
-        "chandelier_stop_2_5x": 264.82,
+        "chandelier_stop_2_5x": 264.75,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
@@ -1214,7 +1212,7 @@
         "label": "美國軍工防禦",
         "role": "SATELLITE",
         "price": 73.34,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 73.62,
         "weekly_mtf_ok": false,
         "avwap60": 70.08,
@@ -1231,7 +1229,7 @@
         "label": "前進保險防禦",
         "role": "SATELLITE",
         "price": 223.23,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 220.67,
         "weekly_mtf_ok": true,
         "avwap60": 221.94,
@@ -1247,15 +1245,15 @@
         "symbol": "NVDA",
         "label": "AI 算力龍頭",
         "role": "SATELLITE",
-        "price": 127.53,
+        "price": 127.39,
         "price_source": "統一金贏島即時 (20261211)",
-        "ma100_20w": 201.31,
+        "ma100_20w": 201.3,
         "weekly_mtf_ok": false,
         "avwap60": 172.93,
         "above_avwap60": false,
         "atr14": 11.29,
-        "atr_pct": 8.85,
-        "chandelier_stop_2_5x": 125.62,
+        "atr_pct": 8.86,
+        "chandelier_stop_2_5x": 125.48,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
@@ -1367,7 +1365,7 @@
         "label": "元大台灣50",
         "role": "CORE",
         "price": 86.15,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 103.47,
         "weekly_mtf_ok": false,
         "avwap60": 97.99,
@@ -1381,5 +1379,5 @@
       }
     ]
   },
-  "pending_commander_approvals": 91
+  "pending_commander_approvals": 88
 }
