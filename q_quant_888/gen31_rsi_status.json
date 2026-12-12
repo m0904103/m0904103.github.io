@@ -1,6 +1,6 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-13 07:19:27",
+  "updated_at": "2026-12-13 07:20:19",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -48,31 +48,42 @@
     "total_tracked_days": 18,
     "total_evaluated_5d": 2919,
     "total_evaluated_20d": 0,
+    "total_backfilled_20d_shadow": 43,
     "passed_buy_trades_5d": 22,
     "passed_buy_winrate_5d": 54.5,
     "passed_buy_avg_ret_5d": -0.02,
+    "passed_buy_trades_20d": 43,
+    "passed_buy_winrate_20d": 41.9,
+    "passed_buy_avg_ret_20d": -0.91,
+    "regime_20d_comparison": {
+      "current_regime": {
+        "BEAR_LIQUIDITY_CRISIS": {
+          "trades": 43,
+          "winrate_20d": 41.9,
+          "avg_ret_20d": -0.91
+        }
+      },
+      "shadow_regime": {
+        "BEAR_LIQUIDITY_CRISIS": {
+          "trades": 43,
+          "winrate_20d": 41.9,
+          "avg_ret_20d": -0.91
+        }
+      }
+    },
     "vetoed_trades_5d": 5,
     "vetoed_avg_ret_5d": 0.06
   },
   "evolution": {
-    "mode": "PROPOSAL_READY",
-    "candidate_gen": 33,
-    "baseline_oos": {
-      "trades": 48,
-      "win_rate": 47.92,
-      "avg_ret": -0.69,
-      "max_drawdown": 7.93
-    },
-    "candidate_oos": {
-      "trades": 41,
-      "win_rate": 53.66,
-      "avg_ret": -0.35,
-      "max_drawdown": 7.93
-    },
-    "message": "發現更優候選世代 Gen 33 (OOS 勝率 47.92% -> 53.66%)，已通過憲法審計，待司令官核准！"
+    "mode": "ACCUMULATING",
+    "evaluated_oos_samples": 11,
+    "total_passed_buy_5d": 22,
+    "required_samples": 100,
+    "frozen_candidate_gen": 33,
+    "message": "依防過擬合規則：OOS 交易數 11/100 筆（< 100 筆），禁止提案新世代，凍結 Gen 33 直到達標。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-13 07:19:15",
+    "updated_at": "2026-12-13 07:20:07",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -614,7 +625,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-13 07:19:18",
+    "updated_at": "2026-12-13 07:20:09",
     "macro_stress_score": 64.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -813,7 +824,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-13 07:19:19",
+    "updated_at": "2026-12-13 07:20:11",
     "liquidity_stress_score": 100.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -849,7 +860,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-13 07:19:27",
+    "updated_at": "2026-12-13 07:20:19",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -895,7 +906,7 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-13 07:19:22",
+    "generated_at": "2026-12-13 07:20:13",
     "sources_status": {
       "total_fetched": 69,
       "unique_articles": 60,
@@ -1132,7 +1143,7 @@
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-13 07:19:27",
+    "updated_at": "2026-12-13 07:20:19",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 1,
@@ -1396,6 +1407,18 @@
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
       }
     ]
+  },
+  "shadow_universe_scan": {
+    "status": "SHADOW_ONLY_NO_TRADE",
+    "as_of": "2026-12-13 07:20:19",
+    "source": "PSC_ALL_QUOTES",
+    "full_universe_scanned": 267,
+    "shadow_pool_size": 0,
+    "shadow_passed_count": 0,
+    "shadow_passed_sample": [],
+    "current_pool_size": 267,
+    "overlap_with_267_count": 0,
+    "overlap_with_267_pct": 0.0
   },
   "pending_commander_approvals": 94
 }

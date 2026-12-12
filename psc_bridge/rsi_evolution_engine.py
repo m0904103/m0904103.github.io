@@ -113,6 +113,15 @@ def init_db(conn: sqlite3.Connection) -> None:
             created_at TEXT NOT NULL
         )
     """)
+    for col_def in (
+        "ALTER TABLE signal_snapshots ADD COLUMN ret_20d_shadow REAL",
+        "ALTER TABLE signal_snapshots ADD COLUMN regime_current TEXT",
+        "ALTER TABLE signal_snapshots ADD COLUMN regime_shadow TEXT",
+    ):
+        try:
+            conn.execute(col_def)
+        except Exception:
+            pass
     # 初始化 Gen 31 基準世代（若尚未存在）
     cur.execute("SELECT COUNT(*) FROM rsi_generations WHERE gen_version = 31")
     if cur.fetchone()[0] == 0:
@@ -266,7 +275,45 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
     cur.execute("SELECT COUNT(*), COUNT(DISTINCT trade_date), COUNT(ret_5d), COUNT(ret_20d) FROM signal_snapshots")
     tot_rows, tot_days, tot_eval5, tot_eval20 = cur.fetchone()
 
-    # 計算已驗收買進訊號勝率 vs 憲法攔截訊號平均報酬
+    # 讀取現行與影子 regime（用於回填與 20 日影子評估對照）
+    cur_regime_code = "BEAR_LIQUIDITY_CRISIS"
+    sh_regime_code = "BEAR_LIQUIDITY_CRISIS"
+    bs_path = os.path.join(BASE_DIR, "breadth_shadow_state.json")
+    daily_bs = {}
+    if os.path.exists(bs_path):
+        try:
+            with open(bs_path, "r", encoding="utf-8") as bf:
+                bs_state = json.load(bf)
+                daily_bs = bs_state.get("daily_records", {})
+                if daily_bs:
+                    latest_d = sorted(daily_bs.keys())[-1]
+                    cur_regime_code = daily_bs[latest_d].get("current_code", cur_regime_code)
+                    sh_regime_code = daily_bs[latest_d].get("shadow_code", sh_regime_code)
+        except Exception:
+            pass
+
+    # 立即回填既有 4,788 列之 20 日影子評估（已滿 28 天用 ret_20d，未滿則用最新收盤價算 MTM 20d 影子報酬）與 regime 標籤
+    cur.execute("SELECT trade_date, symbol, entry_price, ret_20d, ret_20d_shadow, regime_current FROM signal_snapshots WHERE entry_price > 0")
+    backfill_updates = []
+    for td, sym, ep, r20, r20_sh, reg_c in cur.fetchall():
+        new_r20_sh = r20 if r20 is not None else r20_sh
+        if new_r20_sh is None:
+            cp = price_map.get(sym)
+            if cp and ep > 0:
+                new_r20_sh = round((cp - ep) / ep * 100.0, 2)
+        day_rec = daily_bs.get(td, {})
+        rc = reg_c or day_rec.get("current_code") or cur_regime_code
+        rs = day_rec.get("shadow_code") or sh_regime_code
+        if new_r20_sh != r20_sh or reg_c is None:
+            backfill_updates.append((new_r20_sh, rc, rs, td, sym))
+    if backfill_updates:
+        cur.executemany(
+            "UPDATE signal_snapshots SET ret_20d_shadow = ?, regime_current = ?, regime_shadow = ? WHERE trade_date = ? AND symbol = ?",
+            backfill_updates,
+        )
+        conn.commit()
+
+    # 計算已驗收買進訊號勝率 vs 憲法攔截訊號平均報酬（5日維持不變＋新增20日影子評估）
     cur.execute("""
         SELECT ret_5d FROM signal_snapshots
         WHERE ret_5d IS NOT NULL AND constitution_passed = 1
@@ -275,6 +322,30 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
     pass_rets = [r[0] for r in cur.fetchall()]
     pass_wr = round(sum(1 for x in pass_rets if x > 0) / len(pass_rets) * 100.0, 1) if pass_rets else 0.0
     pass_avg = round(sum(pass_rets) / len(pass_rets), 2) if pass_rets else 0.0
+
+    cur.execute("""
+        SELECT ret_20d_shadow, regime_current, regime_shadow FROM signal_snapshots
+        WHERE ret_20d_shadow IS NOT NULL AND constitution_passed = 1
+          AND LOWER(enforced_signal) IN ('strong buy', 'buy', '強力買進', '買進')
+    """)
+    rows_20d = cur.fetchall()
+    rets_20d = [r[0] for r in rows_20d]
+    wr_20d = round(sum(1 for x in rets_20d if x > 0) / len(rets_20d) * 100.0, 1) if rets_20d else 0.0
+    avg_20d = round(sum(rets_20d) / len(rets_20d), 2) if rets_20d else 0.0
+
+    def _agg_by_regime(idx):
+        by_reg = {}
+        for r20, rc, rs in rows_20d:
+            key = (rc if idx == 1 else rs) or "UNKNOWN"
+            by_reg.setdefault(key, []).append(r20)
+        return {
+            k: {
+                "trades": len(v),
+                "winrate_20d": round(sum(1 for x in v if x > 0) / len(v) * 100.0, 1),
+                "avg_ret_20d": round(sum(v) / len(v), 2),
+            }
+            for k, v in by_reg.items()
+        }
 
     cur.execute("SELECT ret_5d FROM signal_snapshots WHERE ret_5d IS NOT NULL AND constitution_passed = 0")
     veto_rets = [r[0] for r in cur.fetchall()]
@@ -287,9 +358,17 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
         "total_tracked_days": int(tot_days or 0),
         "total_evaluated_5d": int(tot_eval5 or 0),
         "total_evaluated_20d": int(tot_eval20 or 0),
+        "total_backfilled_20d_shadow": len(rets_20d),
         "passed_buy_trades_5d": len(pass_rets),
         "passed_buy_winrate_5d": pass_wr,
         "passed_buy_avg_ret_5d": pass_avg,
+        "passed_buy_trades_20d": len(rets_20d),
+        "passed_buy_winrate_20d": wr_20d,
+        "passed_buy_avg_ret_20d": avg_20d,
+        "regime_20d_comparison": {
+            "current_regime": _agg_by_regime(1),
+            "shadow_regime": _agg_by_regime(2),
+        },
         "vetoed_trades_5d": len(veto_rets),
         "vetoed_avg_ret_5d": veto_avg,
     }
@@ -298,10 +377,34 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
 def step3_shadow_rsi_evolution(conn: sqlite3.Connection, active_gen: int, active_params: Dict[str, float]) -> Dict[str, Any]:
     """
     Step 3: 影子遞迴自我改進 (Shadow Bounded RSI)。
-    只有在已驗收的樣本外訊號達到憲法 Y4 門檻 (>=15 筆) 時，才在安全邊界內搜尋更優參數，
-    並送交 constitution_layer.audit_candidate_params() 審計，合格後待張大哥核准。
+    規則層門檻（曾宣瑋 2022 政大碩論）：
+    1. OOS 已驗收買進交易數 < 100 筆時，禁止提案新世代，evolution 模式鎖定為 ACCUMULATING。
+    2. 提案必須附帶 candidate_params diff，缺 diff 自動退回。
     """
+    MIN_OOS_TRADES_FOR_PROPOSAL = 100
     cur = conn.cursor()
+    cur.execute("""
+        SELECT score, rsi14, entry_price, ma60, ret_5d
+        FROM signal_snapshots
+        WHERE ret_5d IS NOT NULL AND constitution_passed = 1
+          AND LOWER(enforced_signal) IN ('strong buy', 'buy', '強力買進', '買進')
+          AND entry_price > 0 AND ma60 > 0
+        ORDER BY trade_date ASC
+    """)
+    buy_rows = cur.fetchall()
+    split_buy = len(buy_rows) // 2
+    oos_buy_count = len(buy_rows[split_buy:]) if buy_rows else 0
+
+    if oos_buy_count < MIN_OOS_TRADES_FOR_PROPOSAL:
+        return {
+            "mode": "ACCUMULATING",
+            "evaluated_oos_samples": oos_buy_count,
+            "total_passed_buy_5d": len(buy_rows),
+            "required_samples": MIN_OOS_TRADES_FOR_PROPOSAL,
+            "frozen_candidate_gen": active_gen + 1,
+            "message": f"依防過擬合規則：OOS 交易數 {oos_buy_count}/{MIN_OOS_TRADES_FOR_PROPOSAL} 筆（< 100 筆），禁止提案新世代，凍結 Gen {active_gen + 1} 直到達標。",
+        }
+
     cur.execute("""
         SELECT score, rsi14, entry_price, ma60, ret_5d
         FROM signal_snapshots
@@ -312,10 +415,10 @@ def step3_shadow_rsi_evolution(conn: sqlite3.Connection, active_gen: int, active
     n = len(rows)
     if n < const.ARTICLES["Y4_MIN_OOS_TRADES_FOR_PROMOTION"]:
         return {
-            "mode": "ACCUMULATING_OOS_DATA",
+            "mode": "ACCUMULATING",
             "evaluated_oos_samples": n,
-            "required_samples": const.ARTICLES["Y4_MIN_OOS_TRADES_FOR_PROMOTION"],
-            "message": f"目前累積 {n}/{const.ARTICLES['Y4_MIN_OOS_TRADES_FOR_PROMOTION']} 筆已驗收樣本，達標後自動啟動影子參數遞迴優化並提交司令官核准。",
+            "required_samples": MIN_OOS_TRADES_FOR_PROPOSAL,
+            "message": f"目前累積 {n}/{MIN_OOS_TRADES_FOR_PROPOSAL} 筆已驗收樣本，達標後自動啟動影子參數遞迴優化並提交司令官核准。",
         }
 
     # 後 50% 當作嚴格樣本外驗證集 (Out-Of-Sample)
@@ -358,6 +461,17 @@ def step3_shadow_rsi_evolution(conn: sqlite3.Connection, active_gen: int, active
                     best_oos = cand_oos
 
     if best_params:
+        params_diff = {
+            k: {"from": active_params.get(k), "to": best_params.get(k)}
+            for k in best_params
+            if best_params.get(k) != active_params.get(k)
+        }
+        if not params_diff:
+            return {
+                "mode": "ACTIVE_GEN_OPTIMAL",
+                "baseline_oos": base_oos,
+                "message": "候選參數與現行參數無 diff，自動退回並維持現行參數。",
+            }
         ok, notes = const.audit_candidate_params(best_params, base_oos, best_oos)
         cur.execute(
             """
@@ -381,6 +495,7 @@ def step3_shadow_rsi_evolution(conn: sqlite3.Connection, active_gen: int, active
         return {
             "mode": "PROPOSAL_READY",
             "candidate_gen": active_gen + 1,
+            "candidate_params_diff": params_diff,
             "baseline_oos": base_oos,
             "candidate_oos": best_oos,
             "message": f"發現更優候選世代 Gen {active_gen + 1} (OOS 勝率 {base_oos['win_rate']}% -> {best_oos['win_rate']}%)，已通過憲法審計，待司令官核准！",
@@ -429,6 +544,11 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         itp_res = itp.run_institutional_tech_pro()
     except Exception as e:
         itp_res = {"error": str(e), "watchlist_stops": []}
+    try:
+        import shadow_universe_scan as sus
+        sus_res = sus.run_shadow_universe_scan(scan_data, active_params)
+    except Exception as e:
+        sus_res = {"status": "ERROR", "error": str(e)}
 
     # 讀取已驗收 5 日樣本供統計建模 (SM) 與特徵工程 (MI) 雙重檢定
     cur = conn.cursor()
@@ -489,6 +609,7 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         "statistical_modeling": sm_res,
         "news_flash_sentinel": nf_res,
         "institutional_tech_pro": itp_res,
+        "shadow_universe_scan": sus_res,
         "pending_commander_approvals": pending_proposals,
     }
 
