@@ -1,6 +1,6 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-12 08:20:09",
+  "updated_at": "2026-12-12 11:32:39",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -72,7 +72,7 @@
     "message": "發現更優候選世代 Gen 33 (OOS 勝率 52.38% -> 58.33%)，已通過憲法審計，待司令官核准！"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-12 08:19:42",
+    "updated_at": "2026-12-12 11:32:07",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -614,7 +614,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-12 08:19:47",
+    "updated_at": "2026-12-12 11:32:13",
     "macro_stress_score": 64.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -813,17 +813,13 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-12 08:19:52",
-    "liquidity_stress_score": 100.0,
+    "updated_at": "2026-12-12 11:32:21",
+    "liquidity_stress_score": 82.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
-      "us10y_pct": 4.883,
-      "us5y_pct": 4.734,
-      "us3m_pct": 4.245,
-      "spread_10y_3m_bps": 63.8,
-      "spread_10y_5y_bps": 14.9,
-      "curve_state": "BEAR_STEEPENING_FISCAL_STRESS",
-      "note": "10Y-3M 正斜率 +63.8 bps 但長端利率飆破 4.75%（熊市陡峭化）：債市正在懲罰通膨與財政赤字。"
+      "status": "UNAVAILABLE",
+      "spread_10y_3m_bps": null,
+      "spread_10y_5y_bps": null
     },
     "fisher_real_rate": {
       "nominal_10y_pct": 4.883,
@@ -849,7 +845,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-12 08:20:09",
+    "updated_at": "2026-12-12 11:32:39",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -895,47 +891,31 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-12 08:19:55",
+    "generated_at": "2026-12-12 11:32:24",
     "sources_status": {
       "total_fetched": 69,
-      "unique_articles": 59,
+      "unique_articles": 62,
       "feed_errors": []
     },
-    "news_risk_temperature": 100,
+    "news_risk_temperature": 84,
     "news_regime": "RED_ALERT",
     "summary_counts": {
-      "red_nuke_alerts": 4,
-      "yellow_watch": 22,
-      "noise_filtered_out": 33
+      "red_nuke_alerts": 3,
+      "yellow_watch": 25,
+      "noise_filtered_out": 34
     },
     "red_nuke_top": [
       {
         "source": "鉅亨網(us_stock)",
-        "title": "〈美股盤後〉晶片股反彈仍難翻身！道瓊、標普週跌逾3% 那指終止連二週漲",
-        "summary": "聯準會升息1碼並釋偏鷹點陣圖，美11月CPI年增3.7%，市場重估資金成本與降息預期。 美股週五漲跌互見，那指漲1.09%、費半飆4.24%；博通、美光、Meta領漲，能源股受油價重挫拖累。 AI融資疑慮未消，Nscale停建資料中心引發回檔；GameStop擬售逾6億股新股，股價暴跌17.56%。",
-        "published": "2026-12-11 21:43 UTC",
-        "url": "https://news.cnyes.com/news/id/6690796",
+        "title": "CoreWeave五年違約機率68%！專家為何認為市場恐慌過頭？",
+        "summary": "CoreWeave 五年期 CDS 隱含違約機率達 68%，但專家認為短期破產風險遭放大。 CoreWeave 待履行訂單達 1,325 億美元，第三季 98% 營收來自照付不議合約。 選擇權專家估算 Jane Street 實質入股成本近 40 美元，並提出逆勢策略。",
+        "published": "2026-12-12 01:50 UTC",
+        "url": "https://news.cnyes.com/news/id/6691382",
         "level": "RED_NUKE",
-        "risk_score": 100,
+        "risk_score": 90,
         "tags": [
-          "重挫警報",
-          "CPI通膨",
-          "聯準會",
-          "利率政策"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(us_stock)",
-        "title": "Megaspeed 撇清輝達轉運案新被告 路透：黃樂早核准過與其旗下公司合作",
-        "summary": "美國司法部起訴利通電子實控人邵樹偉，指其參與將逾25億美元、搭載輝達晶片的伺服器轉運至中國。 Megaspeed 隔天聲明撇清邵樹偉，稱他從未是員工、也未獲授權代表公司行事。 路透查得 Megaspeed 曾與 Letact Cloud 往來，2024年6月核准1.9億美元雲端服務協議。",
-        "published": "2026-12-11 19:45 UTC",
-        "url": "https://news.cnyes.com/news/id/6691368",
-        "level": "RED_NUKE",
-        "risk_score": 80,
-        "tags": [
-          "重大訴訟",
-          "AI龍頭NVDA"
+          "破產危機",
+          "債務違約"
         ],
         "hit_tickers": []
       },
@@ -970,16 +950,16 @@
     "yellow_watch_top": [
       {
         "source": "鉅亨網(us_stock)",
-        "title": "AI晶片需求推升物價！Fed古爾斯比：升息恐需更積極",
-        "summary": "古爾斯比指出，AI 晶片需求推升電子產品價格，服務通膨也可能惡化，Fed 恐須更積極因應。 電子產品通膨目前達 15%，11 月 CPI 中的電腦軟體與配件價格年增 25.4%。 Fed 周三升息 1 碼至 4%–4.25%。古爾斯比表示，就業市場穩定，通膨仍是主要問題，因此支持升息。",
-        "published": "2026-12-11 17:58 UTC",
-        "url": "https://news.cnyes.com/news/id/6691316",
+        "title": "白宮代川普發信要求降息 Fed理事華勒：我看完就刪了",
+        "summary": "Fed升息1碼並暗示續升，華勒稱川普幕僚寄信要求降息，他看完即刪，未影響決策。 華勒指核心通膨年率仍約3%，11月核心CPI年增2.9%，通膨回到2%進展有限。 點陣圖顯示明年可能再升息2至3次；華勒稱須先見通膨下降並維持一段時間，利率才會回落。",
+        "published": "2026-12-12 02:20 UTC",
+        "url": "https://news.cnyes.com/news/id/6691477",
         "level": "YELLOW_WATCH",
         "risk_score": 72,
         "tags": [
-          "聯準會",
           "CPI通膨",
           "利率政策",
+          "川普政策",
           "通膨數據"
         ],
         "hit_tickers": []
@@ -999,6 +979,36 @@
         "hit_tickers": [
           "SPY"
         ]
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "Fed再升息 為何美股牛市仍可望延續？",
+        "summary": "Fed本周升息後美股先漲後挫，MarketWatch專欄作家Mark Hulbert稱升息未必終結多頭。 1979年來威爾夏5000指數顯示，升息後3、6、12個月平均都上漲，且每輪第3次升息後報酬最佳。 Hulbert指經濟動能仍強，標普成分股Q4獲利年增率估29.5%，市場多已提前反映升息。",
+        "published": "2026-12-12 02:50 UTC",
+        "url": "https://news.cnyes.com/news/id/6689878",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "利率政策",
+          "美股盤勢",
+          "美股大盤"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "Fed華勒支持升息1碼：利率預測已釋出足夠鷹派訊號",
+        "summary": "華勒支持聯準會本週升息1碼，未因主張更大幅度而異議。 他稱經濟預測摘要已釋出「非常鷹派」訊號，暗示2027年還可能再升息2至3次。 9位官員預期明年升息2次、8位預期再升1碼；華勒稱通膨不能只等衝擊自行消退。",
+        "published": "2026-12-12 01:00 UTC",
+        "url": "https://news.cnyes.com/news/id/6691418",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "聯準會",
+          "利率政策",
+          "通膨數據"
+        ],
+        "hit_tickers": []
       },
       {
         "source": "鉅亨網(us_stock)",
@@ -1027,21 +1037,6 @@
           "利率政策",
           "通膨數據",
           "美股大盤"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(headline)",
-        "title": "〈貴金屬盤後〉Fed明年預料進一步升息 黃金周線下跌1.7%",
-        "summary": "美元與美債殖利率走軟，黃金周五反彈，現貨漲1.2%至每盎司3,726.90美元 Fed周三升息1碼並暗示明年續緊縮，金價本周仍跌1.7%，市場憂升息壓力 香港與LBMA簽授權協議，新黃金清算交割系統將採用Good Delivery List",
-        "published": "2026-12-11 22:57 UTC",
-        "url": "https://news.cnyes.com/news/id/6690828",
-        "level": "YELLOW_WATCH",
-        "risk_score": 54,
-        "tags": [
-          "利率政策",
-          "美債殖利率",
-          "黃金動態"
         ],
         "hit_tickers": []
       },
@@ -1092,6 +1087,34 @@
       },
       {
         "source": "鉅亨網(us_stock)",
+        "title": "黃仁勳回鍋漲幅快吐光！輝達深陷調查風暴 川普介入角色遭國會盯上",
+        "summary": "輝達補交10-Q稱白宮高階幕僚透過外部法律顧問，保證黃仁勳回鍋執行長無國安疑慮，未提川普或范斯。 黃仁勳遭眾院閉門質詢、Waters致函SEC要求調查川普介入與揭露是否合規，稱公開說法與申報有出入。 輝達本周跌8%至127.53美元，較10月高點回跌47%，川普言論與實際經過落差加深市場不安。",
+        "published": "2026-12-12 01:30 UTC",
+        "url": "https://news.cnyes.com/news/id/6691442",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "川普政策",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "通膨超標已五年多 Fed理事庫克：可能還需升息2至3次",
+        "summary": "庫克：Fed緊縮力道仍不足，可能還需升息2到3次，通膨仍是最關切問題。 她稱通膨率高於2%目標已逾5年，最擔心通膨預期失錨，但目前美國尚未見跡象。 古爾斯比稱通膨若惡化恐加快升息；巴金主張放慢，華勒也稱可能還需升息數次。",
+        "published": "2026-12-12 00:20 UTC",
+        "url": "https://news.cnyes.com/news/id/6691446",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "利率政策",
+          "通膨數據"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
         "title": "美股重點新聞摘要2026年12月12日",
         "summary": "美商務部BIS新規擴大量子運算、先進半導體技術出口管制，四類設備、軟體與技術須全球出口許可。 川普簽國安備忘錄，要求聯邦機關用AI掃描漏洞、加速處理老舊設備與強化資安資訊共享。 巴克萊警告Fed鷹派，聖誕行情恐落空、股市仍有下行風險；國防與防禦類股成亮點。",
         "published": "2026-12-12 00:00 UTC",
@@ -1103,53 +1126,11 @@
           "美股盤勢"
         ],
         "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(us_stock)",
-        "title": "標普12月開局創八年最差！美股能否靠聖誕行情翻身？",
-        "summary": "美股週五反彈，標普漲0.3%、那指漲1.1%，但仍未扭轉12月前九個交易日為2018年來最差。 歷史數據顯示，標普若截至12月第二個週五累跌逾3%，後續聖誕行情10次有8次上漲，平均漲1.5%。 CappThesis創辦人Cappelleri稱，後市關鍵看逢低買盤是否續進場，且漲勢能否擴及更多個股。",
-        "published": "2026-12-11 23:24 UTC",
-        "url": "https://news.cnyes.com/news/id/6691422",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "美股盤勢",
-          "美股大盤"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "鉅亨網(headline)",
-        "title": "大摩預測亞洲降息路線圖：2027下半年啟動、2028年初更多央行跟進",
-        "summary": "大摩估亞洲升息週期近尾聲，2026年已6家央行升息，剩餘空間約39個基點。 基準情境下，2027年下半年澳洲、菲律賓率先降息；2028年Q1擴大至多數央行，將早於Fed。 大摩稱通膨在2026年Q4見頂，若油價跌更快可加速降息；食品、匯率與AI資本支出為主要風險。",
-        "published": "2026-12-11 22:03 UTC",
-        "url": "https://news.cnyes.com/news/id/6691419",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "利率政策",
-          "通膨數據"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "CNBC_TopNews",
-        "title": "Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens",
-        "summary": "Nvidia’s delayed quarterly filing has renewed scrutiny of President Donald Trump’s role in Jensen Huang’s return as CEO.",
-        "published": "Fri, 11 Dec 2026 22:29:18 GMT",
-        "url": "https://www.cnbc.com/2026/12/11/nvidia-10-q-jensen-huang-reinstatement-trump-sec.html",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "川普政策",
-          "AI龍頭NVDA"
-        ],
-        "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-12 08:20:09",
+    "updated_at": "2026-12-12 11:32:39",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 1,
@@ -1182,7 +1163,7 @@
         "price_source": "統一金贏島即時 (20261211)",
         "ma100_20w": 520.0,
         "weekly_mtf_ok": false,
-        "avwap60": 513.19,
+        "avwap60": 513.16,
         "above_avwap60": false,
         "atr14": 7.9,
         "atr_pct": 1.61,
@@ -1196,10 +1177,10 @@
         "label": "黃金避險穩定器",
         "role": "CORE",
         "price": 340.79,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 378.03,
         "weekly_mtf_ok": false,
-        "avwap60": 361.3,
+        "avwap60": 361.29,
         "above_avwap60": false,
         "atr14": 8.33,
         "atr_pct": 2.44,
@@ -1213,7 +1194,7 @@
         "label": "短債現金盾",
         "role": "CORE",
         "price": 100.55,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 100.56,
         "weekly_mtf_ok": false,
         "avwap60": 100.56,
@@ -1233,7 +1214,7 @@
         "price_source": "統一金贏島即時 (20261211)",
         "ma100_20w": 324.46,
         "weekly_mtf_ok": false,
-        "avwap60": 305.63,
+        "avwap60": 305.59,
         "above_avwap60": false,
         "atr14": 10.37,
         "atr_pct": 3.86,
@@ -1246,8 +1227,8 @@
         "symbol": "ITA",
         "label": "美國軍工防禦",
         "role": "SATELLITE",
-        "price": 73.37,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price": 73.34,
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 73.62,
         "weekly_mtf_ok": false,
         "avwap60": 70.08,
@@ -1255,7 +1236,7 @@
         "atr14": 1.57,
         "atr_pct": 2.15,
         "chandelier_stop_2_5x": 70.06,
-        "stop_distance_pct": -4.51,
+        "stop_distance_pct": -4.47,
         "verdict": "WATCH_PULLBACK",
         "verdict_zh": "🟡 兩項達標（觀察拉回）"
       },
@@ -1264,7 +1245,7 @@
         "label": "前進保險防禦",
         "role": "SATELLITE",
         "price": 223.23,
-        "price_source": "統一金贏島即時 (20261211)",
+        "price_source": "Yahoo Finance (歷史K線備援)",
         "ma100_20w": 220.67,
         "weekly_mtf_ok": true,
         "avwap60": 221.94,
@@ -1284,7 +1265,7 @@
         "price_source": "統一金贏島即時 (20261211)",
         "ma100_20w": 201.3,
         "weekly_mtf_ok": false,
-        "avwap60": 172.94,
+        "avwap60": 172.93,
         "above_avwap60": false,
         "atr14": 11.29,
         "atr_pct": 8.86,
@@ -1301,7 +1282,7 @@
         "price_source": "統一金贏島即時 (20261211)",
         "ma100_20w": 410.42,
         "weekly_mtf_ok": false,
-        "avwap60": 393.65,
+        "avwap60": 393.62,
         "above_avwap60": false,
         "atr14": 19.66,
         "atr_pct": 5.94,
@@ -1399,20 +1380,20 @@
         "symbol": "0050.TW",
         "label": "元大台灣50",
         "role": "CORE",
-        "price": 86.15,
-        "price_source": "統一金贏島即時 (20261211)",
-        "ma100_20w": 103.55,
+        "price": 91.1,
+        "price_source": "Yahoo Finance (歷史K線備援)",
+        "ma100_20w": 103.6,
         "weekly_mtf_ok": false,
-        "avwap60": 98.42,
+        "avwap60": 98.43,
         "above_avwap60": false,
         "atr14": 3.86,
-        "atr_pct": 4.49,
-        "chandelier_stop_2_5x": 84.86,
+        "atr_pct": 4.24,
+        "chandelier_stop_2_5x": 89.73,
         "stop_distance_pct": -1.5,
         "verdict": "PROTECT_WAIT",
         "verdict_zh": "🛡️ 趨勢未穩（嚴守紀律觀望）"
       }
     ]
   },
-  "pending_commander_approvals": 83
+  "pending_commander_approvals": 84
 }
