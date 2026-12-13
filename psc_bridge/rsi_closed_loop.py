@@ -916,21 +916,57 @@ def compute_dynamic_regime_and_erc(scan_data):
     us_breadth = round(us_above / len(us_stocks) * 100.0, 1) if us_stocks else 50.0
     total_breadth = round((tw_above + us_above) / max(1, len(stocks)) * 100.0, 1)
 
-    foreign_oi = (
-        (indices.get('外資台指淨未平倉') or {}).get('close')
-        or (indices.get('外資台指期未平倉') or {}).get('close')
-        or scan_data.get('taifex_oi')
-        or -40000
+    def _first_valid(*vals):
+        for v in vals:
+            if v is not None:
+                try:
+                    return float(v)
+                except (TypeError, ValueError):
+                    continue
+        return None
+
+    foreign_oi = _first_valid(
+        (indices.get('外資台指淨未平倉') or {}).get('close'),
+        (indices.get('外資台指期未平倉') or {}).get('close'),
+        scan_data.get('taifex_oi'),
     )
-    tw_vix = (
-        (indices.get('台指 VIX (波動率)') or {}).get('close')
-        or (indices.get('台指VIX (波動率)') or {}).get('close')
-        or 20.0
+    tw_vix = _first_valid(
+        (indices.get('台指VIX (波動率)') or {}).get('close'),
+        (indices.get('台指 VIX (波動率)') or {}).get('close'),
     )
     taiex_node = indices.get('加權指數') or {}
     taiex_close = float(taiex_node.get('close') or 0)
     taiex_ma60 = float(taiex_node.get('ma60') or 0)
     taiex_above_ma60 = (taiex_close > taiex_ma60 > 0) if taiex_close > 0 and taiex_ma60 > 0 else (tw_breadth >= 50.0)
+
+    missing_fields = []
+    if foreign_oi is None:
+        missing_fields.append('foreign_oi')
+    if tw_vix is None:
+        missing_fields.append('tw_vix')
+    if not stocks:
+        missing_fields.append('stocks')
+
+    if missing_fields:
+        market_regime = {
+            'code': 'DATA_MISSING',
+            'label': '無法判定（數據缺失）',
+            'data_missing': True,
+            'missing_fields': missing_fields,
+            'confidence': None,
+            'tone': 'gray',
+            'cash_pct': None,
+            'equity_pct': None,
+            'orb_mode': '無法判定（數據缺失）',
+            'foreign_oi': int(foreign_oi) if foreign_oi is not None else None,
+            'tw_vix': round(tw_vix, 2) if tw_vix is not None else None,
+            'tw_breadth_60ma': tw_breadth if tw_stocks else None,
+            'us_breadth_60ma': us_breadth if us_stocks else None,
+            'total_breadth_60ma': total_breadth if stocks else None,
+            'taiex_above_ma60': taiex_above_ma60 if stocks else None,
+            'probs': None,
+        }
+        return market_regime, {'us': [], 'cross': []}
 
     crisis_score = 15.0
     if not taiex_above_ma60:

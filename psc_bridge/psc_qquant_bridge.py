@@ -174,6 +174,13 @@ def sync_all_260_and_report(push_tg=False):
             print(f"[TWSE-MIS] 雙源備援略過: {te}")
 
     # 將統一即時報價 + TWSE MIS 0延遲即時行情回寫更新進 scan_results.json
+    import re as _re
+    def _norm_date(d_str):
+        digits = ''.join(ch for ch in str(d_str or '') if ch.isdigit())
+        if len(digits) == 8:
+            return f"{digits[:4]}-{digits[4:6]}-{digits[6:8]}"
+        return None
+
     updated_count = 0
     for s in stocks:
         sym = str(s.get('symbol', ''))
@@ -191,7 +198,10 @@ def sync_all_260_and_report(push_tg=False):
             s['high'] = float(tw_q.get('high') or p)
             s['low'] = float(tw_q.get('low') or p)
             s['change'] = chg
-            s['price_source'] = f"TWSE證交所即時 ({tw_q.get('date', today_compact)})"
+            q_date_raw = tw_q.get('date', today_compact)
+            s['price_source'] = f"TWSE證交所即時 ({q_date_raw})"
+            s['source'] = 'TWSE證交所即時'
+            s['as_of'] = _norm_date(q_date_raw) or datetime.now().strftime('%Y-%m-%d')
             if s.get('technicals'):
                 s['technicals']['chg_1d'] = chg
                 ma60_v = float(s.get('ma60') or 0)
@@ -226,6 +236,8 @@ def sync_all_260_and_report(push_tg=False):
                 s['low'] = round(min(float(s['low']), p), 2)
             s['change'] = chg
             s['price_source'] = f"統一金贏島即時 ({q['date']})"
+            s['source'] = '統一金贏島即時'
+            s['as_of'] = _norm_date(q['date']) or datetime.now().strftime('%Y-%m-%d')
             in_v = q['in_size']
             out_v = q['out_size']
             ratio = round(out_v / in_v, 2) if in_v > 0 else 1.0
@@ -272,6 +284,21 @@ def sync_all_260_and_report(push_tg=False):
                         s['auto_order']['gate_status'] = 'BLOCKED_INTRADAY_CRASH'
                         s['auto_order']['gate_label'] = f'🔴 盤中急殺/內盤倒貨熔斷 ({chg:+.1f}% / 外內盤 {ratio:.2f}x)'
             updated_count += 1
+        else:
+            raw_ps = str(s.get('price_source') or s.get('source') or '')
+            if not s.get('source'):
+                s['source'] = raw_ps.split('(')[0].strip() if raw_ps else 'Unknown'
+            if not s.get('as_of'):
+                m_d = _re.search(r'(\d{8}|\d{4}-\d{2}-\d{2})', raw_ps)
+                s['as_of'] = _norm_date(m_d.group(1)) if m_d else None
+
+    # 清理 indices 雙 VIX 舊鍵，只保留單一「台指VIX (波動率)」
+    if 'indices' in scan_data and isinstance(scan_data['indices'], dict):
+        idx_map = scan_data['indices']
+        if '台指VIX (波動率)' not in idx_map and '台指 VIX (波動率)' in idx_map:
+            idx_map['台指VIX (波動率)'] = idx_map['台指 VIX (波動率)']
+        idx_map.pop('台股 VIX (恐慌率)', None)
+        idx_map.pop('台指 VIX (波動率)', None)
 
     try:
         import rsi_closed_loop
@@ -293,6 +320,11 @@ def sync_all_260_and_report(push_tg=False):
     except Exception as cl_err:
         print(f"[CrashLight] 略過: {cl_err}")
 
+    as_of_dates = [str(s.get('as_of')) for s in stocks if s.get('as_of')]
+    quote_as_of = max(as_of_dates) if as_of_dates else None
+
+    scan_data['script_run_at'] = now_str
+    scan_data['quote_as_of'] = quote_as_of
     scan_data['last_updated'] = now_str
     scan_data['updated_at'] = now_str
     scan_data['update_sources'] = '統一證券金贏島 62欄原生DATA + V4-Yen雙師演算法 + Gen32正統雙師嚴審閉環'
@@ -307,8 +339,10 @@ def sync_all_260_and_report(push_tg=False):
         json.dump(scan_data, f, ensure_ascii=False, indent=2)
     os.replace(tmp_scan, SCAN_FILE)
 
-    # 同步寫入網站所有實際發布目錄下的 scan_results.json 與 live_portfolio.json (Atomic Replace)
+    # 同步寫入網站所有實際發布目錄下的 JSON (Atomic Replace)
     import shutil
+    q_dir = os.path.join(BASE_DIR, 'q_quant_888')
+    extra_jsons = ['gen31_rsi_status.json', 'gen35_signals.json', 'trend_health.json', 'crash_light.json']
     for sub in ['', 'q_quant_888', 'trading', os.path.join('frontend', 'public')]:
         target_dir = os.path.join(BASE_DIR, sub) if sub else BASE_DIR
         if os.path.exists(target_dir):
@@ -318,6 +352,15 @@ def sync_all_260_and_report(push_tg=False):
                     tmp_dst = dst + f'.tmp.{os.getpid()}'
                     shutil.copy2(SCAN_FILE, tmp_dst)
                     os.replace(tmp_dst, dst)
+            for ef in extra_jsons:
+                src_ef = os.path.join(q_dir, ef)
+                if not os.path.exists(src_ef):
+                    src_ef = os.path.join(BASE_DIR, ef)
+                dst_ef = os.path.join(target_dir, ef)
+                if os.path.exists(src_ef) and os.path.abspath(src_ef) != os.path.abspath(dst_ef):
+                    tmp_ef = dst_ef + f'.tmp.{os.getpid()}'
+                    shutil.copy2(src_ef, tmp_ef)
+                    os.replace(tmp_ef, dst_ef)
 
     # ──────────────────────────────────────────────
     # 產出 100% 對齊網站「高勝率買進邏輯」的戰情報告
