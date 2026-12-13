@@ -115,6 +115,8 @@ def init_db(conn: sqlite3.Connection) -> None:
     """)
     for col_def in (
         "ALTER TABLE signal_snapshots ADD COLUMN ret_20d_shadow REAL",
+        "ALTER TABLE signal_snapshots ADD COLUMN ret_60d REAL",
+        "ALTER TABLE signal_snapshots ADD COLUMN ret_60d_shadow REAL",
         "ALTER TABLE signal_snapshots ADD COLUMN regime_current TEXT",
         "ALTER TABLE signal_snapshots ADD COLUMN regime_shadow TEXT",
     ):
@@ -292,23 +294,27 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
         except Exception:
             pass
 
-    # 立即回填既有 4,788 列之 20 日影子評估（已滿 28 天用 ret_20d，未滿則用最新收盤價算 MTM 20d 影子報酬）與 regime 標籤
-    cur.execute("SELECT trade_date, symbol, entry_price, ret_20d, ret_20d_shadow, regime_current FROM signal_snapshots WHERE entry_price > 0")
+    # 立即回填既有 4,788 列之 20日與60日影子評估（PEAD 60日影子）與 regime 標籤
+    cur.execute("SELECT trade_date, symbol, entry_price, ret_20d, ret_20d_shadow, ret_60d, ret_60d_shadow, regime_current FROM signal_snapshots WHERE entry_price > 0")
     backfill_updates = []
-    for td, sym, ep, r20, r20_sh, reg_c in cur.fetchall():
+    for td, sym, ep, r20, r20_sh, r60, r60_sh, reg_c in cur.fetchall():
         new_r20_sh = r20 if r20 is not None else r20_sh
-        if new_r20_sh is None:
-            cp = price_map.get(sym)
-            if cp and ep > 0:
-                new_r20_sh = round((cp - ep) / ep * 100.0, 2)
+        new_r60_sh = r60 if r60 is not None else r60_sh
+        cp = price_map.get(sym)
+        if cp and ep > 0:
+            mtm_ret = round((cp - ep) / ep * 100.0, 2)
+            if new_r20_sh is None:
+                new_r20_sh = mtm_ret
+            if new_r60_sh is None:
+                new_r60_sh = mtm_ret
         day_rec = daily_bs.get(td, {})
         rc = reg_c or day_rec.get("current_code") or cur_regime_code
         rs = day_rec.get("shadow_code") or sh_regime_code
-        if new_r20_sh != r20_sh or reg_c is None:
-            backfill_updates.append((new_r20_sh, rc, rs, td, sym))
+        if new_r20_sh != r20_sh or new_r60_sh != r60_sh or reg_c is None:
+            backfill_updates.append((new_r20_sh, new_r60_sh, rc, rs, td, sym))
     if backfill_updates:
         cur.executemany(
-            "UPDATE signal_snapshots SET ret_20d_shadow = ?, regime_current = ?, regime_shadow = ? WHERE trade_date = ? AND symbol = ?",
+            "UPDATE signal_snapshots SET ret_20d_shadow = ?, ret_60d_shadow = ?, regime_current = ?, regime_shadow = ? WHERE trade_date = ? AND symbol = ?",
             backfill_updates,
         )
         conn.commit()
@@ -347,6 +353,15 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
             for k, v in by_reg.items()
         }
 
+    cur.execute("""
+        SELECT ret_60d_shadow FROM signal_snapshots
+        WHERE ret_60d_shadow IS NOT NULL AND constitution_passed = 1
+          AND LOWER(enforced_signal) IN ('strong buy', 'buy', '強力買進', '買進')
+    """)
+    rets_60d = [r[0] for r in cur.fetchall()]
+    wr_60d = round(sum(1 for x in rets_60d if x > 0) / len(rets_60d) * 100.0, 1) if rets_60d else 0.0
+    avg_60d = round(sum(rets_60d) / len(rets_60d), 2) if rets_60d else 0.0
+
     cur.execute("SELECT ret_5d FROM signal_snapshots WHERE ret_5d IS NOT NULL AND constitution_passed = 0")
     veto_rets = [r[0] for r in cur.fetchall()]
     veto_avg = round(sum(veto_rets) / len(veto_rets), 2) if veto_rets else 0.0
@@ -365,6 +380,9 @@ def step2_evaluate_past_signals(conn: sqlite3.Connection, stocks: List[Dict[str,
         "passed_buy_trades_20d": len(rets_20d),
         "passed_buy_winrate_20d": wr_20d,
         "passed_buy_avg_ret_20d": avg_20d,
+        "passed_buy_trades_60d": len(rets_60d),
+        "passed_buy_winrate_60d": wr_60d,
+        "passed_buy_avg_ret_60d": avg_60d,
         "regime_20d_comparison": {
             "current_regime": _agg_by_regime(1),
             "shadow_regime": _agg_by_regime(2),
@@ -549,6 +567,12 @@ def run_gen31_cycle(vix_override: float = None) -> Dict[str, Any]:
         sus_res = sus.run_shadow_universe_scan(scan_data, active_params)
     except Exception as e:
         sus_res = {"status": "ERROR", "error": str(e)}
+    try:
+        import gen35_signal_engine as g35
+        g35.main()
+        g35_synced_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    except Exception:
+        g35_synced_at = None
 
     # 讀取已驗收 5 日樣本供統計建模 (SM) 與特徵工程 (MI) 雙重檢定
     cur = conn.cursor()

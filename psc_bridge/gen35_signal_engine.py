@@ -666,6 +666,111 @@ def compute_short_term_guardrails(now_tw: datetime.datetime, attention_traps: li
     }
 
 
+def compute_dm2_vol_shadow(dm2, vrp):
+    """
+    任務一：DM2 波動率條件化影子（傅玉涵 114 碩論 vs 黃筠珺 2018 驗證）。
+    僅記錄影子權重與假設淨值差，絕不更動正式 dm2_core 權重與再平衡邏輯。
+    """
+    official_w = dict(dm2.get("dm2_weights_pct") or {"QQQ": 50.0, "SPY": 50.0, "GLD": 0.0, "SGOV": 0.0})
+    ranked = {a["symbol"]: a for a in dm2.get("ranked_assets", [])}
+    vix = float(vrp.get("vix") or 20.0)
+    spy_rv21 = float(ranked.get("SPY", {}).get("rv21_pct") or 18.0)
+    qqq_rv21 = float(ranked.get("QQQ", {}).get("rv21_pct") or 20.0)
+
+    # 條件觸發：VIX >= 22 或 SPY RV21 >= 25% 或 QQQ RV21 >= 30% 時，依目標波動率 18% 縮減風險權重並轉入 SGOV
+    vol_triggered = (vix >= 22.0) or (spy_rv21 >= 25.0) or (qqq_rv21 >= 30.0)
+    scale = min(1.0, round(18.0 / max(18.0, vix, spy_rv21), 4)) if vol_triggered else 1.0
+
+    sh_qqq = round(float(official_w.get("QQQ", 0.0)) * scale, 1)
+    sh_spy = round(float(official_w.get("SPY", 0.0)) * scale, 1)
+    sh_gld = round(float(official_w.get("GLD", 0.0)) * scale, 1)
+    sh_sgov = round(max(0.0, 100.0 - sh_qqq - sh_spy - sh_gld), 1)
+    shadow_w = {"QQQ": sh_qqq, "SPY": sh_spy, "GLD": sh_gld, "SGOV": sh_sgov}
+
+    # 計算當日官方 vs 影子假設單日報酬與累積淨值
+    def _port_1d_ret(w):
+        return round(sum(float(w.get(sym, 0.0)) / 100.0 * float(ranked.get(sym, {}).get("chg_1d_pct") or 0.0) for sym in ("QQQ", "SPY", "GLD", "SGOV")), 4)
+
+    off_1d = _port_1d_ret(official_w)
+    sh_1d = _port_1d_ret(shadow_w)
+
+    state_path = Path(__file__).resolve().parent / "dm2_vol_shadow_state.json"
+    state = {"started_at": datetime.date.today().isoformat(), "official_nav": 100.0, "shadow_nav": 100.0, "daily": {}}
+    if state_path.exists():
+        try:
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    today_str = datetime.date.today().isoformat()
+    daily = state.setdefault("daily", {})
+    if today_str not in daily:
+        prev_off = float(state.get("official_nav", 100.0))
+        prev_sh = float(state.get("shadow_nav", 100.0))
+        new_off = round(prev_off * (1.0 + off_1d / 100.0), 4)
+        new_sh = round(prev_sh * (1.0 + sh_1d / 100.0), 4)
+        state["official_nav"] = new_off
+        state["shadow_nav"] = new_sh
+    else:
+        new_off = float(daily[today_str].get("official_nav", state.get("official_nav", 100.0)))
+        new_sh = float(daily[today_str].get("shadow_nav", state.get("shadow_nav", 100.0)))
+
+    daily[today_str] = {
+        "vix": vix,
+        "spy_rv21_pct": spy_rv21,
+        "qqq_rv21_pct": qqq_rv21,
+        "vol_triggered": vol_triggered,
+        "scale_factor": scale,
+        "official_weights_pct": official_w,
+        "shadow_weights_pct": shadow_w,
+        "official_1d_pct": off_1d,
+        "shadow_1d_pct": sh_1d,
+        "official_nav": new_off,
+        "shadow_nav": new_sh,
+        "nav_diff_pct": round(new_sh - new_off, 4),
+    }
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # 輸出至 LocalKnowledge 共享資料夾
+    muse_dir = Path(r"C:\Users\manpo\OneDrive\桌面\05_個人財務與重要卷宗\ai_migration_20261213\dm2_vol_shadow_20261213")
+    try:
+        muse_dir.mkdir(parents=True, exist_ok=True)
+        md_lines = [
+            "# DM2 波動率條件化影子對照表（Shadow Mode）",
+            "",
+            f"- **最新更新**：`{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`",
+            "- **文獻依據**：傅玉涵（台北大學 114 碩論）vs 黃筠珺（中原 2018 碩論）證據分歧，採影子觀察不改正式 DM2 權重。",
+            f"- **當日條件**：`VIX={vix}`、`SPY_RV21={spy_rv21}%`、`QQQ_RV21={qqq_rv21}%` → **波動煞車觸發：`{vol_triggered}`**（縮放係數 `{scale}`）",
+            f"- **正式 DM2 權重**：`{official_w}` ｜ **影子權重**：`{shadow_w}`",
+            "",
+            "| 日期 | VIX / SPY_RV21 / QQQ_RV21 | 影子權重 (Q/S/SGOV) | 正式1D% / 影子1D% | 正式淨值 | 影子淨值 | 淨值差% |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ]
+        for d_k in sorted(daily.keys()):
+            r = daily[d_k]
+            sw = r["shadow_weights_pct"]
+            md_lines.append(
+                f"| `{d_k}` | `{r['vix']} / {r['spy_rv21_pct']}% / {r['qqq_rv21_pct']}%` | "
+                f"`{sw['QQQ']}/{sw['SPY']}/{sw['SGOV']}%` | `{r['official_1d_pct']:+.2f}% / {r['shadow_1d_pct']:+.2f}%` | "
+                f"`{r['official_nav']:.2f}` | `{r['shadow_nav']:.2f}` | `{r['nav_diff_pct']:+.2f}%` |"
+            )
+        (muse_dir / "00_DM2波動率條件化影子對照表.md").write_text("\n".join(md_lines), encoding="utf-8")
+    except Exception:
+        pass
+
+    return {
+        "status": "SHADOW_ONLY_NO_EXECUTION",
+        "vol_triggered": vol_triggered,
+        "condition": {"vix": vix, "spy_rv21_pct": spy_rv21, "qqq_rv21_pct": qqq_rv21, "target_vol_pct": 18.0},
+        "scale_factor": scale,
+        "official_weights_pct": official_w,
+        "shadow_weights_pct": shadow_w,
+        "official_nav": new_off,
+        "shadow_nav": new_sh,
+        "nav_diff_pct": round(new_sh - new_off, 4),
+    }
+
+
 def main():
     tz_tw = datetime.timezone(datetime.timedelta(hours=8))
     now_tw = datetime.datetime.now(tz_tw)
@@ -673,6 +778,7 @@ def main():
     dm2 = compute_dm2_module(now_tw)
     m3, tail_radar, attention_traps = compute_m3_pead_and_tail_risk(now_tw)
     vrp = compute_vrp_climate(dm2)
+    dm2_vol_shadow = compute_dm2_vol_shadow(dm2, vrp)
     guardrails = compute_short_term_guardrails(now_tw, attention_traps)
 
     payload = {
@@ -680,6 +786,7 @@ def main():
         "engine_edition": "Gen36_Grandmaster_Sealed",
         "updated_at": now_tw.strftime("%Y-%m-%d %H:%M:%S +08:00"),
         "dm2_core": dm2,
+        "dm2_vol_shadow": dm2_vol_shadow,
         "m3_pead_satellite": m3,
         "tail_risk_radar": tail_radar,
         "vrp_climate": vrp,
