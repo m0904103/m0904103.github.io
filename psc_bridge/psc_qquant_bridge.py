@@ -287,6 +287,12 @@ def sync_all_260_and_report(push_tg=False):
     except Exception as th_err:
         print(f"[TrendHealth] 略過: {th_err}")
 
+    try:
+        import crash_light
+        scan_data['momentum_crash_light'] = crash_light.compute_crash_light(scan_data)
+    except Exception as cl_err:
+        print(f"[CrashLight] 略過: {cl_err}")
+
     scan_data['last_updated'] = now_str
     scan_data['updated_at'] = now_str
     scan_data['update_sources'] = '統一證券金贏島 62欄原生DATA + V4-Yen雙師演算法 + Gen32正統雙師嚴審閉環'
@@ -425,6 +431,7 @@ def sync_all_260_and_report(push_tg=False):
                     'q_quant_888/gen31_rsi_status.json',
                     'q_quant_888/gen35_signals.json', 'frontend/public/gen35_signals.json',
                     'trend_health.json', 'q_quant_888/trend_health.json', 'frontend/public/trend_health.json',
+                    'crash_light.json', 'q_quant_888/crash_light.json', 'frontend/public/crash_light.json',
                     'trading/scan_results.json', 'trading/live_portfolio.json',
                     'frontend/public/scan_results.json', 'frontend/public/live_portfolio.json',
                     'news_radar.json', 'q_quant_888/news_radar.json'

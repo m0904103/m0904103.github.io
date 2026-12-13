@@ -469,11 +469,16 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
   const [filterType, setFilterType] = useState('all'); // 'all', 'buy', 'avoid'
   const [universeMode, setUniverseMode] = useState('cross'); // 'us' (純美股 ERC 2.0) | 'cross' (台美跨市場 2.0)
   const [trendHealth, setTrendHealth] = useState(null);
+  const [crashLight, setCrashLight] = useState(null);
 
   useEffect(() => {
     fetch(`./trend_health.json?t=${Date.now()}`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (d && d.tickers) setTrendHealth(d); })
+      .catch(() => {});
+    fetch(`./crash_light.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && d.light) setCrashLight(d); })
       .catch(() => {});
   }, []);
   const cardsGridRef = useRef(null);
@@ -749,6 +754,55 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
           </div>
         </div>
       </div>
+
+      {/* 🚨 模組 1.4：動能崩盤預警燈 (Daniel & Moskowitz 2016) */}
+      {crashLight && (
+        <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <AlertTriangle size={20} className={
+                crashLight.light === 'red' ? 'text-red-400' : crashLight.light === 'yellow' ? 'text-amber-400' : 'text-emerald-400'
+              } />
+              <div>
+                <h3 className="text-base font-black text-white">
+                  🚦 動能崩盤預警燈
+                  <span className="ml-2 text-xs font-normal text-gray-400">（影子顯示，不觸發交易）</span>
+                </h3>
+                <p className="text-xs text-gray-400">資料更新：{crashLight.updated_at}</p>
+              </div>
+            </div>
+            <span className={`px-3 py-1 rounded-full text-xs font-black border ${
+              crashLight.light === 'red'
+                ? 'bg-red-500/20 border-red-500/40 text-red-300'
+                : crashLight.light === 'yellow'
+                ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+            }`}>
+              {crashLight.light === 'red' ? '🔴' : crashLight.light === 'yellow' ? '🟡' : '🟢'} {crashLight.verdict} ({crashLight.active_conditions_count}/3)
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div className={`p-3 rounded-xl border ${crashLight.conditions?.market_below_ma60?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+              <div className="font-black text-gray-200">1. 市場跌破季線 (&lt;60MA) {crashLight.conditions?.market_below_ma60?.triggered ? '✅' : '⬜'}</div>
+              <div className="mt-1 font-mono text-gray-400">
+                台股 {crashLight.conditions?.market_below_ma60?.tw_bias_ma60_pct}% ｜ SPY {crashLight.conditions?.market_below_ma60?.spy_bias_ma60_pct}%
+              </div>
+            </div>
+            <div className={`p-3 rounded-xl border ${crashLight.conditions?.vix_high?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+              <div className="font-black text-gray-200">2. VIX 高檔 (&gt;25) {crashLight.conditions?.vix_high?.triggered ? '✅' : '⬜'}</div>
+              <div className="mt-1 font-mono text-gray-400">
+                台指VIX {crashLight.conditions?.vix_high?.tw_vix} ｜ 美VIX {crashLight.conditions?.vix_high?.us_vix}
+              </div>
+            </div>
+            <div className={`p-3 rounded-xl border ${crashLight.conditions?.sharp_rebound?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+              <div className="font-black text-gray-200">3. 單日大反彈 (&gt;2%) {crashLight.conditions?.sharp_rebound?.triggered ? '✅' : '⬜'}</div>
+              <div className="mt-1 font-mono text-gray-400">
+                台股 {crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct}% ｜ SPY {crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct}%
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ⭐ 模組 1.5：2027 組合趨勢健康度儀表板（Shadow / Display Only） */}
       {trendHealth && (
