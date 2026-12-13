@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   ShieldCheck, AlertTriangle, TrendingUp, TrendingDown, Target, 
   Cpu, Zap, PieChart, Coins, ArrowUpRight, CheckCircle2, 
@@ -468,6 +468,14 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
   const [totalCapital, setTotalCapital] = useState(100); // 預設 100 萬元實戰本金
   const [filterType, setFilterType] = useState('all'); // 'all', 'buy', 'avoid'
   const [universeMode, setUniverseMode] = useState('cross'); // 'us' (純美股 ERC 2.0) | 'cross' (台美跨市場 2.0)
+  const [trendHealth, setTrendHealth] = useState(null);
+
+  useEffect(() => {
+    fetch(`./trend_health.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && d.tickers) setTrendHealth(d); })
+      .catch(() => {});
+  }, []);
   const cardsGridRef = useRef(null);
 
   const handleFilterChange = (nextType) => {
@@ -741,6 +749,68 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
           </div>
         </div>
       </div>
+
+      {/* ⭐ 模組 1.5：2027 組合趨勢健康度儀表板（Shadow / Display Only） */}
+      {trendHealth && (
+        <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div className="flex items-center gap-2.5">
+              <Activity size={20} className="text-cyan-400" />
+              <div>
+                <h3 className="text-base font-black text-white">
+                  🩺 2027 組合趨勢健康度儀表板
+                  <span className="ml-2 text-xs font-normal text-gray-400">（僅顯示追蹤，不觸發交易）</span>
+                </h3>
+                <p className="text-xs text-gray-400">資料更新：{trendHealth.updated_at}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-black">
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-200">
+                站上季線：{trendHealth.above_ma60_count} / {trendHealth.total_tickers} 檔
+              </span>
+              <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
+                加權健康度：{trendHealth.weighted_health_pct}%
+              </span>
+              <span className={`px-3 py-1 rounded-full border ${
+                trendHealth.tone === 'emerald'
+                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                  : trendHealth.tone === 'red'
+                  ? 'bg-red-500/20 border-red-500/40 text-red-300'
+                  : 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+              }`}>
+                {trendHealth.verdict}
+              </span>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+            {trendHealth.tickers.map((t) => (
+              <div
+                key={t.symbol}
+                className={`p-2 rounded-xl border text-xs ${
+                  t.excluded
+                    ? 'bg-red-950/20 border-red-500/25 opacity-75'
+                    : t.above_ma60
+                    ? 'bg-emerald-950/25 border-emerald-500/30'
+                    : 'bg-white/[0.03] border-white/10'
+                }`}
+              >
+                <div className="flex items-center justify-between font-black">
+                  <span className="text-white">{t.symbol.replace('.TW', '')}</span>
+                  <span>{t.above_ma60 ? '🟢' : '🔴'}</span>
+                </div>
+                <div className="text-[11px] text-gray-400 truncate">{t.name}</div>
+                <div className="mt-1 font-mono text-[11px] text-gray-200">${t.close}</div>
+                <div className={`font-mono text-[10px] ${t.bias_ma60_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  季線 {t.bias_ma60_pct >= 0 ? '+' : ''}{t.bias_ma60_pct}%
+                </div>
+                <div className="text-[10px] text-gray-500">
+                  20&gt;60: {t.ma20_above_ma60 ? '✅' : '❌'} {t.excluded ? '· 剔除' : `· ${t.weight_pct}%`}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ⭐ 模組二：2027 正規軍量化推薦參考名單與精準配比 */}
       <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-5">

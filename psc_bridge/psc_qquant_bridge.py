@@ -281,9 +281,19 @@ def sync_all_260_and_report(push_tg=False):
     except Exception as re_err:
         print(f"[RSI] 動態狀態略過: {re_err}")
 
+    try:
+        import trend_health
+        scan_data['trend_health'] = trend_health.compute_trend_health(scan_data)
+    except Exception as th_err:
+        print(f"[TrendHealth] 略過: {th_err}")
+
     scan_data['last_updated'] = now_str
     scan_data['updated_at'] = now_str
-    scan_data['update_sources'] = '統一證券金贏島 62欄原生DATA + V4-Yen雙師演算法 + Gen26正統雙師嚴審閉環'
+    scan_data['update_sources'] = '統一證券金贏島 62欄原生DATA + V4-Yen雙師演算法 + Gen32正統雙師嚴審閉環'
+    if 'indices' in scan_data and isinstance(scan_data['indices'], dict):
+        foi = scan_data['indices'].get('外資台指淨未平倉', {})
+        if isinstance(foi, dict) and foi.get('close') is not None:
+            scan_data['taifex_oi'] = int(round(float(foi['close'])))
 
     # Atomic Write 原子寫入，徹底杜絕多進程寫入造成 JSON 損毀
     tmp_scan = SCAN_FILE + f'.tmp.{os.getpid()}'
@@ -413,6 +423,8 @@ def sync_all_260_and_report(push_tg=False):
                     'scan_results.json', 'live_portfolio.json',
                     'q_quant_888/scan_results.json', 'q_quant_888/live_portfolio.json',
                     'q_quant_888/gen31_rsi_status.json',
+                    'q_quant_888/gen35_signals.json', 'frontend/public/gen35_signals.json',
+                    'trend_health.json', 'q_quant_888/trend_health.json', 'frontend/public/trend_health.json',
                     'trading/scan_results.json', 'trading/live_portfolio.json',
                     'frontend/public/scan_results.json', 'frontend/public/live_portfolio.json',
                     'news_radar.json', 'q_quant_888/news_radar.json'
