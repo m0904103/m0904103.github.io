@@ -31,6 +31,7 @@ import RetirementCorePortfolio from './components/RetirementCorePortfolio';
 import AIQuantAdvisor from './components/AIQuantAdvisor';
 import Gen31AcademicDashboard from './components/Gen31AcademicDashboard';
 import Gen35CoreSatellitePanel from './components/Gen35CoreSatellitePanel';
+import MobileThreeLayerCommand from './components/MobileThreeLayerCommand';
 
 const AI_ALGO_MAP = {
   'VTI':   { tag: '🇺🇸 美股底倉 25%', cls: 'bg-blue-500/20 text-blue-300 border-blue-500/40' },
@@ -80,6 +81,7 @@ function App() {
   const [selectedSector, setSelectedSector] = useState(null);
   const [activeQuickFilter, setActiveQuickFilter] = useState("all");
   const [activeMainTab, setActiveMainTab] = useState("algo");
+  const [layer3Expanded, setLayer3Expanded] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 768 : true));
 
   useEffect(() => {
     fetchData();
@@ -493,12 +495,23 @@ function App() {
       </header>
 
       <main className="p-4 md:p-8 max-w-[1600px] mx-auto w-full space-y-8">
-        {/* 🌤️ 全息大盤與期現貨籌碼雷達 */}
+        {/* 📱 三層資訊架構：首屏四卡片 + 持股警示 + 細節折疊控制 */}
+        <MobileThreeLayerCommand
+          stocks={stocks}
+          indices={indices}
+          taifexOi={taifexOi}
+          layer3Expanded={layer3Expanded}
+          onToggleLayer3={() => setLayer3Expanded((v) => !v)}
+        />
+
+        {/* 🌤️ 第三層：全息大盤與期現貨籌碼雷達（手機預設折疊、桌面預設展開） */}
+        {layer3Expanded && (
         <section id="weather-station" className="space-y-4">
           {renderWeatherStation()}
           <InstitutionalRadar indices={indices} taifexOi={taifexOi} />
           <Gen31AcademicDashboard onSelectStock={handleSelectStock} stocks={stocks} />
         </section>
+        )}
 
         {/* 🚨 2026 演算法升級直通推薦條 (動態大盤狀態與 Gen18 RSI 閉環) */}
         {(() => {
@@ -675,7 +688,7 @@ function App() {
           </div>
 
           {/* Tab Views */}
-          {activeMainTab === 'algo' && (
+          {activeMainTab === 'algo' && layer3Expanded && (
             <div className="space-y-6">
               <Gen35CoreSatellitePanel onSelectStock={handleSelectStock} stocks={stocks} />
               <AIQuantAdvisor onSelectStock={handleSelectStock} stocks={stocks} />
