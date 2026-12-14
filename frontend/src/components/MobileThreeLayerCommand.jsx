@@ -87,11 +87,6 @@ export default function MobileThreeLayerCommand({
     return p > 0 ? p : null;
   };
 
-  const tsmcPrice = findPrice('2330');
-  const tsmcDist = tsmcPrice !== null ? tsmcPrice - 2000 : null;
-  const tsmcDistPct = tsmcDist !== null ? ((tsmcDist / 2000) * 100).toFixed(2) : '--';
-  const tsmcAlert = tsmcPrice === null ? 'gray' : tsmcPrice <= 2000 ? 'red' : tsmcDist / 2000 <= 0.03 ? 'amber' : 'emerald';
-
   const etf406Price = findPrice('00406A');
   const dist647 = etf406Price !== null ? ((etf406Price - 6.47) / 6.47 * 100).toFixed(1) : '--';
   const dist580 = etf406Price !== null ? ((etf406Price - 5.80) / 5.80 * 100).toFixed(1) : '--';
@@ -223,30 +218,7 @@ export default function MobileThreeLayerCommand({
           <span className="text-xs text-gray-400">報價日：{quoteAsOf || '同步中'}</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {/* 台積電 3 股 @ 2,020 */}
-          <div className={`p-3.5 rounded-xl border ${
-            tsmcAlert === 'red'
-              ? 'bg-red-950/35 border-red-500/45'
-              : tsmcAlert === 'amber'
-              ? 'bg-amber-950/30 border-amber-500/45'
-              : tsmcAlert === 'gray'
-              ? 'bg-gray-900/40 border-gray-600/40'
-              : 'bg-white/[0.03] border-white/10'
-          }`}>
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-black text-white">2330 台積電（3 股）</span>
-              <span className={`text-xs font-black px-2 py-0.5 rounded-full ${
-                tsmcAlert === 'red' ? 'bg-red-500/30 text-red-200' : tsmcAlert === 'amber' ? 'bg-amber-500/30 text-amber-200' : tsmcAlert === 'gray' ? 'bg-gray-600/30 text-gray-300' : 'bg-emerald-500/20 text-emerald-300'
-              }`}>
-                {tsmcAlert === 'red' ? '🔴 跌破停損' : tsmcAlert === 'amber' ? '🟡 逼近 2,000' : tsmcAlert === 'gray' ? '⚪ 無報價' : '🟢 安全距離'}
-              </span>
-            </div>
-            <div className="mt-2 text-sm text-gray-200 font-mono">
-              現價 <span className="font-black text-white">{tsmcPrice !== null ? `$${tsmcPrice}` : '--'}</span> ｜ 距 2,000 防線：<span className={tsmcDist === null ? 'text-gray-400' : tsmcDist >= 0 ? 'text-amber-300 font-bold' : 'text-red-400 font-bold'}>{tsmcDist !== null ? `${tsmcDist >= 0 ? '+' : ''}${tsmcDist.toFixed(0)} (${tsmcDistPct}%)` : '--'}</span>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {/* 00406A 7 張 */}
           <div className={`p-3.5 rounded-xl border ${
             etf406Alert === 'red'
