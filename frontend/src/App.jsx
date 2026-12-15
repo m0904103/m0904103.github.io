@@ -520,7 +520,7 @@ function App() {
           const regimeLabel = mr?.label || '空頭流動性危機警戒';
           const regimeConf = mr?.confidence ?? 67.5;
           const cashLim = mr?.cash_pct ?? 60.0;
-          const orbStr = mr?.orb_mode || '熔斷暫停 (0%)';
+          const orbStr = mr?.orb_mode || '買進風險閘門鎖定 (0%)';
           const isBull = mr?.tone === 'emerald';
           const isWarn = mr?.tone === 'red' || !mr;
           const bannerBg = isBull

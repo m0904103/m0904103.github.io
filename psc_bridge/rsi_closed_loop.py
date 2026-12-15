@@ -381,6 +381,21 @@ def sync_daily_bars_and_enrich_all_chips(conn, stocks, tpex_margin_map):
         tech['chg_1d'] = chg_1d
         s['technicals'] = tech
 
+        try:
+            import shadow_opt
+            highs_s = [float(r[2] or r[4]) for r in reversed(rows) if r[4] and float(r[4]) > 0]
+            vols_s = [float(r[5] or 0) for r in reversed(rows) if r[4] and float(r[4]) > 0]
+            s['shadow_chase_filter'] = shadow_opt.compute_satellite_chase_shadow(
+                close=p,
+                closes=closes,
+                vols=vols_s,
+                highs=highs_s,
+                ma20=ma20_curr,
+                days_since_earnings=None,
+            )
+        except Exception:
+            pass
+
         # 更新多維度籌碼面 (台股 5日軌跡+真金白銀金額+上櫃融資券 / 美股 CMF20 機構吃貨流向)
         chips = s.get('chips') or {}
         if is_tw:
@@ -695,7 +710,7 @@ def run_rsi_self_improvement(conn, stocks):
                 b_label = f'🔴 破年線深淵禁買 (現價 {p:.2f} < 年線 {ma200_p:.2f}，如 BE/UNH)'
             else:
                 b_status = 'BLOCKED_BELOW_MA60'
-                b_label = f'🔴 破季線熔斷禁買 (現價 {p:.2f} < 季線 {ma60_p:.2f})'
+                b_label = f'🔴 破季線買進風險閘門禁買 (現價 {p:.2f} < 季線 {ma60_p:.2f})'
             s['auto_order'] = {
                 'gate_status': b_status,
                 'gate_label': b_label,
@@ -827,10 +842,10 @@ def run_rsi_self_improvement(conn, stocks):
                     filtered_out_cnt += 1
                 s['signal'] = 'Hold'
 
-        # 寫入自動下單三閘門執行規格 (auto_order) + 急殺熔斷與走圖防套牢攔截提示
+        # 寫入自動下單三閘門執行規格 (auto_order) + 急殺買進風險閘門與走圖防套牢攔截提示
         if is_intraday_crash:
             gate_status = 'BLOCKED_INTRADAY_CRASH'
-            gate_label = f'🔴 盤中急殺/內盤倒貨熔斷 ({chg_1d:+.1f}% / 外內盤 {out_in_ratio:.2f}x)'
+            gate_label = f'🔴 盤中急殺/內盤倒貨買進風險閘門 ({chg_1d:+.1f}% / 外內盤 {out_in_ratio:.2f}x)'
         elif s['signal'] == 'Strong Buy' and above_key_price and not is_bull_trap_risk:
             gate_status = 'PASS_ALL_3_GATES'
             gate_label = f'🟢 三閘全過：准買 (連站季線{days_above_ma60}日/月線翻揚/站上{tsun_key_price})'
@@ -1004,7 +1019,7 @@ def compute_dynamic_regime_and_erc(scan_data):
         label = '空頭流動性危機警戒'
         confidence = p_crisis
         cash_pct = 75.0 if tw_breadth < 25.0 else 60.0
-        orb_mode = '熔斷暫停 (0%)'
+        orb_mode = '買進風險閘門鎖定 (0%)'
         tone = 'red'
     elif p_expand >= max(p_crisis, p_consol, p_shake):
         code = 'BULL_EXPANSION'
@@ -1056,6 +1071,15 @@ def compute_dynamic_regime_and_erc(scan_data):
         market_regime = breadth_shadow.evaluate_breadth_shadow(market_regime, scan_data)
     except Exception as bs_err:
         print(f"[BreadthShadow] 略過: {bs_err}")
+
+    try:
+        import shadow_opt
+        market_regime['foreign_oi_5d_shadow'] = shadow_opt.evaluate_foreign_oi_5d_surge_shadow(
+            market_regime.get('foreign_oi'),
+            datetime.now().strftime('%Y-%m-%d'),
+        )
+    except Exception as foi_err:
+        print(f"[ForeignOI5dShadow] 略過: {foi_err}")
 
     def build_erc_list(candidates, target_equity_pct, limit=8):
         picked = []

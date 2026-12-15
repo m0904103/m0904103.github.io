@@ -1,0 +1,311 @@
+{
+  "generated_at": "2026-11-29 11:14:06",
+  "period": "2007-02-27 ~ 2026-10-15",
+  "rebalance_periods_20d": 248,
+  "universe_size": 18,
+  "historical_losers_included": [
+    "C",
+    "KRE",
+    "BA",
+    "INTC",
+    "EWY",
+    "ORCL"
+  ],
+  "round_trip_cost_pct": 0.5,
+  "risk_free_source": "Yahoo ^IRX (Real Historical 13-Week US T-Bill Yield, 20Y)",
+  "dual_source_audit_yahoo_vs_stooq": {
+    "SPY": {
+      "status": "STOOQ_UNAVAILABLE",
+      "overlap_days": 0
+    },
+    "QQQ": {
+      "status": "STOOQ_UNAVAILABLE",
+      "overlap_days": 0
+    },
+    "GLD": {
+      "status": "STOOQ_UNAVAILABLE",
+      "overlap_days": 0
+    },
+    "JPM": {
+      "status": "STOOQ_UNAVAILABLE",
+      "overlap_days": 0
+    }
+  },
+  "ticker_coverage_summary": {
+    "tickers_with_18y_plus": 18,
+    "total_tickers": 18
+  },
+  "trade_level_20y_net_stats": {
+    "unconstitutional_below_ma60_20d": {
+      "trades": 1702,
+      "win_rate": 58.81,
+      "avg_ret": 1.25,
+      "worst_trade": -69.06,
+      "profit_factor": 1.45,
+      "wilson_95ci": [
+        56.5,
+        61.1
+      ],
+      "p_value": 0.0,
+      "bonferroni_passed": true
+    },
+    "gen31_5d_short_net": {
+      "trades": 1647,
+      "win_rate": 46.99,
+      "avg_ret": -0.26,
+      "worst_trade": -23.25,
+      "profit_factor": 0.81,
+      "wilson_95ci": [
+        44.6,
+        49.4
+      ],
+      "p_value": 0.9986,
+      "bonferroni_passed": false
+    },
+    "airiti_7pct_sl_20d_net": {
+      "trades": 1066,
+      "win_rate": 56.0,
+      "avg_ret": 0.8,
+      "worst_trade": -13.08,
+      "profit_factor": 1.33,
+      "wilson_95ci": [
+        53.0,
+        59.0
+      ],
+      "p_value": 0.0003,
+      "bonferroni_passed": true
+    },
+    "gen32_jf2024_vol_sl7_20d_net": {
+      "trades": 1066,
+      "win_rate": 56.38,
+      "avg_ret": 0.57,
+      "worst_trade": -11.28,
+      "profit_factor": 1.37,
+      "wilson_95ci": [
+        53.4,
+        59.3
+      ],
+      "p_value": 0.0,
+      "bonferroni_passed": true
+    },
+    "gen32_plus_spy_ma60_macro_filter": {
+      "trades": 864,
+      "win_rate": 55.21,
+      "avg_ret": 0.45,
+      "worst_trade": -11.28,
+      "profit_factor": 1.28,
+      "wilson_95ci": [
+        51.9,
+        58.5
+      ],
+      "p_value": 0.0024,
+      "bonferroni_passed": true
+    }
+  },
+  "portfolio_20y_equity_simulation": {
+    "benchmark_spy_buy_hold": {
+      "years": 19.6,
+      "final_multiple": 7.93,
+      "cagr_pct": 11.14,
+      "portfolio_max_drawdown_pct": -48.69,
+      "annualized_sharpe": 0.64,
+      "calmar_ratio": 0.23,
+      "crisis_breakdown": {
+        "2008_GFC": {
+          "return_pct": -33.1,
+          "max_drawdown_pct": -44.58
+        },
+        "2011_EURO_DEBT": {
+          "return_pct": -5.61,
+          "max_drawdown_pct": -17.78
+        },
+        "2018_Q4_QT": {
+          "return_pct": -9.06,
+          "max_drawdown_pct": -14.47
+        },
+        "2020_COVID_CRASH": {
+          "return_pct": -13.34,
+          "max_drawdown_pct": -19.8
+        },
+        "2022_RATE_BEAR": {
+          "return_pct": -17.49,
+          "max_drawdown_pct": -21.97
+        },
+        "2024_2026_OOS": {
+          "return_pct": 62.37,
+          "max_drawdown_pct": -12.8
+        }
+      }
+    },
+    "unconstitutional_below_ma60": {
+      "years": 19.68,
+      "final_multiple": 4.81,
+      "cagr_pct": 8.31,
+      "portfolio_max_drawdown_pct": -47.81,
+      "annualized_sharpe": 0.49,
+      "calmar_ratio": 0.17,
+      "crisis_breakdown": {
+        "2008_GFC": {
+          "return_pct": -25.12,
+          "max_drawdown_pct": -45.08
+        },
+        "2011_EURO_DEBT": {
+          "return_pct": 12.48,
+          "max_drawdown_pct": -14.05
+        },
+        "2018_Q4_QT": {
+          "return_pct": 1.85,
+          "max_drawdown_pct": -9.09
+        },
+        "2020_COVID_CRASH": {
+          "return_pct": 23.32,
+          "max_drawdown_pct": 0.0
+        },
+        "2022_RATE_BEAR": {
+          "return_pct": -8.63,
+          "max_drawdown_pct": -20.7
+        },
+        "2024_2026_OOS": {
+          "return_pct": 40.83,
+          "max_drawdown_pct": -12.82
+        }
+      }
+    },
+    "gen31_5d_short_net": {
+      "years": 19.68,
+      "final_multiple": 0.76,
+      "cagr_pct": -1.38,
+      "portfolio_max_drawdown_pct": -33.85,
+      "annualized_sharpe": -0.51,
+      "calmar_ratio": -0.04,
+      "crisis_breakdown": {
+        "2008_GFC": {
+          "return_pct": -12.04,
+          "max_drawdown_pct": -15.6
+        },
+        "2011_EURO_DEBT": {
+          "return_pct": 3.77,
+          "max_drawdown_pct": -0.63
+        },
+        "2018_Q4_QT": {
+          "return_pct": 1.63,
+          "max_drawdown_pct": 0.0
+        },
+        "2020_COVID_CRASH": {
+          "return_pct": 1.38,
+          "max_drawdown_pct": -1.05
+        },
+        "2022_RATE_BEAR": {
+          "return_pct": -2.42,
+          "max_drawdown_pct": -5.17
+        },
+        "2024_2026_OOS": {
+          "return_pct": 3.7,
+          "max_drawdown_pct": -7.05
+        }
+      }
+    },
+    "airiti_7pct_sl_20d": {
+      "years": 19.68,
+      "final_multiple": 2.62,
+      "cagr_pct": 5.01,
+      "portfolio_max_drawdown_pct": -21.94,
+      "annualized_sharpe": 0.42,
+      "calmar_ratio": 0.23,
+      "crisis_breakdown": {
+        "2008_GFC": {
+          "return_pct": -0.87,
+          "max_drawdown_pct": -14.02
+        },
+        "2011_EURO_DEBT": {
+          "return_pct": -3.82,
+          "max_drawdown_pct": -8.21
+        },
+        "2018_Q4_QT": {
+          "return_pct": -0.39,
+          "max_drawdown_pct": -1.45
+        },
+        "2020_COVID_CRASH": {
+          "return_pct": 6.25,
+          "max_drawdown_pct": -0.95
+        },
+        "2022_RATE_BEAR": {
+          "return_pct": -6.41,
+          "max_drawdown_pct": -7.47
+        },
+        "2024_2026_OOS": {
+          "return_pct": 7.8,
+          "max_drawdown_pct": -10.59
+        }
+      }
+    },
+    "gen32_jf2024_vol_sl7": {
+      "years": 19.68,
+      "final_multiple": 2.14,
+      "cagr_pct": 3.95,
+      "portfolio_max_drawdown_pct": -14.13,
+      "annualized_sharpe": 0.44,
+      "calmar_ratio": 0.28,
+      "crisis_breakdown": {
+        "2008_GFC": {
+          "return_pct": -1.62,
+          "max_drawdown_pct": -6.76
+        },
+        "2011_EURO_DEBT": {
+          "return_pct": -0.73,
+          "max_drawdown_pct": -3.06
+        },
+        "2018_Q4_QT": {
+          "return_pct": 0.36,
+          "max_drawdown_pct": -0.43
+        },
+        "2020_COVID_CRASH": {
+          "return_pct": 1.67,
+          "max_drawdown_pct": -0.65
+        },
+        "2022_RATE_BEAR": {
+          "return_pct": -1.49,
+          "max_drawdown_pct": -3.31
+        },
+        "2024_2026_OOS": {
+          "return_pct": 12.71,
+          "max_drawdown_pct": -3.77
+        }
+      }
+    },
+    "gen32_plus_spy_ma60_macro": {
+      "years": 19.68,
+      "final_multiple": 1.77,
+      "cagr_pct": 2.94,
+      "portfolio_max_drawdown_pct": -16.35,
+      "annualized_sharpe": 0.29,
+      "calmar_ratio": 0.18,
+      "crisis_breakdown": {
+        "2008_GFC": {
+          "return_pct": -0.73,
+          "max_drawdown_pct": -5.06
+        },
+        "2011_EURO_DEBT": {
+          "return_pct": -1.31,
+          "max_drawdown_pct": -3.13
+        },
+        "2018_Q4_QT": {
+          "return_pct": 1.1,
+          "max_drawdown_pct": 0.0
+        },
+        "2020_COVID_CRASH": {
+          "return_pct": 1.52,
+          "max_drawdown_pct": 0.0
+        },
+        "2022_RATE_BEAR": {
+          "return_pct": -0.9,
+          "max_drawdown_pct": -2.49
+        },
+        "2024_2026_OOS": {
+          "return_pct": 12.14,
+          "max_drawdown_pct": -4.25
+        }
+      }
+    }
+  }
+}

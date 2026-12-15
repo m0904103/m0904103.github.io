@@ -52,7 +52,13 @@ def run_exit_shadow_backtest():
         bars_cache[sym] = enriched
     mconn.close()
 
-    tracks = {"A_現行雙軌": [], "B_固定7%停損": [], "C_MA30移動停損": []}
+    tracks = {
+        "A_現行雙軌": [],
+        "B_固定7%停損": [],
+        "C_MA30移動停損": [],
+        "D_移動停損10%": [],
+        "E_時間停損20日": [],
+    }
     matched_samples = 0
 
     for td, sym, ep, _ in passed_rows:
@@ -100,6 +106,26 @@ def run_exit_shadow_backtest():
                 break
         tracks["C_MA30移動停損"].append((round(exit_c_ret, 2), exit_c_days))
 
+        # Track D: 10% 移動停損 (Trailing Stop from Peak)
+        exit_d_ret, exit_d_days = last_ret, len(fwd)
+        peak_p = ep
+        for d_i, (_, _, cl, _, _) in enumerate(fwd, 1):
+            if cl > peak_p:
+                peak_p = cl
+            if cl <= peak_p * 0.90:
+                exit_d_ret = (cl - ep) / ep * 100.0
+                exit_d_days = d_i
+                break
+        tracks["D_移動停損10%"].append((round(exit_d_ret, 2), exit_d_days))
+
+        # Track E: 20 日時間停損
+        if len(fwd) >= 20:
+            cl_20 = fwd[19][2]
+            exit_e_ret, exit_e_days = (cl_20 - ep) / ep * 100.0, 20
+        else:
+            exit_e_ret, exit_e_days = last_ret, len(fwd)
+        tracks["E_時間停損20日"].append((round(exit_e_ret, 2), exit_e_days))
+
     summary = {}
     for name, items in tracks.items():
         if not items:
@@ -115,7 +141,7 @@ def run_exit_shadow_backtest():
 
     os.makedirs(MUSE_DIR, exist_ok=True)
     lines = [
-        "# 衛星出場三軌對照回測報告（Shadow Backtest Only）",
+        "# 衛星出場五臂對照回測報告（Shadow Backtest Only）",
         "",
         f"- **更新時間**：`{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`",
         f"- **回測樣本**：`gen31_rsi_vault.db` 內所有 `passed_buy` 訊號（共 `{len(passed_rows)}` 筆，成功對齊 `market_history.db` 日K線 **`{matched_samples}` 筆**）。",
@@ -128,7 +154,7 @@ def run_exit_shadow_backtest():
         lines.append(f"| **{name}** | `{st['trades']}` | `{st['win_rate_pct']}%` | `{st['avg_ret_pct']:+.2f}%` | `-{st['max_drawdown_pct']:.2f}%` | `{st['avg_hold_days']} 天` |")
 
     lines.append("")
-    lines.append("> *註：樣本區間涵蓋 2026-11-26 至今（空頭高波動環境），後續隨交易日推進將持續累積更長波段對照數據。*")
+    lines.append("> *註：樣本區間涵蓋 2026-11-26 至今（空頭高波動環境）。依 2026-12-15 預註冊規範，新樣本 **N < 30 僅作平行紀錄，待 N >= 30 再做統計結論**。*")
     with open(OUT_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     return {"matched_samples": matched_samples, "tracks": summary}

@@ -126,7 +126,7 @@ def compute_trend_health(scan_data=None):
             verdict = "衛星進場窗口開啟（仍須個股站上季線加 Gen32 通過）"
             tone = "emerald"
         else:
-            verdict = "加權健康度 > 50%，但熔斷尚未解除，仍須觀望"
+            verdict = "加權健康度 > 50%，但買進風險閘門尚未解除，仍須觀望"
             tone = "amber"
 
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -185,7 +185,7 @@ def compute_trend_health(scan_data=None):
             f"- **更新時間**：`{now_str}`",
             f"- **站上季線檔數**：**`{above_16} / 16`**（目標權重組 `{above_active_12} / 12`、剔除組 `{excluded_above} / 4`）",
             f"- **加權健康度（依目標權重加權）**：**`{weighted_health_pct}%`**",
-            f"- **判讀狀態**：**{verdict}**（熔斷啟動中：`{breaker_active}`）",
+            f"- **判讀狀態**：**{verdict}**（買進風險閘門鎖定中：`{breaker_active}`）",
             "",
             "## 一、每日健康度變化紀錄",
             "| 日期 | 站上季線 | 加權健康度 | 判讀狀態 | 站上季線名單 |",

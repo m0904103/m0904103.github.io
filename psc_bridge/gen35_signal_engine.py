@@ -93,6 +93,12 @@ def fetch_yahoo_daily(symbol: str, range_str: str = "2y"):
 
 def get_month_end_return(series):
     """Exact calendar month-end 12M return matching run_gen35_dual_momentum.py."""
+    me_date, rets = get_month_end_returns_multi(series, horizons=(12,))
+    return me_date, rets[12]
+
+
+def get_month_end_returns_multi(series, horizons=(6, 9, 12)):
+    """Calendar month-end returns for multiple lookback horizons (months)."""
     by_ym = {}
     for dt, adj, raw in series:
         ym = dt[:7]
@@ -104,9 +110,12 @@ def get_month_end_return(series):
     if int(last_dt[8:10]) < 28 and len(yms) >= 14:
         anchor_idx = len(yms) - 2
     anchor_ym = yms[anchor_idx]
-    prev12_ym = yms[anchor_idx - 12] if anchor_idx >= 12 else yms[0]
-    ret_me_12m = (by_ym[anchor_ym][1] / by_ym[prev12_ym][1] - 1.0) * 100.0
-    return by_ym[anchor_ym][0], round(ret_me_12m, 2)
+    out = {}
+    for h in horizons:
+        prev_ym = yms[anchor_idx - h] if anchor_idx >= h else yms[0]
+        ret_h = (by_ym[anchor_ym][1] / by_ym[prev_ym][1] - 1.0) * 100.0
+        out[h] = round(ret_h, 2)
+    return by_ym[anchor_ym][0], out
 
 
 # ==============================================================================
@@ -125,7 +134,8 @@ def compute_dm2_module(now_tw: datetime.datetime):
             prev_dt, prev_adj, _ = series[-2]
             base_dt, base_adj, _ = series[-253]
             ret_12m_live = (last_adj / base_adj - 1.0) * 100.0
-            me_date, ret_12m_me = get_month_end_return(series)
+            me_date, rets_multi = get_month_end_returns_multi(series, horizons=(6, 9, 12))
+            ret_12m_me = rets_multi[12]
             ret_1m = (last_adj / series[-22][1] - 1.0) * 100.0
             chg_1d = (last_adj / prev_adj - 1.0) * 100.0
 
@@ -143,6 +153,8 @@ def compute_dm2_module(now_tw: datetime.datetime):
                 "month_end_date": me_date,
                 "chg_1d_pct": round(chg_1d, 2),
                 "ret_1m_pct": round(ret_1m, 2),
+                "ret_6m_pct": rets_multi[6],
+                "ret_9m_pct": rets_multi[9],
                 "ret_12m_pct": round(ret_12m_me, 2),
                 "ret_12m_live_pct": round(ret_12m_live, 2),
                 "rv21_pct": round(rv21, 2),
@@ -426,6 +438,14 @@ def compute_m3_pead_and_tail_risk(now_tw: datetime.datetime):
                     "kelly_quarter_pct": kelly_pct,
                     "prof_yen_tp1": round(close * 1.10, 2),
                     "is_attention_trap": is_attn_trap,
+                    "shadow_chase_filter": {
+                        "pre_3d_ret": round(ret3_pct, 2),
+                        "vol_ratio_20d": round(vol_ratio, 2),
+                        "bias_20ma": round((close / ma20 - 1.0) * 100.0, 2) if ma20 > 0 else None,
+                        "dist_from_52w_high": round((close / high_250 - 1.0) * 100.0, 2) if high_250 > 0 else None,
+                        "days_since_earnings": None,
+                        "chase_warning": bool(ret3_pct > 3.0 and vol_ratio >= 1.5),
+                    },
                 }
 
                 strict_tech = (
@@ -771,6 +791,150 @@ def compute_dm2_vol_shadow(dm2, vrp):
     }
 
 
+def compute_dm2_ensemble_shadow(dm2):
+    """
+    項目 2：Gen35 6/9/12M Ensemble 影子權重與淨值紀錄（只記錄不動作）。
+    等權結合 6M / 9M / 12M 雙動能配置，與正式 12M DM2 平行對照。
+    """
+    if dm2.get("status") != "OK":
+        return {"status": "SKIPPED_DM2_ERROR"}
+
+    official_w = dict(dm2.get("dm2_weights_pct") or {"QQQ": 0.0, "SPY": 0.0, "GLD": 0.0, "SGOV": 100.0})
+    ranked = {a["symbol"]: a for a in dm2.get("ranked_assets", [])}
+    sgov_item = ranked.get("SGOV", {})
+    risky_syms = ["QQQ", "SPY", "GLD"]
+
+    horizon_weights = {}
+    ens_w = {"QQQ": 0.0, "SPY": 0.0, "GLD": 0.0, "SGOV": 0.0}
+    for h in (6, 9, 12):
+        key = f"ret_{h}m_pct"
+        rf_h = float(sgov_item.get(key) or 0.0)
+        sorted_h = sorted(risky_syms, key=lambda s: float(ranked.get(s, {}).get(key) or -999.0), reverse=True)
+        hw = {"QQQ": 0.0, "SPY": 0.0, "GLD": 0.0, "SGOV": 0.0}
+        for s in sorted_h[:2]:
+            if float(ranked.get(s, {}).get(key) or -999.0) > rf_h:
+                hw[s] += 50.0
+            else:
+                hw["SGOV"] += 50.0
+        horizon_weights[f"{h}M"] = hw
+        for k in ens_w:
+            ens_w[k] += hw[k] / 3.0
+
+    ens_w = {k: round(v, 1) for k, v in ens_w.items()}
+    diff_100 = round(100.0 - sum(ens_w.values()), 1)
+    if diff_100 != 0.0:
+        ens_w["SGOV"] = round(ens_w["SGOV"] + diff_100, 1)
+
+    weight_diff = {k: round(ens_w[k] - float(official_w.get(k, 0.0)), 1) for k in ens_w}
+
+    def _port_1d_ret(w):
+        return round(sum(float(w.get(sym, 0.0)) / 100.0 * float(ranked.get(sym, {}).get("chg_1d_pct") or 0.0) for sym in ("QQQ", "SPY", "GLD", "SGOV")), 4)
+
+    off_1d = _port_1d_ret(official_w)
+    ens_1d = _port_1d_ret(ens_w)
+
+    tx_cost_bps = 10.0
+    state_path = Path(__file__).resolve().parent / "dm2_ensemble_shadow_state.json"
+    state = {
+        "started_at": datetime.date.today().isoformat(),
+        "official_nav": 100.0,
+        "ensemble_nav": 100.0,
+        "official_rebalances": 0,
+        "ensemble_rebalances": 0,
+        "last_official_w": official_w,
+        "last_ensemble_w": ens_w,
+        "daily": {},
+    }
+    if state_path.exists():
+        try:
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    today_str = datetime.date.today().isoformat()
+    daily = state.setdefault("daily", {})
+    if today_str not in daily:
+        last_off = state.get("last_official_w") or official_w
+        last_ens = state.get("last_ensemble_w") or ens_w
+        off_turn = sum(abs(float(official_w.get(k, 0.0)) - float(last_off.get(k, 0.0))) for k in official_w) / 200.0
+        ens_turn = sum(abs(float(ens_w.get(k, 0.0)) - float(last_ens.get(k, 0.0))) for k in ens_w) / 200.0
+        if off_turn > 0.01:
+            state["official_rebalances"] = int(state.get("official_rebalances", 0)) + 1
+        if ens_turn > 0.01:
+            state["ensemble_rebalances"] = int(state.get("ensemble_rebalances", 0)) + 1
+        off_cost_pct = off_turn * (tx_cost_bps / 100.0)
+        ens_cost_pct = ens_turn * (tx_cost_bps / 100.0)
+        new_off = round(float(state.get("official_nav", 100.0)) * (1.0 + (off_1d - off_cost_pct) / 100.0), 4)
+        new_ens = round(float(state.get("ensemble_nav", 100.0)) * (1.0 + (ens_1d - ens_cost_pct) / 100.0), 4)
+        state["official_nav"] = new_off
+        state["ensemble_nav"] = new_ens
+        state["last_official_w"] = official_w
+        state["last_ensemble_w"] = ens_w
+    else:
+        new_off = float(daily[today_str].get("official_nav", state.get("official_nav", 100.0)))
+        new_ens = float(daily[today_str].get("ensemble_nav", state.get("ensemble_nav", 100.0)))
+
+    daily[today_str] = {
+        "official_weights_pct": official_w,
+        "ensemble_weights_pct": ens_w,
+        "weight_diff_pct": weight_diff,
+        "official_1d_pct": off_1d,
+        "ensemble_1d_pct": ens_1d,
+        "official_nav": new_off,
+        "ensemble_nav": new_ens,
+        "nav_diff_pct": round(new_ens - new_off, 4),
+    }
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    muse_dir = Path(r"C:\Users\manpo\OneDrive\桌面\05_個人財務與重要卷宗\ai_migration_20261213\shadow_opt_20261215")
+    try:
+        muse_dir.mkdir(parents=True, exist_ok=True)
+        md_lines = [
+            "# Gen35 6/9/12M Ensemble 影子權重與淨值對照（Shadow Only）",
+            "",
+            f"- **最新更新**：`{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`",
+            "- **參數紀錄**：`cash_rule=per_horizon_abs_hurdle_vs_SGOV`、`sgov_proxy=SGOV`、`fx_assumption=USD_unhedged`、`tx_cost_bps=10`",
+            f"- **正式 12M DM2 權重**：`{official_w}`（換手次數：`{state['official_rebalances']}`）",
+            f"- **影子 6/9/12M Ensemble 權重**：`{ens_w}`（換手次數：`{state['ensemble_rebalances']}`）",
+            f"- **權重差異 (Ensemble - Official)**：`{weight_diff}`",
+            "",
+            "| 日期 | 正式12M權重 (Q/S/G/SGOV) | Ensemble權重 (Q/S/G/SGOV) | 正式1D% / 影子1D% | 正式淨值 | Ensemble淨值 | 淨值差% |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ]
+        for dk in sorted(daily.keys()):
+            r = daily[dk]
+            ow = r["official_weights_pct"]
+            ew = r["ensemble_weights_pct"]
+            md_lines.append(
+                f"| `{dk}` | `{ow['QQQ']}/{ow['SPY']}/{ow['GLD']}/{ow['SGOV']}` | "
+                f"`{ew['QQQ']}/{ew['SPY']}/{ew['GLD']}/{ew['SGOV']}` | "
+                f"`{r['official_1d_pct']:+.2f}% / {r['ensemble_1d_pct']:+.2f}%` | "
+                f"`{r['official_nav']:.2f}` | `{r['ensemble_nav']:.2f}` | `{r['nav_diff_pct']:+.2f}%` |"
+            )
+        (muse_dir / "dm2_ensemble_shadow.md").write_text("\n".join(md_lines), encoding="utf-8")
+    except Exception:
+        pass
+
+    return {
+        "status": "SHADOW_ONLY_NO_EXECUTION",
+        "assumptions": {
+            "cash_rule": "per_horizon_abs_hurdle_vs_SGOV",
+            "sgov_proxy": "SGOV",
+            "fx_assumption": "USD_unhedged",
+            "tx_cost_bps": 10,
+        },
+        "horizon_weights_pct": horizon_weights,
+        "official_weights_pct": official_w,
+        "ensemble_weights_pct": ens_w,
+        "weight_diff_pct": weight_diff,
+        "official_nav": new_off,
+        "ensemble_nav": new_ens,
+        "nav_diff_pct": round(new_ens - new_off, 4),
+        "official_rebalances": state["official_rebalances"],
+        "ensemble_rebalances": state["ensemble_rebalances"],
+    }
+
+
 def main():
     tz_tw = datetime.timezone(datetime.timedelta(hours=8))
     now_tw = datetime.datetime.now(tz_tw)
@@ -779,6 +943,7 @@ def main():
     m3, tail_radar, attention_traps = compute_m3_pead_and_tail_risk(now_tw)
     vrp = compute_vrp_climate(dm2)
     dm2_vol_shadow = compute_dm2_vol_shadow(dm2, vrp)
+    dm2_ensemble_shadow = compute_dm2_ensemble_shadow(dm2)
     guardrails = compute_short_term_guardrails(now_tw, attention_traps)
 
     payload = {
@@ -787,6 +952,7 @@ def main():
         "updated_at": now_tw.strftime("%Y-%m-%d %H:%M:%S +08:00"),
         "dm2_core": dm2,
         "dm2_vol_shadow": dm2_vol_shadow,
+        "dm2_ensemble_shadow": dm2_ensemble_shadow,
         "m3_pead_satellite": m3,
         "tail_risk_radar": tail_radar,
         "vrp_climate": vrp,

@@ -50,7 +50,7 @@ export default function MobileThreeLayerCommand({
   const cashPct = isDataMissing ? null : Number(rawCashPct);
   const foreignOi = isDataMissing ? null : Number(rawForeignOi);
   const orbMode = mr?.orb_mode || '無法判定';
-  const isBreakerLocked = !isDataMissing && (mr?.code === 'BEAR_LIQUIDITY_CRISIS' || orbMode.includes('熔斷') || foreignOi <= -30000);
+  const isBreakerLocked = !isDataMissing && (mr?.code === 'BEAR_LIQUIDITY_CRISIS' || orbMode.includes('熔斷') || orbMode.includes('買進風險閘門') || orbMode.includes('鎖定') || orbMode.includes('禁買') || foreignOi <= -30000);
 
   const cl = crashLight || liveData?.momentum_crash_light;
   const th = trendHealth || liveData?.trend_health;
@@ -120,7 +120,7 @@ export default function MobileThreeLayerCommand({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        {/* 卡片 1：熔斷狀態 */}
+        {/* 卡片 1：買進風險閘門 */}
         <div className={`rounded-2xl p-4 border shadow-lg transition-all ${
           isMainStale ? 'grayscale opacity-80' : ''
         } ${
@@ -131,7 +131,7 @@ export default function MobileThreeLayerCommand({
             : 'bg-emerald-950/40 border-emerald-500/40'
         }`}>
           <div className="flex items-center justify-between text-xs md:text-sm font-bold text-gray-300">
-            <span>熔斷狀態</span>
+            <span>買進風險閘門</span>
             {isDataMissing ? <AlertTriangle size={18} className="text-gray-400" /> : isBreakerLocked ? <ShieldAlert size={18} className="text-red-400" /> : <ShieldCheck size={18} className="text-emerald-400" />}
           </div>
           <div className={`mt-2 text-xl md:text-2xl font-black tracking-tight ${
