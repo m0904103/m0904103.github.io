@@ -825,7 +825,10 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
                 站上季線：{trendHealth.above_ma60_count} / {trendHealth.total_tickers} 檔
               </span>
               <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
-                加權健康度：{trendHealth.weighted_health_pct}%
+                風險袖：{trendHealth.risk_sleeve_health_pct ?? trendHealth.weighted_health_pct}%（3日平滑 {trendHealth.risk_sleeve_smoothed_pct ?? '--'}%）
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">
+                含SGOV總加權：{trendHealth.weighted_health_pct}%
               </span>
               <span className={`px-3 py-1 rounded-full border ${
                 trendHealth.tone === 'emerald'
@@ -838,6 +841,16 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               </span>
             </div>
           </div>
+          {trendHealth.factor_health && (
+            <div className="flex flex-wrap gap-2 mb-3 text-xs">
+              {Object.entries(trendHealth.factor_health).map(([fk, fv]) => (
+                <span key={fk} className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">
+                  {fv.label}：<strong className={fv.health_pct >= 50 ? 'text-emerald-300' : 'text-red-300'}>{fv.health_pct}%</strong>
+                  <span className="text-gray-400 ml-1">({fv.above_weight_pct}/{fv.weight_pct}%)</span>
+                </span>
+              ))}
+            </div>
+          )}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {trendHealth.tickers.map((t) => (
               <div

@@ -115,6 +115,31 @@ def compute_trend_health(scan_data=None):
     weighted_health_pct = round(weighted_sum / max(1.0, total_active_weight) * 100.0, 1)
     breadth_16_pct = round(above_16 / 16.0 * 100.0, 1)
 
+    # 風險袖健康度（排除 SGOV 29%，分母 71%）
+    risky_items = [x for x in items if x["symbol"] != "SGOV" and not x["excluded"]]
+    risky_total_w = sum(x["weight_pct"] for x in risky_items)
+    risky_above_w = sum(x["weight_pct"] for x in risky_items if x["above_ma60"])
+    risk_sleeve_health_pct = round(risky_above_w / max(1.0, risky_total_w) * 100.0, 2)
+
+    # 因子分組健康度
+    factor_defs = [
+        ("ai_chain", "AI 鏈", {"2330.TW", "AVGO", "MU", "2308.TW"}),
+        ("financials", "金融保險", {"PGR", "2886.TW"}),
+        ("commodities", "商品避險", {"GLD", "COPX"}),
+        ("defensive_infra", "防禦/基建", {"LLY", "ITA", "SEI"}),
+    ]
+    factor_health = {}
+    for f_key, f_label, f_syms in factor_defs:
+        sub = [x for x in risky_items if x["symbol"] in f_syms]
+        fw = sum(x["weight_pct"] for x in sub)
+        fa = sum(x["weight_pct"] for x in sub if x["above_ma60"])
+        factor_health[f_key] = {
+            "label": f_label,
+            "weight_pct": round(fw, 1),
+            "above_weight_pct": round(fa, 1),
+            "health_pct": round(fa / max(1.0, fw) * 100.0, 1),
+        }
+
     if weighted_health_pct < 30.0:
         verdict = "趨勢未修復，衛星不進場"
         tone = "red"
@@ -132,6 +157,27 @@ def compute_trend_health(scan_data=None):
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     today_str = datetime.now().strftime("%Y-%m-%d")
 
+    # 讀取歷史狀態計算 3 日平滑風險袖健康度與遲滯開關窗 (>52.5% 開 / <47.5% 關)
+    state = {"daily": {}, "risk_sleeve_window_open": False}
+    if os.path.exists(STATE_JSON):
+        try:
+            with open(STATE_JSON, "r", encoding="utf-8") as f:
+                state = json.load(f)
+        except Exception:
+            pass
+    daily_map = state.setdefault("daily", {})
+    prev_days = [daily_map[d].get("risk_sleeve_health_pct") for d in sorted(daily_map.keys()) if d != today_str and daily_map[d].get("risk_sleeve_health_pct") is not None]
+    recent_3 = (prev_days[-2:] + [risk_sleeve_health_pct])[-3:]
+    risk_sleeve_smoothed_pct = round(sum(recent_3) / len(recent_3), 2)
+    prev_win_open = bool(state.get("risk_sleeve_window_open", False))
+    if not prev_win_open and risk_sleeve_smoothed_pct > 52.5:
+        risk_sleeve_window_open = True
+    elif prev_win_open and risk_sleeve_smoothed_pct < 47.5:
+        risk_sleeve_window_open = False
+    else:
+        risk_sleeve_window_open = prev_win_open
+    state["risk_sleeve_window_open"] = risk_sleeve_window_open
+
     payload = {
         "updated_at": now_str,
         "trade_date": today_str,
@@ -143,6 +189,10 @@ def compute_trend_health(scan_data=None):
         "excluded_above_ma60_count": excluded_above,
         "breadth_16_pct": breadth_16_pct,
         "weighted_health_pct": weighted_health_pct,
+        "risk_sleeve_health_pct": risk_sleeve_health_pct,
+        "risk_sleeve_smoothed_pct": risk_sleeve_smoothed_pct,
+        "risk_sleeve_window_open": risk_sleeve_window_open,
+        "factor_health": factor_health,
         "breaker_active": breaker_active,
         "verdict": verdict,
         "tone": tone,
@@ -160,17 +210,13 @@ def compute_trend_health(scan_data=None):
             os.replace(tmp, dst)
 
     # 更新每日歷史與 LocalKnowledge 日報
-    state = {"daily": {}}
-    if os.path.exists(STATE_JSON):
-        try:
-            with open(STATE_JSON, "r", encoding="utf-8") as f:
-                state = json.load(f)
-        except Exception:
-            pass
     state.setdefault("daily", {})[today_str] = {
         "updated_at": now_str,
         "above_ma60_count": above_16,
         "weighted_health_pct": weighted_health_pct,
+        "risk_sleeve_health_pct": risk_sleeve_health_pct,
+        "risk_sleeve_smoothed_pct": risk_sleeve_smoothed_pct,
+        "risk_sleeve_window_open": risk_sleeve_window_open,
         "verdict": verdict,
         "above_ma60_symbols": payload["above_ma60_symbols"],
     }

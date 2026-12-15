@@ -202,10 +202,10 @@ export default function MobileThreeLayerCommand({
             <Activity size={18} className="text-cyan-400" />
           </div>
           <div className="mt-2 text-2xl md:text-3xl font-black font-mono text-cyan-300">
-            {th ? `${th.weighted_health_pct}%` : '--'}
+            {th ? `${th.risk_sleeve_health_pct ?? th.weighted_health_pct}%` : '--'}
           </div>
           <div className="mt-1.5 text-sm text-gray-300 truncate">
-            {th ? `${th.above_ma60_count}/16 站季線 · ${th.verdict}` : '載入中...'}
+            {th ? `風險袖(不含SGOV) · 含SGOV ${th.weighted_health_pct}% · ${th.above_ma60_count}/16` : '載入中...'}
             {isThStale && thTs && ' ⚠️ 過期'}
           </div>
         </div>
