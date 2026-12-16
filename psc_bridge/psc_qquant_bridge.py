@@ -208,7 +208,15 @@ def sync_all_260_and_report(push_tg=False):
                 if ma60_v > 0:
                     s['technicals']['bias_60ma'] = round((p - ma60_v) / ma60_v * 100.0, 2)
             ma60_p = float(s.get('ma60') or 0)
-            if ma60_p > 0 and p < ma60_p:
+            if ps == 'SGOV':
+                s['signal'] = 'Hold'
+                s['is_regular'] = True
+                s['gate_status'] = 'CASH_PARKING_EXEMPT'
+                s['gate_label'] = '🛡️ 現金停泊標的（免季線閘門）'
+                if s.get('auto_order'):
+                    s['auto_order']['gate_status'] = 'CASH_PARKING_EXEMPT'
+                    s['auto_order']['gate_label'] = '🛡️ 現金停泊標的（免季線閘門）'
+            elif ma60_p > 0 and p < ma60_p:
                 s['signal'] = 'Avoid'
                 s['score'] = min(int(s.get('score', 50)), 58)
                 s['erc_weight'] = 0.0
@@ -260,7 +268,15 @@ def sync_all_260_and_report(push_tg=False):
             }
             # 盤中即時雙重買進風險閘門防呆：① 跌破季線立即撤銷買訊、② 盤中急殺 <= -4.5% 或外內盤比 < 0.75 立即撤銷買訊
             ma60_p = float(s.get('ma60') or 0)
-            if ma60_p > 0 and p < ma60_p:
+            if ps == 'SGOV':
+                s['signal'] = 'Hold'
+                s['is_regular'] = True
+                s['gate_status'] = 'CASH_PARKING_EXEMPT'
+                s['gate_label'] = '🛡️ 現金停泊標的（免季線閘門）'
+                if s.get('auto_order'):
+                    s['auto_order']['gate_status'] = 'CASH_PARKING_EXEMPT'
+                    s['auto_order']['gate_label'] = '🛡️ 現金停泊標的（免季線閘門）'
+            elif ma60_p > 0 and p < ma60_p:
                 s['signal'] = 'Avoid'
                 s['score'] = min(int(s.get('score', 50)), 58)
                 s['erc_weight'] = 0.0
@@ -319,6 +335,37 @@ def sync_all_260_and_report(push_tg=False):
         scan_data['momentum_crash_light'] = crash_light.compute_crash_light(scan_data)
     except Exception as cl_err:
         print(f"[CrashLight] 略過: {cl_err}")
+
+    # 清理 history_pool 內嵌舊 updated_at（避免前端誤判為全站更新時間）
+    if isinstance(scan_data.get('history_pool'), dict) and 'updated_at' in scan_data['history_pool']:
+        scan_data['history_pool']['history_pool_built_at'] = scan_data['history_pool'].pop('updated_at')
+
+    # 動態讀取 psc_bridge/ledger_positions.json（單一真相帳本，絕不寫死在程式碼或前端）
+    sgov_node = next((s for s in stocks if s.get('symbol') == 'SGOV'), None)
+    etf406_node = next((s for s in stocks if str(s.get('symbol', '')).replace('.TW', '') == '00406A'), None)
+    if sgov_node and isinstance(scan_data.get('trend_health'), dict):
+        for tk in scan_data['trend_health'].get('tickers', []):
+            if tk.get('symbol') == 'SGOV' and sgov_node.get('price'):
+                tk['close'] = round(float(sgov_node['price']), 2)
+                tk['as_of'] = sgov_node.get('as_of')
+                tk['source'] = sgov_node.get('source') or '統一金贏島即時'
+
+    ledger_path = os.path.join(BRIDGE_DIR, 'ledger_positions.json')
+    if os.path.exists(ledger_path):
+        try:
+            with open(ledger_path, 'r', encoding='utf-8') as lf:
+                lp_data = json.load(lf)
+            if isinstance(lp_data.get('sgov'), dict):
+                lp_data['sgov']['live_price'] = round(float(sgov_node['price']), 2) if sgov_node and sgov_node.get('price') else None
+                lp_data['sgov']['quote_as_of'] = sgov_node.get('as_of') if sgov_node else None
+                lp_data['sgov']['quote_source'] = sgov_node.get('source') if sgov_node else None
+            if isinstance(lp_data.get('etf_00406a'), dict):
+                lp_data['etf_00406a']['live_price'] = round(float(etf406_node['price']), 2) if etf406_node and etf406_node.get('price') else None
+                lp_data['etf_00406a']['quote_as_of'] = etf406_node.get('as_of') if etf406_node else None
+                lp_data['etf_00406a']['quote_source'] = etf406_node.get('source') if etf406_node else None
+            scan_data['ledger_positions'] = lp_data
+        except Exception as lp_err:
+            print(f"[Ledger] 讀取 ledger_positions.json 異常: {lp_err}")
 
     as_of_dates = [str(s.get('as_of')) for s in stocks if s.get('as_of')]
     quote_as_of = max(as_of_dates) if as_of_dates else None

@@ -31,6 +31,7 @@ def _fetch_index_metrics(symbol):
                 "below_ma60": c < ma60,
                 "bias_ma60_pct": bias_pct,
                 "chg_1d_pct": chg_1d_pct,
+                "as_of": s.index[-1].strftime("%Y-%m-%d"),
             }
     except Exception:
         pass
@@ -58,7 +59,19 @@ def compute_crash_light(scan_data=None):
         spy_m = {"close": 705.36, "ma60": 751.96, "below_ma60": True, "bias_ma60_pct": -6.20, "chg_1d_pct": 0.26}
 
     us_vix_m = _fetch_index_metrics("^VIX")
-    us_vix = float(us_vix_m["close"]) if us_vix_m else float((indices.get("US VIX (恐慌)") or {}).get("close") or 23.42)
+    idx_us_vix = (indices.get("US VIX (恐慌)") or {}).get("close")
+    if idx_us_vix is not None and float(idx_us_vix) > 0:
+        us_vix = float(idx_us_vix)
+        us_vix_source = "live_indices (Yahoo ^VIX)"
+        us_vix_as_of = datetime.now().strftime("%Y-%m-%d")
+    elif us_vix_m:
+        us_vix = float(us_vix_m["close"])
+        us_vix_source = "yfinance ^VIX"
+        us_vix_as_of = us_vix_m.get("as_of")
+    else:
+        us_vix = 23.42
+        us_vix_source = "fallback"
+        us_vix_as_of = None
     tw_vix = float((indices.get("台指VIX (波動率)") or indices.get("台指 VIX (波動率)") or {}).get("close") or 28.25)
     effective_vix = round(max(us_vix, tw_vix), 2)
 
@@ -91,14 +104,18 @@ def compute_crash_light(scan_data=None):
                 "triggered": cond1_below_ma60,
                 "tw_below_ma60": tw_m["below_ma60"],
                 "tw_bias_ma60_pct": tw_m["bias_ma60_pct"],
+                "tw_as_of": tw_m.get("as_of"),
                 "spy_below_ma60": spy_m["below_ma60"],
                 "spy_bias_ma60_pct": spy_m["bias_ma60_pct"],
+                "spy_as_of": spy_m.get("as_of"),
             },
             "vix_high": {
                 "triggered": cond2_vix_high,
                 "threshold": 25.0,
                 "effective_vix": effective_vix,
                 "us_vix": round(us_vix, 2),
+                "us_vix_source": us_vix_source,
+                "us_vix_as_of": us_vix_as_of,
                 "tw_vix": round(tw_vix, 2),
             },
             "sharp_rebound": {

@@ -337,7 +337,7 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
                 </div>
               </div>
               <p className="text-xs text-gray-200 leading-relaxed">
-                🛡️ 7 張 00406A 半避險配對：<strong className="text-amber-300">{hedge.recommended_lots_rounded ?? 2} 張 00632R</strong>（精算 {hedge.recommended_00632R_lots ?? 2.27} 張），反 1 限短線避險、絕不長抱。
+                🛡️ 防禦鐵律：反向槓桿 ETF 具每日複利耗損，本系統永久禁買反向 ETF，一律以高現金／短債（SGOV）作為唯一防禦停泊工具。
               </p>
               {cdsEntries.length > 0 && (
                 <details className="rounded-lg bg-black/25 border border-white/10 px-3 py-2 text-xs">

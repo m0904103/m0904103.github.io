@@ -50,7 +50,7 @@ export default function MobileThreeLayerCommand({
   const cashPct = isDataMissing ? null : Number(rawCashPct);
   const foreignOi = isDataMissing ? null : Number(rawForeignOi);
   const orbMode = mr?.orb_mode || '無法判定';
-  const isBreakerLocked = !isDataMissing && (mr?.code === 'BEAR_LIQUIDITY_CRISIS' || orbMode.includes('熔斷') || orbMode.includes('買進風險閘門') || orbMode.includes('鎖定') || orbMode.includes('禁買') || foreignOi <= -30000);
+  const isBreakerLocked = !isDataMissing && (mr?.code === 'BEAR_LIQUIDITY_CRISIS' || orbMode.includes('買進風險閘門') || orbMode.includes('鎖定') || orbMode.includes('禁買') || foreignOi <= -30000);
 
   const cl = crashLight || liveData?.momentum_crash_light;
   const th = trendHealth || liveData?.trend_health;
@@ -79,20 +79,48 @@ export default function MobileThreeLayerCommand({
   const isClStale = parseAgeHours(clTs) > 24;
   const isThStale = parseAgeHours(thTs) > 24;
 
-  // 從 live stocks 或 trend_health 抓台積電 (2330)、00406A、SGOV 現價（無動態數據則回傳 null 顯示 --）
+  // 單一真相渲染：全部持倉股數、現金、成本與警戒價均動態讀自 live_portfolio.json -> ledger_positions（絕不寫死在前端）
   const allList = [...(stocks?.tw || []), ...(stocks?.us || []), ...(liveData?.stocks || []), ...(th?.tickers || [])];
+  const findStock = (sym) => allList.find((s) => String(s?.symbol || '').replace('.TW', '') === sym) || null;
   const findPrice = (sym) => {
-    const found = allList.find((s) => String(s?.symbol || '').replace('.TW', '') === sym);
+    const found = findStock(sym);
     const p = Number(found?.price || found?.close || 0);
     return p > 0 ? p : null;
   };
 
-  const etf406Price = findPrice('00406A');
-  const dist647 = etf406Price !== null ? ((etf406Price - 6.47) / 6.47 * 100).toFixed(1) : '--';
-  const dist580 = etf406Price !== null ? ((etf406Price - 5.80) / 5.80 * 100).toFixed(1) : '--';
-  const etf406Alert = etf406Price === null ? 'gray' : etf406Price <= 5.80 ? 'red' : etf406Price <= 6.47 ? 'amber' : 'emerald';
+  const ledger = liveData?.ledger_positions || null;
+  const etf406Ledger = ledger?.etf_00406a || null;
+  const sgovLedger = ledger?.sgov || null;
+  const jointLedger = ledger?.joint_vti_dia || null;
+  const ledgerTs = ledger?.ledger_updated_at || null;
 
-  const sgovPrice = findPrice('SGOV');
+  const etf406Node = findStock('00406A');
+  const etf406Price = etf406Ledger?.live_price ?? findPrice('00406A');
+  const etf406AsOf = etf406Ledger?.quote_as_of || etf406Node?.as_of || null;
+  const etf406Lots = etf406Ledger?.lots ?? null;
+  const remP1 = etf406Ledger?.remove_price_1 ?? null;
+  const remP2 = etf406Ledger?.remove_price_2 ?? null;
+  const isEtf406Stale = Boolean(etf406AsOf && etf406AsOf !== todayLocal);
+  const distP1 = (etf406Price !== null && remP1) ? ((etf406Price - remP1) / remP1 * 100).toFixed(1) : '--';
+  const distP2 = (etf406Price !== null && remP2) ? ((etf406Price - remP2) / remP2 * 100).toFixed(1) : '--';
+  const etf406Alert = (etf406Price === null || !remP1 || !remP2)
+    ? 'gray'
+    : etf406Price <= remP2
+    ? 'red'
+    : etf406Price <= remP1
+    ? 'amber'
+    : 'emerald';
+
+  const sgovNode = findStock('SGOV');
+  const sgovPrice = sgovLedger?.live_price ?? findPrice('SGOV');
+  const sgovAsOf = sgovLedger?.quote_as_of || sgovNode?.as_of || null;
+  const isSgovStale = Boolean(sgovAsOf && parseAgeHours(`${sgovAsOf} 23:59:59`) > 36);
+  const sgovShares = sgovLedger?.shares ?? null;
+  const sgovCostAvg = sgovLedger?.cost_avg_incl_fee ?? null;
+  const sgovFillPrice = sgovLedger?.fill_price ?? null;
+  const sgovFillDate = sgovLedger?.fill_date || null;
+  const sgovUsdCash = sgovLedger?.usd_cash_remaining ?? null;
+  const sgovLabel = sgovLedger?.label || (sgovShares !== null ? `已持有 ${sgovShares} 股` : '帳本未同步');
 
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
@@ -214,13 +242,13 @@ export default function MobileThreeLayerCommand({
       {/* ==================== 第二層：核心持股警示（接近警戒線自動變色） ==================== */}
       <div className="rounded-2xl p-4 md:p-5 border border-white/10 bg-[#12161A] shadow-lg space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-black text-white">🛡️ 第二層：核心持股與停損距離警示</span>
-          <span className="text-xs text-gray-400">報價日：{quoteAsOf || '同步中'}</span>
+          <span className="text-sm font-black text-white">🛡️ 第二層：核心持股與停損距離警示（動態讀取帳本）</span>
+          <span className="text-xs text-gray-400">帳本更新：{ledgerTs || '未同步'}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {/* 00406A 7 張 */}
-          <div className={`p-3.5 rounded-xl border ${
+          {/* 00406A 持股動態渲染 */}
+          <div className={`p-3.5 rounded-xl border ${isEtf406Stale ? 'grayscale opacity-80' : ''} ${
             etf406Alert === 'red'
               ? 'bg-red-950/35 border-red-500/45'
               : etf406Alert === 'amber'
@@ -230,29 +258,44 @@ export default function MobileThreeLayerCommand({
               : 'bg-white/[0.03] border-white/10'
           }`}>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-black text-white">00406A（7 張）</span>
+              <span className="text-sm font-black text-white">
+                00406A（{etf406Lots !== null ? `${etf406Lots} 張` : '未同步'}）
+              </span>
               <span className={`text-xs font-black px-2 py-0.5 rounded-full ${
                 etf406Alert === 'red' ? 'bg-red-500/30 text-red-200' : etf406Alert === 'amber' ? 'bg-amber-500/30 text-amber-200' : etf406Alert === 'gray' ? 'bg-gray-600/30 text-gray-300' : 'bg-emerald-500/20 text-emerald-300'
               }`}>
-                {etf406Alert === 'red' ? '🔴 觸及 5.80' : etf406Alert === 'amber' ? '🟡 低於 6.47' : etf406Alert === 'gray' ? '⚪ 無報價' : '🟢 領息續抱'}
+                {etf406Alert === 'red' ? `🔴 觸及 ${remP2}` : etf406Alert === 'amber' ? `🟡 低於 ${remP1}` : etf406Alert === 'gray' ? '⚪ 無報價/未同步' : '🟢 領息續抱'}
               </span>
             </div>
             <div className="mt-2 text-sm text-gray-200 font-mono">
-              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ 距 6.47：<span className="text-amber-300">{dist647}%</span> ｜ 距 5.80：<span className="text-emerald-300">{dist580 !== '--' ? `+${dist580}%` : '--'}</span>
+              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ 距 {remP1 ?? '--'}：<span className="text-amber-300">{distP1}%</span> ｜ 距 {remP2 ?? '--'}：<span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
+            </div>
+            <div className="mt-1 text-xs text-gray-400 font-mono">
+              報價日：{etf406AsOf || '未更新'}{isEtf406Stale ? ' ⚠️ 非當日收盤' : etf406AsOf ? '（當日收盤）' : ''}
             </div>
           </div>
 
-          {/* SGOV 停泊狀態 */}
-          <div className="p-3.5 rounded-xl border bg-blue-950/25 border-blue-500/30">
+          {/* SGOV 停泊狀態動態渲染 */}
+          <div className={`p-3.5 rounded-xl border ${!sgovLedger ? 'bg-gray-900/40 border-gray-600/40' : 'bg-emerald-950/25 border-emerald-500/35'} ${isSgovStale ? 'grayscale opacity-80' : ''}`}>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-black text-white">SGOV 美元停泊</span>
-              <span className="text-xs font-black px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
-                ⏳ 待週一 23:00 後補單
+              <span className="text-sm font-black text-white">
+                SGOV 美元停泊（{sgovShares !== null ? `${sgovShares} 股` : '未同步'}）
+              </span>
+              <span className={`text-xs font-black px-2 py-0.5 rounded-full ${sgovLedger ? 'bg-emerald-500/20 text-emerald-300' : 'bg-gray-600/30 text-gray-300'}`}>
+                {sgovLedger ? `${sgovLabel} ${sgovShares ?? '--'} 股` : '⚪ 帳本未同步'}
               </span>
             </div>
             <div className="mt-2 text-sm text-gray-200 font-mono">
-              現價 <span className="font-black text-white">{sgovPrice !== null ? `$${sgovPrice.toFixed(2)}` : '--'}</span> ｜ 現金 ~$27,100（目標 240 股）
+              現價 <span className="font-black text-white">{sgovPrice !== null ? `$${sgovPrice.toFixed(2)}` : '--'}</span> ｜ 均價含費 <span className="text-cyan-300">{sgovCostAvg !== null ? `$${Number(sgovCostAvg).toFixed(2)}` : '--'}</span>{sgovFillPrice !== null ? `（成交 $${sgovFillPrice}）` : ''}
             </div>
+            <div className="mt-1 text-xs text-gray-400 font-mono">
+              成交日：{sgovFillDate || '--'} ｜ 美元現金：<span className="text-amber-300">{sgovUsdCash !== null ? `$${Number(sgovUsdCash).toLocaleString()}` : '--'}</span> ｜ 報價日：{sgovAsOf || '未更新'}{isSgovStale ? ' ⚠️ 過期' : sgovAsOf ? '（美股前收）' : ''}
+            </div>
+            {jointLedger?.note && (
+              <div className="mt-1 text-[11px] text-gray-400">
+                共同專戶備註：{jointLedger.note}
+              </div>
+            )}
           </div>
         </div>
       </div>

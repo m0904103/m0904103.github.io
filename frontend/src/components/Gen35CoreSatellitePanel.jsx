@@ -345,16 +345,19 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
           )}
 
           {/* Card 4: VRP Options & Vol Climate */}
-          {vrp && vrp.status === 'OK' && (
-            <div className="rounded-2xl bg-black/35 border border-purple-500/25 p-3.5 flex flex-col justify-between space-y-2.5">
+          {vrp && vrp.status === 'OK' && (() => {
+            const vrpAgeDays = vrp.as_of ? (Date.now() - new Date(`${vrp.as_of}T23:59:59`).getTime()) / 86400000 : 99;
+            const isVrpStale = vrpAgeDays > 1.5;
+            return (
+            <div className={`rounded-2xl bg-black/35 border border-purple-500/25 p-3.5 flex flex-col justify-between space-y-2.5 ${isVrpStale ? 'grayscale opacity-75' : ''}`}>
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs font-black text-purple-300">
                     <Activity size={14} />
                     <span>模組四｜美股 VRP 波動氣候</span>
                   </div>
-                  <span className="text-[10px] font-mono text-gray-400">
-                    {vrp.as_of || '--'}
+                  <span className={`text-[10px] font-mono ${isVrpStale ? 'text-amber-300 font-bold' : 'text-gray-400'}`}>
+                    {vrp.as_of || '--'}{isVrpStale ? ' ⚠️ 資料落後' : ''}
                   </span>
                 </div>
 
@@ -371,7 +374,8 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
                 BTZ (2009) &amp; Israelov (2017)｜禁買 Put (年耗 8.82%)，以 A2 取代
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {/* Card 5: 5% Short-Term Guardrails + 07:00 US Lead-Lag */}
           {guardrails && (

@@ -48,9 +48,12 @@ export default function InstitutionalRadar({ indices = {}, taifexOi = -89522 }) 
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-xs font-bold text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-500/20">
-          <span>建議保命現金水位：</span>
-          <span className="text-base font-mono font-black text-amber-400">{cashSuggestion}%</span>
+        <div className="flex flex-col items-end gap-0.5 text-xs font-bold text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-500/20">
+          <div className="flex items-center gap-2">
+            <span>籌碼模組參考現金：</span>
+            <span className="text-base font-mono font-black text-amber-400">{cashSuggestion}%</span>
+          </div>
+          <span className="text-[10px] text-gray-400 font-normal">僅供模組參考（唯一權威以首屏憲法現金水位為準）</span>
         </div>
       </div>
 
