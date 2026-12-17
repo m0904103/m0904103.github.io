@@ -1,7 +1,7 @@
 {
   "version": "Gen35",
   "engine_edition": "Gen36_Grandmaster_Sealed",
-  "updated_at": "2026-12-18 03:58:23 +08:00",
+  "updated_at": "2026-12-18 04:01:22 +08:00",
   "dm2_core": {
     "status": "OK",
     "regime": "FULL_OFFENSE",
@@ -18,25 +18,25 @@
       "SGOV": 0.0
     },
     "dm4_weights_pct": {
-      "QQQ": 18.9,
+      "QQQ": 18.8,
       "SPY": 27.7,
       "GLD": 0.0,
-      "SGOV": 53.4
+      "SGOV": 53.5
     },
     "ranked_assets": [
       {
         "symbol": "SPY",
         "name": "標普500 (美國大盤)",
-        "price": 717.99,
+        "price": 718.42,
         "as_of": "2026-12-17",
         "month_end_date": "2026-11-30",
-        "chg_1d_pct": 3.14,
-        "ret_1m_pct": -1.97,
+        "chg_1d_pct": 3.2,
+        "ret_1m_pct": -1.91,
         "ret_6m_pct": -2.62,
         "ret_9m_pct": 7.68,
         "ret_12m_pct": 8.4,
-        "ret_12m_live_pct": 6.9,
-        "rv21_pct": 28.85,
+        "ret_12m_live_pct": 6.97,
+        "rv21_pct": 28.93,
         "rank": 1,
         "pass_abs_hurdle": true,
         "spread_vs_sgov_pct": 4.66
@@ -44,16 +44,16 @@
       {
         "symbol": "QQQ",
         "name": "納斯達克100 (科技成長)",
-        "price": 665.7,
+        "price": 666.11,
         "as_of": "2026-12-17",
         "month_end_date": "2026-11-30",
-        "chg_1d_pct": 4.19,
-        "ret_1m_pct": 1.33,
+        "chg_1d_pct": 4.25,
+        "ret_1m_pct": 1.39,
         "ret_6m_pct": -10.67,
         "ret_9m_pct": 8.74,
         "ret_12m_pct": 6.78,
-        "ret_12m_live_pct": 9.33,
-        "rv21_pct": 42.41,
+        "ret_12m_live_pct": 9.4,
+        "rv21_pct": 42.48,
         "rank": 2,
         "pass_abs_hurdle": true,
         "spread_vs_sgov_pct": 3.04
@@ -61,16 +61,16 @@
       {
         "symbol": "GLD",
         "name": "黃金ETF (通膨避險)",
-        "price": 339.97,
+        "price": 340.09,
         "as_of": "2026-12-17",
         "month_end_date": "2026-11-30",
-        "chg_1d_pct": 1.46,
-        "ret_1m_pct": -3.55,
+        "chg_1d_pct": 1.49,
+        "ret_1m_pct": -3.52,
         "ret_6m_pct": -20.37,
         "ret_9m_pct": -31.34,
         "ret_12m_pct": -14.37,
-        "ret_12m_live_pct": -14.13,
-        "rv21_pct": 32.25,
+        "ret_12m_live_pct": -14.09,
+        "rv21_pct": 32.27,
         "rank": 3,
         "pass_abs_hurdle": false,
         "spread_vs_sgov_pct": -18.11
@@ -105,12 +105,12 @@
     "status": "SHADOW_ONLY_NO_EXECUTION",
     "vol_triggered": true,
     "condition": {
-      "vix": 20.33,
-      "spy_rv21_pct": 28.85,
-      "qqq_rv21_pct": 42.41,
+      "vix": 20.27,
+      "spy_rv21_pct": 28.93,
+      "qqq_rv21_pct": 42.48,
       "target_vol_pct": 18.0
     },
-    "scale_factor": 0.6239,
+    "scale_factor": 0.6222,
     "official_weights_pct": {
       "QQQ": 50.0,
       "SPY": 50.0,
@@ -118,14 +118,14 @@
       "SGOV": 0.0
     },
     "shadow_weights_pct": {
-      "QQQ": 31.2,
-      "SPY": 31.2,
+      "QQQ": 31.1,
+      "SPY": 31.1,
       "GLD": 0.0,
-      "SGOV": 37.6
+      "SGOV": 37.8
     },
-    "official_nav": 105.1413,
-    "shadow_nav": 103.3191,
-    "nav_diff_pct": -1.8222
+    "official_nav": 105.2021,
+    "shadow_nav": 103.3494,
+    "nav_diff_pct": -1.8527
   },
   "dm2_ensemble_shadow": {
     "status": "SHADOW_ONLY_NO_EXECUTION",
@@ -173,9 +173,9 @@
       "GLD": 0.0,
       "SGOV": 33.4
     },
-    "official_nav": 103.5716,
-    "ensemble_nav": 102.3943,
-    "nav_diff_pct": -1.1773,
+    "official_nav": 103.6315,
+    "ensemble_nav": 102.4342,
+    "nav_diff_pct": -1.1973,
     "official_rebalances": 0,
     "ensemble_rebalances": 0
   },
@@ -437,9 +437,9 @@
   "vrp_climate": {
     "status": "OK",
     "as_of": "2026-12-17",
-    "vix": 20.33,
-    "spy_rv21_pct": 28.85,
-    "vrp": -419.0,
+    "vix": 20.27,
+    "spy_rv21_pct": 28.93,
+    "vrp": -426.1,
     "regime": "INVERTED_PANIC_VRP",
     "label": "🔴 實現波動率倒掛（VRP ≤ 0，市場處於急殺震盪期；嚴守 A2 降倉與現金帳篷）",
     "backtest_ref": "BTZ (2009, RFS) 27Y High vs Low VRP 3M spread +3.30% (t=2.58) | Israelov (2017) Put drag -8.82%/yr"
@@ -456,7 +456,7 @@
           "symbol": "NVDA",
           "name": "輝達 (AI 伺服器/散熱)",
           "date": "2026-12-17",
-          "price": 138.24,
+          "price": 138.23,
           "chg_1d_pct": 12.13,
           "tw_supply_chain": [
             "3017 奇鋐",
@@ -468,8 +468,8 @@
           "symbol": "TSM",
           "name": "台積電 ADR (晶圓代工)",
           "date": "2026-12-17",
-          "price": 355.52,
-          "chg_1d_pct": 6.63,
+          "price": 355.77,
+          "chg_1d_pct": 6.71,
           "tw_supply_chain": [
             "2330 台積電",
             "3037 欣興"
@@ -479,8 +479,8 @@
           "symbol": "AVGO",
           "name": "博通 (ASIC/高速網通)",
           "date": "2026-12-17",
-          "price": 385.3,
-          "chg_1d_pct": 6.83,
+          "price": 386.22,
+          "chg_1d_pct": 7.08,
           "tw_supply_chain": [
             "2383 台光電",
             "3037 欣興"
@@ -500,8 +500,8 @@
           "symbol": "AAPL",
           "name": "蘋果 (消費電子/PCB)",
           "date": "2026-12-17",
-          "price": 328.96,
-          "chg_1d_pct": 0.73,
+          "price": 329.05,
+          "chg_1d_pct": 0.76,
           "tw_supply_chain": [
             "2330 台積電",
             "3037 欣興"
@@ -521,7 +521,7 @@
         },
         {
           "leader": "TSM",
-          "chg_1d_pct": 6.63,
+          "chg_1d_pct": 6.71,
           "targets": [
             "2330 台積電",
             "3037 欣興"
@@ -530,7 +530,7 @@
         },
         {
           "leader": "AVGO",
-          "chg_1d_pct": 6.83,
+          "chg_1d_pct": 7.08,
           "targets": [
             "2383 台光電",
             "3037 欣興"
