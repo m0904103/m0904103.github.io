@@ -347,7 +347,10 @@ def sync_all_260_and_report(push_tg=False):
                     with open(_oi_cache_path, 'w', encoding='utf-8') as _cf:
                         json.dump({'net_oi': _oi_net, 'as_of': _oi_date, 'fetched_at': now_str}, _cf, ensure_ascii=False)
             if _oi_net is not None:
-                idx_map['外資台指淨未平倉'] = {'close': _oi_net, 'as_of': _oi_date, 'source': 'TAIFEX/FinMind'}
+                _oi_obj = {'close': _oi_net, 'as_of': _oi_date, 'source': 'TAIFEX/FinMind'}
+                idx_map['外資台指淨未平倉'] = _oi_obj
+                idx_map['外資台指淨未平倉 (口)'] = _oi_obj
+                idx_map.pop('外資台指期未平倉', None)
                 scan_data['taifex_oi'] = _oi_net
                 scan_data['taifex_oi_as_of'] = _oi_date
         except Exception as _oi_err:
