@@ -88,7 +88,7 @@ def _make_mock_gen35(alert_level="NORMAL"):
 
 
 def test_a_macro_circuit_breaker_blocks_buys():
-    """(a) RED_ALERT 或 foreign_txf_net_oi <= -30,000 時，斷路器 100% 擋下新買單。"""
+    """(a) 方案 C：RED_ALERT、大盤破 60MA 季線、或 foreign_txf_net_oi <= -70,000 時，斷路器 100% 擋下新買單。"""
     # 1. RED_ALERT 測試
     blocked, reasons = arena._check_macro_circuit_breaker(
         {"tail_risk_radar": {"alert_level": "RED_ALERT"}},
@@ -98,23 +98,41 @@ def test_a_macro_circuit_breaker_blocks_buys():
     assert blocked is True
     assert any("RED_ALERT" in r for r in reasons)
 
-    # 2. 僅靠 gen31_rsi_status.json nested foreign_txf_net_oi <= -30,000 測試
+    # 2. 方案 C 紅燈測試：僅靠 gen31_rsi_status.json nested foreign_txf_net_oi <= -70,000
     blocked2, reasons2 = arena._check_macro_circuit_breaker(
         {"tail_risk_radar": {"alert_level": "NORMAL"}},
         {"indices": {"V4_Yen_TW_Macro": {"market_ok": True}}},
-        {"derivatives_shield": {"taifex_foreign_txf": {"foreign_txf_net_oi": -30001}}},
+        {"derivatives_shield": {"taifex_foreign_txf": {"foreign_txf_net_oi": -70001}}},
     )
     assert blocked2 is True
-    assert any("-30,001" in r for r in reasons2)
+    assert any("-70,001" in r for r in reasons2)
 
-    # 3. 正常綠燈放行測試
+    # 3. 方案 C 季線下全鎖測試：就算外資空單僅 -20,000，大盤破季線一樣鎖槍
+    blocked_ma60, reasons_ma60 = arena._check_macro_circuit_breaker(
+        {"tail_risk_radar": {"alert_level": "NORMAL"}},
+        {"indices": {"V4_Yen_TW_Macro": {"market_ok": False}, "外資台指淨未平倉": {"close": -20000}}},
+        {},
+    )
+    assert blocked_ma60 is True
+    assert any("60MA" in r for r in reasons_ma60)
+
+    # 4. 方案 C 綠燈放行測試：季線上且 -45,000（舊版 -30k 誤鎖區，新版放行）
     blocked3, reasons3 = arena._check_macro_circuit_breaker(
         {"tail_risk_radar": {"alert_level": "NORMAL"}},
-        {"indices": {"V4_Yen_TW_Macro": {"market_ok": True}, "外資台指淨未平倉": {"close": -15000}}},
+        {"indices": {"V4_Yen_TW_Macro": {"market_ok": True}, "外資台指淨未平倉": {"close": -45000}}},
         {},
     )
     assert blocked3 is False
     assert reasons3 == []
+
+    # 5. 方案 C 黃燈放行（限半倉由主流程控管）：季線上且 -55,000
+    blocked4, reasons4 = arena._check_macro_circuit_breaker(
+        {"tail_risk_radar": {"alert_level": "NORMAL"}},
+        {"indices": {"V4_Yen_TW_Macro": {"market_ok": True}, "外資台指淨未平倉": {"close": -55000}}},
+        {},
+    )
+    assert blocked4 is False
+    assert reasons4 == []
 
 
 def test_b_and_c_m3_filters_integer_shares_and_dual_track_exit(tmp_path):

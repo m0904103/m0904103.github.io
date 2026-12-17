@@ -59,7 +59,9 @@ def compute_trend_health(scan_data=None):
 
     market_regime = (scan_data or {}).get("market_regime", {}) if isinstance(scan_data, dict) else {}
     regime_code = market_regime.get("code", "BEAR_LIQUIDITY_CRISIS")
-    breaker_active = (regime_code == "BEAR_LIQUIDITY_CRISIS") or (float(market_regime.get("foreign_oi", -96653)) <= -30000)
+    taiex_above_ma60 = bool(market_regime.get("taiex_above_ma60", False))
+    foreign_oi = float(market_regime.get("foreign_oi", -96653))
+    breaker_active = (regime_code == "BEAR_LIQUIDITY_CRISIS") or (not taiex_above_ma60) or (foreign_oi <= -70000)
 
     items = []
     above_16 = 0

@@ -1045,6 +1045,13 @@ def compute_dynamic_regime_and_erc(scan_data):
 
     equity_pct = round(100.0 - cash_pct, 1)
 
+    if (not taiex_above_ma60) or (float(foreign_oi) <= -70000):
+        gate_tier = 'RED_LOCKED'
+    elif float(foreign_oi) <= -50000:
+        gate_tier = 'YELLOW_HALF'
+    else:
+        gate_tier = 'GREEN_OPEN'
+
     market_regime = {
         'code': code,
         'label': label,
@@ -1059,6 +1066,10 @@ def compute_dynamic_regime_and_erc(scan_data):
         'us_breadth_60ma': us_breadth,
         'total_breadth_60ma': total_breadth,
         'taiex_above_ma60': taiex_above_ma60,
+        'gate_version': 'OPTION_C_20261217',
+        'gate_tier': gate_tier,
+        'gate_yellow_oi': -50000,
+        'gate_red_oi': -70000,
         'probs': {
             'crisis': p_crisis,
             'shakeout': p_shake,

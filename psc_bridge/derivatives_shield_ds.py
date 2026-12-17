@@ -33,14 +33,12 @@ def fetch_taifex_foreign_txf() -> Dict[str, Any]:
                 long_oi = int(str(r.get("OpenInterest(Long)", "0")).replace(",", ""))
                 short_oi = int(str(r.get("OpenInterest(Short)", "0")).replace(",", ""))
                 val_yi = round(int(str(r.get("ContractValueofOpenInterest(Net)(Thousands)", "0")).replace(",", "")) / 1e5, 1)
-                if net_oi <= -60000:
-                    alert = "EXTREME_RED (史詩級空單警戒，嚴禁滿倉追高)"
-                elif net_oi <= -30000:
-                    alert = "RED (阿村伯 -3萬口紅線警戒，提高現金比)"
-                elif net_oi <= -15000:
-                    alert = "YELLOW (溫和避險空單)"
+                if net_oi <= -70000:
+                    alert = "EXTREME_RED (方案C -7萬口紅燈全鎖，嚴禁追高)"
+                elif net_oi <= -50000:
+                    alert = "YELLOW (方案C -5萬～-7萬口黃燈警戒，季線上限半倉)"
                 else:
-                    alert = "GREEN (外資期貨偏多/中性)"
+                    alert = "GREEN (方案C 外資期貨空單可控，季線上正常操作)"
                 return {
                     "date": r.get("Date"),
                     "foreign_txf_net_oi": net_oi,

@@ -50,7 +50,7 @@ export default function MobileThreeLayerCommand({
   const cashPct = isDataMissing ? null : Number(rawCashPct);
   const foreignOi = isDataMissing ? null : Number(rawForeignOi);
   const orbMode = mr?.orb_mode || '無法判定';
-  const isBreakerLocked = !isDataMissing && (mr?.code === 'BEAR_LIQUIDITY_CRISIS' || orbMode.includes('買進風險閘門') || orbMode.includes('鎖定') || orbMode.includes('禁買') || foreignOi <= -30000);
+  const isBreakerLocked = !isDataMissing && (mr?.code === 'BEAR_LIQUIDITY_CRISIS' || mr?.taiex_above_ma60 === false || orbMode.includes('買進風險閘門') || orbMode.includes('鎖定') || orbMode.includes('禁買') || foreignOi <= -70000);
 
   const cl = crashLight || liveData?.momentum_crash_light;
   const th = trendHealth || liveData?.trend_health;

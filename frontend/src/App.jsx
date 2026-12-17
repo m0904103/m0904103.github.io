@@ -199,14 +199,14 @@ function App() {
     let wisdom = "大格局看大勢，耐心等待屬於您的擊球區。";
     if (twVix > 35) wisdom = "【極端預警】台指 VIX 突破 38，這是一場生存遊戲。嚴格執行 70% 現金水位，保護救命錢。";
 
-    // TAIFEX Alert Logic
-    let taifexAlertText = "🟢 大盤籌碼穩定";
+    // TAIFEX Alert Logic (方案 C：2026-12-17 3年實證升級，季線上 -50k 黃燈限半倉 / -70k 紅燈全鎖；季線下全鎖)
+    let taifexAlertText = "🟢 方案C 綠燈：外資空單可控";
     let taifexAlertClass = "bg-green-600/20 text-green-400 border-green-500/30";
-    if (taifexOi < -30000) {
-      taifexAlertText = "🔴 【極度警戒】外資空單突破 3 萬口！切勿追高！";
+    if (taifexOi <= -70000) {
+      taifexAlertText = "🔴 【方案C 紅燈全鎖】外資淨空突破 7 萬口！嚴禁追高！";
       taifexAlertClass = "bg-red-600/30 text-red-400 border-red-500/50 animate-pulse";
-    } else if (taifexOi < -15000) {
-      taifexAlertText = "🟡 【注意】外資持續佈局空單";
+    } else if (taifexOi <= -50000) {
+      taifexAlertText = "🟡 【方案C 黃燈限半倉】外資淨空 5～7 萬口（季線上減半操作）";
       taifexAlertClass = "bg-yellow-600/20 text-yellow-400 border-yellow-500/30";
     }
 

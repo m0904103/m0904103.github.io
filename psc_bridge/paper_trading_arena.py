@@ -17,7 +17,7 @@
 import json
 import os
 from datetime import datetime
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import institutional_tech_pro as itp
 
@@ -36,7 +36,9 @@ TW_BUY_FEE = 0.001425 * 0.6  # 台股買進手續費 6 折 (0.0855%)
 TW_SELL_FEE = 0.001425 * 0.6 + 0.003  # 台股賣出手續費 6 折 + 證交稅 (0.3855%)
 ONE_WAY_FEE = US_ONE_WAY_FEE
 SGOV_DAILY_YIELD = 0.04 / 252.0
-FOREIGN_OI_CIRCUIT_THRESHOLD = -30_000
+FOREIGN_OI_YELLOW_THRESHOLD = -50_000   # 方案 C (2026-12-17 實證升級)：季線之上 -50k ~ -70k 黃燈限半倉
+FOREIGN_OI_RED_THRESHOLD = -70_000      # 方案 C：<= -70k 紅燈全鎖；季線之下亦一律全鎖
+FOREIGN_OI_CIRCUIT_THRESHOLD = FOREIGN_OI_RED_THRESHOLD  # 向後相容別名
 
 
 def _get_fee_rate(symbol: str, side: str = "BUY") -> float:
@@ -84,10 +86,26 @@ def _init_ledger() -> Dict[str, Any]:
     }
 
 
+def _extract_foreign_oi(scan_data: Dict[str, Any], rsi_status: Dict[str, Any]) -> Optional[float]:
+    indices = scan_data.get("indices") or {}
+    oi_raw = (
+        (indices.get("外資台指淨未平倉 (口)") or {}).get("close")
+        or (indices.get("外資台指淨未平倉") or {}).get("close")
+        or (indices.get("外資台指期未平倉") or {}).get("close")
+        or scan_data.get("taifex_oi")
+    )
+    if oi_raw is None:
+        ds = rsi_status.get("derivatives_shield") or {}
+        oi_raw = (ds.get("taifex_foreign_txf") or {}).get("foreign_txf_net_oi")
+        if oi_raw is None:
+            oi_raw = ds.get("foreign_txf_net_oi") or ds.get("foreign_tx_net_oi")
+    return float(oi_raw) if oi_raw is not None else None
+
+
 def _check_macro_circuit_breaker(
     gen35: Dict[str, Any], scan_data: Dict[str, Any], rsi_status: Dict[str, Any]
 ) -> Tuple[bool, List[str]]:
-    """Gen 36 大盤斷路器：任何一項宏觀警報觸發即禁止開立新買單。"""
+    """Gen 36 大盤斷路器（方案 C）：季線之下或外資淨空 <= -70,000 口或 RED_ALERT 一律禁止新買單。"""
     reasons: List[str] = []
 
     tail_alert = (gen35.get("tail_risk_radar") or {}).get("alert_level", "")
@@ -96,20 +114,14 @@ def _check_macro_circuit_breaker(
 
     indices = scan_data.get("indices") or {}
     v4_tw = indices.get("V4_Yen_TW_Macro") or {}
-    if v4_tw.get("market_ok") is False:
-        reasons.append("V4_Yen_TW_Macro 大盤季線鎖槍 (market_ok=False)")
+    mr = scan_data.get("market_regime") or {}
+    if v4_tw.get("market_ok") is False or mr.get("taiex_above_ma60") is False:
+        reasons.append("大盤跌破 60MA 季線鎖槍 (方案C：季線之下全鎖)")
 
-    oi_raw = (indices.get("外資台指淨未平倉") or {}).get("close")
-    if oi_raw is None:
-        ds = rsi_status.get("derivatives_shield") or {}
-        oi_raw = (ds.get("taifex_foreign_txf") or {}).get("foreign_txf_net_oi")
-        if oi_raw is None:
-            oi_raw = ds.get("foreign_txf_net_oi") or ds.get("foreign_tx_net_oi")
-    if oi_raw is not None:
-        oi_val = float(oi_raw)
-        # 雙向防呆：若傳入負數或絕對值口數（皆代表淨空單警戒），統一轉為有號整數比對
-        if oi_val <= FOREIGN_OI_CIRCUIT_THRESHOLD:
-            reasons.append(f"外資台指期淨空單達 {int(oi_val):,} 口 (<= {FOREIGN_OI_CIRCUIT_THRESHOLD:,})")
+    oi_val = _extract_foreign_oi(scan_data, rsi_status)
+    if oi_val is not None:
+        if oi_val <= FOREIGN_OI_RED_THRESHOLD:
+            reasons.append(f"外資台指期淨空單達 {int(oi_val):,} 口 (<= {FOREIGN_OI_RED_THRESHOLD:,}，方案C紅燈全鎖)")
 
     return (len(reasons) > 0), reasons
 
@@ -292,6 +304,12 @@ def run_daily_paper_session() -> Dict[str, Any]:
     max_sat_slots = 3
     slot_budget = (INIT_CAPITAL_TWD * 0.20) / max_sat_slots
     blocked, block_reasons = _check_macro_circuit_breaker(gen35, scan_data, rsi_status)
+    cur_oi = _extract_foreign_oi(scan_data, rsi_status)
+    if (not blocked) and (cur_oi is not None) and (FOREIGN_OI_RED_THRESHOLD < cur_oi <= FOREIGN_OI_YELLOW_THRESHOLD):
+        slot_budget *= 0.5
+        today_actions.append(
+            f"🟡 [方案C黃燈限半倉] 大盤在季線上且外資淨空 {int(cur_oi):,} 口（-50k～-70k），衛星單筆預算降半為 {slot_budget:,.0f} 元"
+        )
 
     if blocked:
         today_actions.append(f"🛡️ [大盤斷路器鎖槍] 禁止新開衛星買單：{'；'.join(block_reasons)}")

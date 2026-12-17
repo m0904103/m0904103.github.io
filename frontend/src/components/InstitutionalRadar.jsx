@@ -63,13 +63,14 @@ export default function InstitutionalRadar({ indices = {}, taifexOi = -89522 }) 
         <div className="bg-[#0B0E11]/80 p-4 rounded-2xl border border-rose-500/30 relative overflow-hidden">
           <div className="flex justify-between items-center mb-1">
             <span className="text-[10px] font-black text-rose-400 uppercase tracking-widest">外資台指期未平倉 (OI)</span>
-            {taifexOi < -30000 && <span className="text-[9px] px-1.5 py-0.2 bg-rose-600/30 text-rose-300 rounded font-bold">空單超標</span>}
+            {taifexOi <= -70000 && <span className="text-[9px] px-1.5 py-0.2 bg-rose-600/30 text-rose-300 rounded font-bold">紅燈全鎖</span>}
+            {taifexOi > -70000 && taifexOi <= -50000 && <span className="text-[9px] px-1.5 py-0.2 bg-amber-600/30 text-amber-300 rounded font-bold">黃燈限半倉</span>}
           </div>
           <div className="text-2xl font-black font-mono text-rose-400 mt-1">
             {taifexOi.toLocaleString()} <span className="text-xs text-gray-400 font-normal">口</span>
           </div>
           <p className="text-[10px] text-gray-400 mt-2">
-            {taifexOi < -30000 ? '⚠️ 外資重度避險或壓盤，隨時嚴防美股震盪急殺' : '✓ 外資空單水位在正常可控範圍'}
+            {taifexOi <= -70000 ? '🔴 方案C紅燈（<=-7萬口）：外資重度避險壓盤，禁止開新倉' : taifexOi <= -50000 ? '🟡 方案C黃燈（-5萬～-7萬口）：大盤站上季線始可半倉操作' : '✓ 方案C綠燈（>-5萬口）：外資空單水位可控'}
           </p>
         </div>
 
