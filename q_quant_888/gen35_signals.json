@@ -1,28 +1,29 @@
 {
   "version": "Gen35",
   "engine_edition": "Gen36_Grandmaster_Sealed",
-  "updated_at": "2026-12-17 19:22:21 +08:00",
+  "updated_at": "2026-12-17 19:46:55 +08:00",
   "dm2_core": {
-    "status": "ERROR",
-    "errors": [
-      "GLD: Remote end closed connection without response",
-      "SGOV: <urlopen error _ssl.c:1063: The handshake operation timed out>"
-    ],
-    "assets": [
-      {
-        "symbol": "QQQ",
-        "name": "納斯達克100 (科技成長)",
-        "price": 638.94,
-        "as_of": "2026-12-16",
-        "month_end_date": "2026-11-30",
-        "chg_1d_pct": 1.98,
-        "ret_1m_pct": -3.45,
-        "ret_6m_pct": -10.67,
-        "ret_9m_pct": 8.74,
-        "ret_12m_pct": 6.78,
-        "ret_12m_live_pct": 5.14,
-        "rv21_pct": 39.93
-      },
+    "status": "OK",
+    "regime": "FULL_OFFENSE",
+    "headline": "🚀 全力進攻：QQQ 50% ＋ SPY 50%（雙動能全數過關）",
+    "as_of": "2026-12-16",
+    "month_end_date": "2026-11-30",
+    "sgov_hurdle_12m_pct": 3.74,
+    "is_rebalance_window": false,
+    "days_to_month_end": 14,
+    "dm2_weights_pct": {
+      "QQQ": 50.0,
+      "SPY": 50.0,
+      "GLD": 0.0,
+      "SGOV": 0.0
+    },
+    "dm4_weights_pct": {
+      "QQQ": 20.0,
+      "SPY": 29.7,
+      "GLD": 0.0,
+      "SGOV": 50.3
+    },
+    "ranked_assets": [
       {
         "symbol": "SPY",
         "name": "標普500 (美國大盤)",
@@ -35,20 +36,81 @@
         "ret_9m_pct": 7.68,
         "ret_12m_pct": 8.4,
         "ret_12m_live_pct": 3.37,
-        "rv21_pct": 26.95
+        "rv21_pct": 26.95,
+        "rank": 1,
+        "pass_abs_hurdle": true,
+        "spread_vs_sgov_pct": 4.66
+      },
+      {
+        "symbol": "QQQ",
+        "name": "納斯達克100 (科技成長)",
+        "price": 638.94,
+        "as_of": "2026-12-16",
+        "month_end_date": "2026-11-30",
+        "chg_1d_pct": 1.98,
+        "ret_1m_pct": -3.45,
+        "ret_6m_pct": -10.67,
+        "ret_9m_pct": 8.74,
+        "ret_12m_pct": 6.78,
+        "ret_12m_live_pct": 5.14,
+        "rv21_pct": 39.93,
+        "rank": 2,
+        "pass_abs_hurdle": true,
+        "spread_vs_sgov_pct": 3.04
+      },
+      {
+        "symbol": "GLD",
+        "name": "黃金ETF (通膨避險)",
+        "price": 335.09,
+        "as_of": "2026-12-16",
+        "month_end_date": "2026-11-30",
+        "chg_1d_pct": -1.19,
+        "ret_1m_pct": -5.05,
+        "ret_6m_pct": -20.37,
+        "ret_9m_pct": -31.34,
+        "ret_12m_pct": -14.37,
+        "ret_12m_live_pct": -15.34,
+        "rv21_pct": 31.86,
+        "rank": 3,
+        "pass_abs_hurdle": false,
+        "spread_vs_sgov_pct": -18.11
+      },
+      {
+        "symbol": "SGOV",
+        "name": "0-3月美債 (現金避風港)",
+        "price": 100.58,
+        "as_of": "2026-12-16",
+        "month_end_date": "2026-11-30",
+        "chg_1d_pct": 0.01,
+        "ret_1m_pct": 0.32,
+        "ret_6m_pct": 1.89,
+        "ret_9m_pct": 2.8,
+        "ret_12m_pct": 3.74,
+        "ret_12m_live_pct": 3.76,
+        "rv21_pct": 0.31,
+        "rank": null,
+        "pass_abs_hurdle": true,
+        "spread_vs_sgov_pct": 0.0
       }
-    ]
+    ],
+    "backtest_badge": {
+      "cagr_21y": "+12.12%",
+      "oos_10y": "+15.09%",
+      "mdd_21y": "-21.01%",
+      "dsr": "98.0%",
+      "rebalances_per_yr": 2.73
+    }
   },
   "dm2_vol_shadow": {
     "status": "SHADOW_ONLY_NO_EXECUTION",
-    "vol_triggered": false,
+    "vol_triggered": true,
     "condition": {
-      "vix": 20.0,
-      "spy_rv21_pct": 18.0,
-      "qqq_rv21_pct": 20.0,
+      "vix": 22.15,
+      "spy_rv21_pct": 26.95,
+      "qqq_rv21_pct": 39.93,
       "target_vol_pct": 18.0
     },
-    "scale_factor": 1.0,
+    "scale_factor": 0.6679,
     "official_weights_pct": {
       "QQQ": 50.0,
       "SPY": 50.0,
@@ -56,17 +118,66 @@
       "SGOV": 0.0
     },
     "shadow_weights_pct": {
-      "QQQ": 50.0,
-      "SPY": 50.0,
+      "QQQ": 33.4,
+      "SPY": 33.4,
       "GLD": 0.0,
-      "SGOV": 0.0
+      "SGOV": 33.2
     },
     "official_nav": 101.4241,
     "shadow_nav": 101.009,
     "nav_diff_pct": -0.4151
   },
   "dm2_ensemble_shadow": {
-    "status": "SKIPPED_DM2_ERROR"
+    "status": "SHADOW_ONLY_NO_EXECUTION",
+    "assumptions": {
+      "cash_rule": "per_horizon_abs_hurdle_vs_SGOV",
+      "sgov_proxy": "SGOV",
+      "fx_assumption": "USD_unhedged",
+      "tx_cost_bps": 10
+    },
+    "horizon_weights_pct": {
+      "6M": {
+        "QQQ": 0.0,
+        "SPY": 0.0,
+        "GLD": 0.0,
+        "SGOV": 100.0
+      },
+      "9M": {
+        "QQQ": 50.0,
+        "SPY": 50.0,
+        "GLD": 0.0,
+        "SGOV": 0.0
+      },
+      "12M": {
+        "QQQ": 50.0,
+        "SPY": 50.0,
+        "GLD": 0.0,
+        "SGOV": 0.0
+      }
+    },
+    "official_weights_pct": {
+      "QQQ": 50.0,
+      "SPY": 50.0,
+      "GLD": 0.0,
+      "SGOV": 0.0
+    },
+    "ensemble_weights_pct": {
+      "QQQ": 33.3,
+      "SPY": 33.3,
+      "GLD": 0.0,
+      "SGOV": 33.4
+    },
+    "weight_diff_pct": {
+      "QQQ": -16.7,
+      "SPY": -16.7,
+      "GLD": 0.0,
+      "SGOV": 33.4
+    },
+    "official_nav": 99.9099,
+    "ensemble_nav": 99.9545,
+    "nav_diff_pct": 0.0446,
+    "official_rebalances": 0,
+    "ensemble_rebalances": 0
   },
   "m3_pead_satellite": {
     "status": "OK",
@@ -74,101 +185,102 @@
     "is_window_active": false,
     "window_label": "⏸️ 非營收公布窗（每月 16–31 號休兵待機，下次開啟為下月 1 日）",
     "scanned_stocks": 140,
-    "strict_hits": [],
-    "near_watchlist": [
-      {
-        "symbol": "5203.TW",
-        "code": "5203",
-        "name": "訊連",
-        "sector": "AI 軟體/雲端",
-        "date": "2026-12-17",
-        "close": 66.8,
-        "ma20": 56.71,
-        "ma60": 56.64,
-        "high20_prev": 69.1,
-        "ret3_pct": 6.2,
-        "vol_ratio": 1.07,
-        "vol_lots": 1581,
-        "stop_half_entry_low": 63.3,
-        "stop_half_ma60": 56.64,
-        "breakout_high20": false,
-        "score": 30,
-        "meta_score": 80.0,
-        "meta_tier": "TOP_30_ALPHA",
-        "kelly_quarter_pct": 7.0,
-        "prof_yen_tp1": 73.48,
-        "is_attention_trap": false,
-        "shadow_chase_filter": {
-          "pre_3d_ret": 6.2,
-          "vol_ratio_20d": 1.07,
-          "bias_20ma": 17.78,
-          "dist_from_52w_high": -3.33,
-          "days_since_earnings": null,
-          "chase_warning": false
-        },
-        "trigger_status": "NEAR_TRIGGER"
-      },
+    "strict_hits": [
       {
         "symbol": "3029.TW",
         "code": "3029",
         "name": "零壹",
         "sector": "代理型 AI 軟體",
         "date": "2026-12-17",
-        "close": 154.5,
-        "ma20": 134.3,
-        "ma60": 125.48,
+        "close": 159.5,
+        "ma20": 134.55,
+        "ma60": 125.57,
         "high20_prev": 158.0,
-        "ret3_pct": 3.0,
-        "vol_ratio": 0.7,
-        "vol_lots": 5907,
+        "ret3_pct": 6.33,
+        "vol_ratio": 1.83,
+        "vol_lots": 16372,
         "stop_half_entry_low": 147.0,
-        "stop_half_ma60": 125.48,
-        "breakout_high20": false,
+        "stop_half_ma60": 125.57,
+        "breakout_high20": true,
         "score": 69,
-        "meta_score": 73.0,
-        "meta_tier": "TOP_50_PASS",
-        "kelly_quarter_pct": 5.7,
-        "prof_yen_tp1": 169.95,
+        "meta_score": 75.0,
+        "meta_tier": "TOP_30_ALPHA",
+        "kelly_quarter_pct": 7.0,
+        "prof_yen_tp1": 175.45,
         "is_attention_trap": false,
         "shadow_chase_filter": {
-          "pre_3d_ret": 3.0,
-          "vol_ratio_20d": 0.7,
-          "bias_20ma": 15.04,
-          "dist_from_52w_high": -2.22,
+          "pre_3d_ret": 6.33,
+          "vol_ratio_20d": 1.83,
+          "bias_20ma": 18.54,
+          "dist_from_52w_high": -2.74,
           "days_since_earnings": null,
-          "chase_warning": false
+          "chase_warning": true
         },
-        "trigger_status": "NEAR_TRIGGER"
-      },
+        "trigger_status": "OFF_WINDOW_ABR"
+      }
+    ],
+    "near_watchlist": [
       {
         "symbol": "3661.TW",
         "code": "3661",
         "name": "世芯-KY",
         "sector": "其他族群",
         "date": "2026-12-17",
-        "close": 4570.0,
-        "ma20": 3979.25,
-        "ma60": 3776.33,
+        "close": 4480.0,
+        "ma20": 3974.75,
+        "ma60": 3774.83,
         "high20_prev": 4570.0,
-        "ret3_pct": 13.12,
-        "vol_ratio": 1.27,
-        "vol_lots": 4766,
-        "stop_half_entry_low": 4550.0,
-        "stop_half_ma60": 3776.33,
+        "ret3_pct": 10.89,
+        "vol_ratio": 1.9,
+        "vol_lots": 7372,
+        "stop_half_entry_low": 4460.0,
+        "stop_half_ma60": 3774.83,
         "breakout_high20": false,
         "score": 54,
-        "meta_score": 72.0,
-        "meta_tier": "TOP_50_PASS",
-        "kelly_quarter_pct": 5.7,
-        "prof_yen_tp1": 5027.0,
+        "meta_score": 82.0,
+        "meta_tier": "TOP_30_ALPHA",
+        "kelly_quarter_pct": 7.0,
+        "prof_yen_tp1": 4928.0,
         "is_attention_trap": false,
         "shadow_chase_filter": {
-          "pre_3d_ret": 13.12,
-          "vol_ratio_20d": 1.27,
-          "bias_20ma": 14.85,
-          "dist_from_52w_high": -5.91,
+          "pre_3d_ret": 10.89,
+          "vol_ratio_20d": 1.9,
+          "bias_20ma": 12.71,
+          "dist_from_52w_high": -7.76,
           "days_since_earnings": null,
-          "chase_warning": false
+          "chase_warning": true
+        },
+        "trigger_status": "NEAR_TRIGGER"
+      },
+      {
+        "symbol": "5203.TW",
+        "code": "5203",
+        "name": "訊連",
+        "sector": "AI 軟體/雲端",
+        "date": "2026-12-17",
+        "close": 67.5,
+        "ma20": 56.75,
+        "ma60": 56.65,
+        "high20_prev": 69.1,
+        "ret3_pct": 7.31,
+        "vol_ratio": 1.73,
+        "vol_lots": 2657,
+        "stop_half_entry_low": 63.3,
+        "stop_half_ma60": 56.65,
+        "breakout_high20": false,
+        "score": 30,
+        "meta_score": 80.0,
+        "meta_tier": "TOP_30_ALPHA",
+        "kelly_quarter_pct": 7.0,
+        "prof_yen_tp1": 74.25,
+        "is_attention_trap": false,
+        "shadow_chase_filter": {
+          "pre_3d_ret": 7.31,
+          "vol_ratio_20d": 1.73,
+          "bias_20ma": 18.94,
+          "dist_from_52w_high": -2.32,
+          "days_since_earnings": null,
+          "chase_warning": true
         },
         "trigger_status": "NEAR_TRIGGER"
       },
@@ -178,27 +290,27 @@
         "name": "昇達科",
         "sector": "空間計算與低軌衛星",
         "date": "2026-12-17",
-        "close": 1565.0,
-        "ma20": 1491.25,
-        "ma60": 1439.33,
+        "close": 1555.0,
+        "ma20": 1490.75,
+        "ma60": 1439.17,
         "high20_prev": 1845.0,
-        "ret3_pct": 13.41,
-        "vol_ratio": 0.96,
-        "vol_lots": 2253,
+        "ret3_pct": 12.68,
+        "vol_ratio": 1.25,
+        "vol_lots": 2982,
         "stop_half_entry_low": 1490.0,
-        "stop_half_ma60": 1439.33,
+        "stop_half_ma60": 1439.17,
         "breakout_high20": false,
         "score": 78,
         "meta_score": 60.0,
         "meta_tier": "TOP_50_PASS",
         "kelly_quarter_pct": 5.7,
-        "prof_yen_tp1": 1721.5,
+        "prof_yen_tp1": 1710.5,
         "is_attention_trap": false,
         "shadow_chase_filter": {
-          "pre_3d_ret": 13.41,
-          "vol_ratio_20d": 0.96,
-          "bias_20ma": 4.95,
-          "dist_from_52w_high": -15.18,
+          "pre_3d_ret": 12.68,
+          "vol_ratio_20d": 1.25,
+          "bias_20ma": 4.31,
+          "dist_from_52w_high": -15.72,
           "days_since_earnings": null,
           "chase_warning": false
         },
@@ -247,8 +359,8 @@
         "ma60": 1217.33,
         "high20_prev": 1350.0,
         "ret3_pct": 4.13,
-        "vol_ratio": 0.38,
-        "vol_lots": 978,
+        "vol_ratio": 0.78,
+        "vol_lots": 2026,
         "stop_half_entry_low": 1245.0,
         "stop_half_ma60": 1217.33,
         "breakout_high20": false,
@@ -260,9 +372,41 @@
         "is_attention_trap": false,
         "shadow_chase_filter": {
           "pre_3d_ret": 4.13,
-          "vol_ratio_20d": 0.38,
+          "vol_ratio_20d": 0.78,
           "bias_20ma": 3.36,
           "dist_from_52w_high": -23.4,
+          "days_since_earnings": null,
+          "chase_warning": false
+        },
+        "trigger_status": "NEAR_TRIGGER"
+      },
+      {
+        "symbol": "9933.TW",
+        "code": "9933",
+        "name": "中鼎",
+        "sector": "其他族群",
+        "date": "2026-12-17",
+        "close": 55.4,
+        "ma20": 56.57,
+        "ma60": 49.34,
+        "high20_prev": 64.2,
+        "ret3_pct": 3.55,
+        "vol_ratio": 0.4,
+        "vol_lots": 6410,
+        "stop_half_entry_low": 53.6,
+        "stop_half_ma60": 49.34,
+        "breakout_high20": false,
+        "score": 55,
+        "meta_score": 53.0,
+        "meta_tier": "BOTTOM_50_FILTER",
+        "kelly_quarter_pct": 0.0,
+        "prof_yen_tp1": 60.94,
+        "is_attention_trap": false,
+        "shadow_chase_filter": {
+          "pre_3d_ret": 3.55,
+          "vol_ratio_20d": 0.4,
+          "bias_20ma": -2.07,
+          "dist_from_52w_high": -13.71,
           "days_since_earnings": null,
           "chase_warning": false
         },
@@ -279,20 +423,26 @@
   },
   "tail_risk_radar": {
     "status": "OK",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-17",
     "window_days": 21,
-    "n_stock_days": 2786,
-    "n_tail_events": 139,
-    "lambda_t": 0.0283,
-    "u_t_5pct_drop_pct": -9.63,
+    "n_stock_days": 2923,
+    "n_tail_events": 146,
+    "lambda_t": 0.0101,
+    "u_t_5pct_drop_pct": -9.83,
     "limit_down_saturated": true,
     "alert_level": "RED_ALERT",
-    "alert_label": "🚨 高尾部風險警戒（台股 5% 極端跌幅門檻已達 -9.63% 跌停飽和區，代表近期極端重挫頻繁，嚴控槓桿與追高！）",
+    "alert_label": "🚨 高尾部風險警戒（台股 5% 極端跌幅門檻已達 -9.83% 跌停飽和區，代表近期極端重挫頻繁，嚴控槓桿與追高！）",
     "backtest_ref": "Kelly & Jiang (2014, RFS) | 17Y TW Top 20% vs Normal 60d spread -4.63% (Welch t=-3.69, p=0.0004)"
   },
   "vrp_climate": {
-    "status": "ERROR",
-    "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    "status": "OK",
+    "as_of": "2026-12-17",
+    "vix": 22.15,
+    "spy_rv21_pct": 26.95,
+    "vrp": -235.7,
+    "regime": "INVERTED_PANIC_VRP",
+    "label": "🔴 實現波動率倒掛（VRP ≤ 0，市場處於急殺震盪期；嚴守 A2 降倉與現金帳篷）",
+    "backtest_ref": "BTZ (2009, RFS) 27Y High vs Low VRP 3M spread +3.30% (t=2.58) | Israelov (2017) Put drag -8.82%/yr"
   },
   "short_term_guardrails": {
     "etf_rebalance_lock": {
@@ -302,6 +452,29 @@
     },
     "us_supply_chain_lead_lag": {
       "leaders": [
+        {
+          "symbol": "NVDA",
+          "name": "輝達 (AI 伺服器/散熱)",
+          "date": "2026-12-16",
+          "price": 123.28,
+          "chg_1d_pct": 3.41,
+          "tw_supply_chain": [
+            "3017 奇鋐",
+            "2383 台光電",
+            "2330 台積電"
+          ]
+        },
+        {
+          "symbol": "TSM",
+          "name": "台積電 ADR (晶圓代工)",
+          "date": "2026-12-16",
+          "price": 333.4,
+          "chg_1d_pct": 5.04,
+          "tw_supply_chain": [
+            "2330 台積電",
+            "3037 欣興"
+          ]
+        },
         {
           "symbol": "AVGO",
           "name": "博通 (ASIC/高速網通)",
@@ -322,9 +495,39 @@
           "tw_supply_chain": [
             "2408 南亞科"
           ]
+        },
+        {
+          "symbol": "AAPL",
+          "name": "蘋果 (消費電子/PCB)",
+          "date": "2026-12-16",
+          "price": 326.57,
+          "chg_1d_pct": -0.34,
+          "tw_supply_chain": [
+            "2330 台積電",
+            "3037 欣興"
+          ]
         }
       ],
       "active_sniper_alerts": [
+        {
+          "leader": "NVDA",
+          "chg_1d_pct": 3.41,
+          "targets": [
+            "3017 奇鋐",
+            "2383 台光電",
+            "2330 台積電"
+          ],
+          "action": "🎯 領先滯後觸發：禁 09:00 開盤追高（100% 倒虧），改等 13:15 尾盤確認站穩買進抱 5 日！"
+        },
+        {
+          "leader": "TSM",
+          "chg_1d_pct": 5.04,
+          "targets": [
+            "2330 台積電",
+            "3037 欣興"
+          ],
+          "action": "🎯 領先滯後觸發：禁 09:00 開盤追高（100% 倒虧），改等 13:15 尾盤確認站穩買進抱 5 日！"
+        },
         {
           "leader": "AVGO",
           "chg_1d_pct": 3.07,
