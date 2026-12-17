@@ -316,6 +316,43 @@ def sync_all_260_and_report(push_tg=False):
         idx_map.pop('台股 VIX (恐慌率)', None)
         idx_map.pop('台指 VIX (波動率)', None)
 
+        # 自動同步 TAIFEX/FinMind 最新外資台指期未平倉淨口數（30 分鐘本機快取，避免過期卡死）
+        try:
+            import urllib.request as _ureq
+            from datetime import timedelta as _td
+            _oi_cache_path = os.path.join(BRIDGE_DIR, '.taifex_oi_cache.json')
+            _oi_net, _oi_date = None, None
+            if os.path.exists(_oi_cache_path) and (time.time() - os.path.getmtime(_oi_cache_path) < 1800):
+                with open(_oi_cache_path, 'r', encoding='utf-8') as _cf:
+                    _cd = json.load(_cf)
+                _oi_net = _cd.get('net_oi')
+                _oi_date = _cd.get('as_of')
+            if _oi_net is None:
+                _s_dt = (datetime.now() - _td(days=10)).strftime('%Y-%m-%d')
+                _e_dt = datetime.now().strftime('%Y-%m-%d')
+                _fm_url = (
+                    f"https://api.finmindtrade.com/api/v4/data"
+                    f"?dataset=TaiwanFuturesInstitutionalInvestors&data_id=TX"
+                    f"&start_date={_s_dt}&end_date={_e_dt}"
+                )
+                _req = _ureq.Request(_fm_url, headers={'User-Agent': 'Mozilla/5.0'})
+                with _ureq.urlopen(_req, timeout=10) as _resp:
+                    _fm_data = json.loads(_resp.read().decode('utf-8')).get('data', [])
+                _f_rows = [r for r in _fm_data if r.get('institutional_investors') == '外資']
+                if _f_rows:
+                    _f_rows.sort(key=lambda r: str(r.get('date', '')))
+                    _last = _f_rows[-1]
+                    _oi_net = int(round(float(_last['long_open_interest_balance_volume']) - float(_last['short_open_interest_balance_volume'])))
+                    _oi_date = str(_last.get('date'))
+                    with open(_oi_cache_path, 'w', encoding='utf-8') as _cf:
+                        json.dump({'net_oi': _oi_net, 'as_of': _oi_date, 'fetched_at': now_str}, _cf, ensure_ascii=False)
+            if _oi_net is not None:
+                idx_map['外資台指淨未平倉'] = {'close': _oi_net, 'as_of': _oi_date, 'source': 'TAIFEX/FinMind'}
+                scan_data['taifex_oi'] = _oi_net
+                scan_data['taifex_oi_as_of'] = _oi_date
+        except Exception as _oi_err:
+            print(f"[TAIFEX_OI] 自動同步略過: {_oi_err}")
+
     try:
         import rsi_closed_loop
         regime, quant_advisor = rsi_closed_loop.compute_dynamic_regime_and_erc(scan_data)
