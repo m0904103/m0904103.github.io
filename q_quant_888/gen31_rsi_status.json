@@ -1,13 +1,13 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-18 17:01:29",
+  "updated_at": "2026-12-18 17:10:39",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
     "articles_count": 15,
     "immutable": true
   },
-  "live_vix": 21.03,
+  "live_vix": 20.94,
   "active_gen": 32,
   "active_params": {
     "score_threshold_strong_buy": 80.0,
@@ -114,7 +114,7 @@
     "message": "依防過擬合規則：OOS 交易數 20/100 筆（< 100 筆），禁止提案新世代，凍結 Gen 33 直到達標。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-18 17:01:15",
+    "updated_at": "2026-12-18 17:10:16",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -638,18 +638,14 @@
   "derivatives_shield": {
     "source_course": "國立空中大學《衍生性金融商品》(第09講避險比率/第20講VIX波動/第27講CDS/槓桿耗損)",
     "taifex_foreign_txf": {
-      "date": "20261217",
-      "foreign_txf_net_oi": -101935,
-      "long_oi": 4781,
-      "short_oi": 106716,
-      "net_value_yi_twd": -7856.7,
-      "shield_status": "EXTREME_RED (方案C -7萬口紅燈全鎖，嚴禁追高)"
+      "error": "The read operation timed out",
+      "shield_status": "UNAVAILABLE"
     },
     "vix_daily_1sigma_move_pct": 1.32,
     "leveraged_etf_annual_vol_drag_pct": {
-      "2x_long_etf_00637L": 4.42,
-      "1x_inverse_etf_00632R": 4.42,
-      "warning": "在 VIX=21.03 環境下，盤整一年單純波動耗損即吃掉 -4.42%，嚴禁長期死抱正2/反1！"
+      "2x_long_etf_00637L": 4.38,
+      "1x_inverse_etf_00632R": 4.38,
+      "warning": "在 VIX=20.94 環境下，盤整一年單純波動耗損即吃掉 -4.38%，嚴禁長期死抱正2/反1！"
     },
     "user_00406A_50pct_hedge_plan": {
       "portfolio_value_twd": 46340.0,
@@ -666,16 +662,16 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-18 17:01:17",
+    "updated_at": "2026-12-18 17:10:27",
     "macro_stress_score": 78.0,
     "macro_regime": "RED_GEOPOLITICAL_SHOCK",
     "recommended_cash_floor_pct": 70,
     "action_note": "總經地緣高壓紅燈！嚴守 70% 現金堡壘，僅配置關稅絕緣(SGOV/PGR/LLY)與地緣對沖(XLE/GLD/ITA)。",
     "stress_drivers": [
       "美債10Y殖利率飆至 4.97% (>4.75% 財政赤字殺估值紅線)",
-      "WTI原油走揚 $80.27 (20日 -3.6%) — 需防能源通膨反撲",
-      "強勢美元 DXY=106.10 (>=105) 抽離新興市場與台股流動性",
-      "VIX=21.03 處於震盪防禦區"
+      "WTI原油走揚 $80.08 (20日 -3.8%) — 需防能源通膨反撲",
+      "強勢美元 DXY=106.11 (>=105) 抽離新興市場與台股流動性",
+      "VIX=20.94 處於震盪防禦區"
     ],
     "live_telemetry": {
       "us10y": {
@@ -688,34 +684,34 @@
       },
       "dxy": {
         "ticker": "DX-Y.NYB",
-        "price": 106.101,
+        "price": 106.108,
         "chg_1d_pct": 0.05,
-        "chg_5d_pct": 0.56,
+        "chg_5d_pct": 0.57,
         "chg_20d_pct": 2.16,
         "label": "美元指數 (DXY)"
       },
       "usdtwd": {
         "ticker": "TWD=X",
-        "price": 33.118,
+        "price": 33.117,
         "chg_1d_pct": 0.15,
-        "chg_5d_pct": 0.25,
+        "chg_5d_pct": 0.24,
         "chg_20d_pct": 0.63,
         "label": "美元兌新台幣 (USD/TWD)"
       },
       "wti_oil": {
         "ticker": "CL=F",
-        "price": 80.27,
-        "chg_1d_pct": -1.52,
-        "chg_5d_pct": 3.98,
-        "chg_20d_pct": -3.59,
+        "price": 80.08,
+        "chg_1d_pct": -1.75,
+        "chg_5d_pct": 3.73,
+        "chg_20d_pct": -3.82,
         "label": "WTI 原油期貨 (USD/桶)"
       },
       "gold": {
         "ticker": "GC=F",
-        "price": 3685.5,
-        "chg_1d_pct": -1.31,
-        "chg_5d_pct": -1.55,
-        "chg_20d_pct": -1.51,
+        "price": 3682.6,
+        "chg_1d_pct": -1.39,
+        "chg_5d_pct": -1.63,
+        "chg_20d_pct": -1.58,
         "label": "黃金期貨 (USD/盎司)"
       },
       "spx": {
@@ -736,10 +732,10 @@
       }
     },
     "taiwan_ppp_fx_gauge": {
-      "usdtwd": 33.118,
+      "usdtwd": 33.117,
       "big_mac_implied_ppp": 13.18,
       "twd_ppp_undervaluation_pct": 60.2,
-      "usdtwd_5d_chg_pct": 0.25,
+      "usdtwd_5d_chg_pct": 0.24,
       "status": "ALERT",
       "alerts": [
         "台幣偏弱(>32.5)，外資匯出壓力大且觸及美國匯率操縱觀察警戒線"
@@ -866,7 +862,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-18 17:01:18",
+    "updated_at": "2026-12-18 17:10:29",
     "liquidity_stress_score": 94.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -902,7 +898,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-18 17:01:29",
+    "updated_at": "2026-12-18 17:10:39",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -948,7 +944,7 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-18 17:01:21",
+    "generated_at": "2026-12-18 17:10:32",
     "sources_status": {
       "total_fetched": 69,
       "unique_articles": 66,
@@ -958,8 +954,8 @@
     "news_regime": "GREEN_CALM",
     "summary_counts": {
       "red_nuke_alerts": 0,
-      "yellow_watch": 19,
-      "noise_filtered_out": 47
+      "yellow_watch": 20,
+      "noise_filtered_out": 46
     },
     "red_nuke_top": [],
     "yellow_watch_top": [
@@ -996,6 +992,21 @@
         "hit_tickers": []
       },
       {
+        "source": "鉅亨網(headline)",
+        "title": "聯準會升息空間將盡？機構研判黃金明年下半年上看5000美元",
+        "summary": "道富預期金價短期盤整，2027年下半年有65%機率升至4,500至5,000美元，牛市情境上看5,500美元。 Doshi稱2026年約15%回檔屬健康拉回；聯準會升息空間近乎耗盡，明年中市場將反映降息預期。 央行2027年料買進876噸黃金，中國需求與西方黃金ETF買盤續撐需求。",
+        "published": "2026-12-18 09:10 UTC",
+        "url": "https://news.cnyes.com/news/id/6698109",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "聯準會",
+          "利率政策",
+          "黃金動態"
+        ],
+        "hit_tickers": []
+      },
+      {
         "source": "YahooFinance_Watchlist",
         "title": "Gene Munster Is Now 'Cautiously Optimistic' About Google After Move to Restrict Muse and Grok",
         "summary": "Deepwater Asset Management’s Gene Munster has turned more optimistic on Alphabet Inc. (NASDAQ:GOOG) after Google moved to tighten access to its Workspace servic",
@@ -1007,21 +1018,6 @@
           "那斯達克",
           "追蹤GOOGL",
           "持股GOOGL"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold Forecast: Gold Loses $3500 as Tariff Fears and Inflation Revive Rate Concerns - Forex.com",
-        "summary": "Gold Forecast: Gold Loses $3500 as Tariff Fears and Inflation Revive Rate Concerns Forex.com",
-        "published": "Thu, 17 Dec 2026 21:02:56 GMT",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOODB3cUpwRmVIYWhGRUhCbVdhejZGaXF3MHB4OHpSNEdsU24yeGxLSWNzdDAyNDZrak5UdkxBOXVDM3QxVkcySzk4WmpvU2lpekRLT3RFT2VFRXA3d1FwMWRsTU1OWURJS29BVTV2STFsaW90LTU1LWpfRzBqVXk1dVdjY1FodUdkeVIyY0g4eTd1empYRlVzeEl1UEMzLXZRWENTWlYyb2paa0dMN0JsX0tkY0hoNU9pR25VNGlBbUlGQ0Nsa2c?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 54,
-        "tags": [
-          "川普關稅",
-          "通膨數據",
-          "黃金動態"
         ],
         "hit_tickers": []
       },
@@ -1098,6 +1094,20 @@
         "hit_tickers": []
       },
       {
+        "source": "鉅亨網(headline)",
+        "title": "台股千點大怒神，洗盤還是變盤？",
+        "summary": "台股18日盤中一度大漲1,200點，三日最大反彈4,600點後急轉直下，獲利了結賣壓湧現。 央行升息半碼，並將今明年經濟成長率上修至13.5%、7.08%，反映台灣經濟動能仍強。 美光財報優於預期但盤後重挫，市場疑慮未消，AI硬體供應鏈長線成長趨勢仍在。",
+        "published": "2026-12-18 09:03 UTC",
+        "url": "https://news.cnyes.com/news/id/6698241",
+        "level": "YELLOW_WATCH",
+        "risk_score": 36,
+        "tags": [
+          "利率政策",
+          "財報動態"
+        ],
+        "hit_tickers": []
+      },
+      {
         "source": "YahooFinance_Watchlist",
         "title": "Reddit’s Google risk explained as data deal enters final 120-day stage",
         "summary": "Investing.com -- Reddit Inc (RDDT) said its data sharing agreement entered a final 120-day period, with renewal terms unresolved and talks ongoing.",
@@ -1124,25 +1134,11 @@
           "持股GOOGL"
         ],
         "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold set for second weekly fall as Fed rate concerns loom - Reuters",
-        "summary": "Gold set for second weekly fall as Fed rate concerns loom Reuters",
-        "published": "Fri, 18 Dec 2026 06:43:07 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-18 17:01:25",
+    "updated_at": "2026-12-18 17:10:36",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 1,
@@ -1409,7 +1405,7 @@
   },
   "shadow_universe_scan": {
     "status": "SHADOW_ONLY_NO_TRADE",
-    "as_of": "2026-12-18 17:01:26",
+    "as_of": "2026-12-18 17:10:36",
     "source": "TWSE+TPEX_FULL_MARKET + market_history.db",
     "full_universe_scanned": 1962,
     "gpa_median_threshold": 15.0,
