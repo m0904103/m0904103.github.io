@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-18 10:22:41",
+  "updated_at": "2026-12-18 10:28:15",
   "trade_date": "2026-12-18",
   "total_tickers": 16,
   "active_tickers": 12,
   "excluded_tickers": 4,
-  "above_ma60_count": 4,
-  "active_above_ma60_count": 4,
+  "above_ma60_count": 6,
+  "active_above_ma60_count": 6,
   "excluded_above_ma60_count": 0,
-  "breadth_16_pct": 25.0,
-  "weighted_health_pct": 49.0,
-  "risk_sleeve_health_pct": 28.17,
-  "risk_sleeve_smoothed_pct": 28.17,
+  "breadth_16_pct": 37.5,
+  "weighted_health_pct": 64.0,
+  "risk_sleeve_health_pct": 49.3,
+  "risk_sleeve_smoothed_pct": 35.21,
   "risk_sleeve_window_open": false,
   "factor_health": {
     "ai_chain": {
       "label": "AI 鏈",
       "weight_pct": 27.0,
-      "above_weight_pct": 8.0,
-      "health_pct": 29.6
+      "above_weight_pct": 13.0,
+      "health_pct": 48.1
     },
     "financials": {
       "label": "金融保險",
       "weight_pct": 20.0,
-      "above_weight_pct": 0,
-      "health_pct": 0.0
+      "above_weight_pct": 10.0,
+      "health_pct": 50.0
     },
     "commodities": {
       "label": "商品避險",
@@ -39,13 +39,15 @@
     }
   },
   "breaker_active": true,
-  "verdict": "修復中，觀察",
+  "verdict": "加權健康度 > 50%，但買進風險閘門尚未解除，仍須觀望",
   "tone": "amber",
   "above_ma60_symbols": [
     "SGOV",
+    "PGR",
     "AVGO",
     "LLY",
-    "ITA"
+    "ITA",
+    "MU"
   ],
   "tickers": [
     {
@@ -66,12 +68,12 @@
       "name": "台積電",
       "weight_pct": 10.0,
       "excluded": false,
-      "close": 2140.0,
-      "ma20": 2144.78,
-      "ma60": 2296.77,
+      "close": 2135.0,
+      "ma20": 2144.53,
+      "ma60": 2296.69,
       "above_ma60": false,
       "status_label": "跌破季線",
-      "bias_ma60_pct": -6.83,
+      "bias_ma60_pct": -7.04,
       "ma20_above_ma60": false
     },
     {
@@ -79,12 +81,12 @@
       "name": "Progressive 前進保險",
       "weight_pct": 10.0,
       "excluded": false,
-      "close": 223.17,
-      "ma20": 229.23,
-      "ma60": 224.4,
-      "above_ma60": false,
-      "status_label": "跌破季線",
-      "bias_ma60_pct": -0.55,
+      "close": 225.81,
+      "ma20": 229.1,
+      "ma60": 224.78,
+      "above_ma60": true,
+      "status_label": "站上季線",
+      "bias_ma60_pct": 0.46,
       "ma20_above_ma60": true
     },
     {
@@ -92,12 +94,12 @@
       "name": "兆豐金",
       "weight_pct": 10.0,
       "excluded": false,
-      "close": 45.25,
-      "ma20": 47.77,
+      "close": 45.2,
+      "ma20": 47.76,
       "ma60": 50.85,
       "above_ma60": false,
       "status_label": "跌破季線",
-      "bias_ma60_pct": -11.01,
+      "bias_ma60_pct": -11.11,
       "ma20_above_ma60": false
     },
     {
@@ -105,12 +107,12 @@
       "name": "Broadcom 博通",
       "weight_pct": 8.0,
       "excluded": false,
-      "close": 360.68,
-      "ma20": 328.58,
-      "ma60": 337.44,
+      "close": 389.05,
+      "ma20": 330.33,
+      "ma60": 338.01,
       "above_ma60": true,
       "status_label": "站上季線",
-      "bias_ma60_pct": 6.89,
+      "bias_ma60_pct": 15.1,
       "ma20_above_ma60": false
     },
     {
@@ -118,12 +120,12 @@
       "name": "Eli Lilly 禮來",
       "weight_pct": 7.0,
       "excluded": false,
-      "close": 1331.11,
-      "ma20": 1384.09,
-      "ma60": 1313.95,
+      "close": 1325.0,
+      "ma20": 1381.2,
+      "ma60": 1316.88,
       "above_ma60": true,
       "status_label": "站上季線",
-      "bias_ma60_pct": 1.31,
+      "bias_ma60_pct": 0.62,
       "ma20_above_ma60": true
     },
     {
@@ -131,12 +133,12 @@
       "name": "SPDR 黃金 ETF",
       "weight_pct": 5.0,
       "excluded": false,
-      "close": 335.09,
-      "ma20": 336.98,
-      "ma60": 361.81,
+      "close": 339.19,
+      "ma20": 336.88,
+      "ma60": 360.92,
       "above_ma60": false,
       "status_label": "跌破季線",
-      "bias_ma60_pct": -7.39,
+      "bias_ma60_pct": -6.02,
       "ma20_above_ma60": false
     },
     {
@@ -144,12 +146,12 @@
       "name": "iShares 國防航太 ETF",
       "weight_pct": 5.0,
       "excluded": false,
-      "close": 70.12,
-      "ma20": 70.95,
+      "close": 71.5,
+      "ma20": 71.06,
       "ma60": 70.08,
       "above_ma60": true,
       "status_label": "站上季線",
-      "bias_ma60_pct": 0.06,
+      "bias_ma60_pct": 2.03,
       "ma20_above_ma60": true
     },
     {
@@ -157,12 +159,12 @@
       "name": "Micron 美光科技",
       "weight_pct": 5.0,
       "excluded": false,
-      "close": 801.79,
-      "ma20": 701.96,
-      "ma60": 845.8,
-      "above_ma60": false,
-      "status_label": "跌破季線",
-      "bias_ma60_pct": -5.2,
+      "close": 859.81,
+      "ma20": 709.69,
+      "ma60": 842.27,
+      "above_ma60": true,
+      "status_label": "站上季線",
+      "bias_ma60_pct": 2.08,
       "ma20_above_ma60": false
     },
     {
@@ -170,12 +172,12 @@
       "name": "台達電",
       "weight_pct": 4.0,
       "excluded": false,
-      "close": 1090.0,
-      "ma20": 1070.75,
-      "ma60": 1376.92,
+      "close": 1085.0,
+      "ma20": 1070.5,
+      "ma60": 1376.83,
       "above_ma60": false,
       "status_label": "跌破季線",
-      "bias_ma60_pct": -20.84,
+      "bias_ma60_pct": -21.2,
       "ma20_above_ma60": false
     },
     {
@@ -196,12 +198,12 @@
       "name": "Global X 銅礦 ETF",
       "weight_pct": 3.0,
       "excluded": false,
-      "close": 58.8,
-      "ma20": 61.02,
-      "ma60": 72.53,
+      "close": 61.39,
+      "ma20": 61.03,
+      "ma60": 72.11,
       "above_ma60": false,
       "status_label": "跌破季線",
-      "bias_ma60_pct": -18.93,
+      "bias_ma60_pct": -14.87,
       "ma20_above_ma60": false
     },
     {
@@ -222,12 +224,12 @@
       "name": "奇鋐",
       "weight_pct": 0.0,
       "excluded": true,
-      "close": 2590.0,
-      "ma20": 2619.0,
-      "ma60": 2939.67,
+      "close": 2580.0,
+      "ma20": 2618.5,
+      "ma60": 2939.5,
       "above_ma60": false,
       "status_label": "跌破季線",
-      "bias_ma60_pct": -11.89,
+      "bias_ma60_pct": -12.23,
       "ma20_above_ma60": false
     },
     {
