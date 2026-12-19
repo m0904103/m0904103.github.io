@@ -1,6 +1,6 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-19 22:40:13",
+  "updated_at": "2026-12-19 22:46:51",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -21,7 +21,7 @@
   "snapshot": {
     "trade_date": "2026-12-19",
     "total_snapshotted": 267,
-    "constitution_buy_passed": 5,
+    "constitution_buy_passed": 6,
     "passed_buys": [
       {
         "symbol": "ITA",
@@ -36,6 +36,13 @@
         "market": "US",
         "price": 226.08,
         "score": 82
+      },
+      {
+        "symbol": "SGOV",
+        "name": "iShares 0-3月美國短債",
+        "market": "US",
+        "price": 100.29,
+        "score": 88
       },
       {
         "symbol": "2355.TW",
@@ -69,29 +76,29 @@
     "total_tracked_days": 24,
     "total_evaluated_5d": 4521,
     "total_evaluated_20d": 0,
-    "total_backfilled_20d_shadow": 66,
+    "total_backfilled_20d_shadow": 67,
     "passed_buy_trades_5d": 41,
     "passed_buy_winrate_5d": 51.2,
     "passed_buy_avg_ret_5d": -0.67,
-    "passed_buy_trades_20d": 66,
-    "passed_buy_winrate_20d": 27.3,
-    "passed_buy_avg_ret_20d": -0.59,
-    "passed_buy_trades_60d": 66,
-    "passed_buy_winrate_60d": 27.3,
-    "passed_buy_avg_ret_60d": -0.59,
+    "passed_buy_trades_20d": 67,
+    "passed_buy_winrate_20d": 26.9,
+    "passed_buy_avg_ret_20d": -0.58,
+    "passed_buy_trades_60d": 67,
+    "passed_buy_winrate_60d": 26.9,
+    "passed_buy_avg_ret_60d": -0.58,
     "regime_20d_comparison": {
       "current_regime": {
         "BEAR_LIQUIDITY_CRISIS": {
-          "trades": 66,
-          "winrate_20d": 27.3,
-          "avg_ret_20d": -0.59
+          "trades": 67,
+          "winrate_20d": 26.9,
+          "avg_ret_20d": -0.58
         }
       },
       "shadow_regime": {
         "BEAR_LIQUIDITY_CRISIS": {
-          "trades": 66,
-          "winrate_20d": 27.3,
-          "avg_ret_20d": -0.59
+          "trades": 67,
+          "winrate_20d": 26.9,
+          "avg_ret_20d": -0.58
         }
       }
     },
@@ -107,7 +114,7 @@
     "message": "依防過擬合規則：OOS 交易數 21/100 筆（< 100 筆），禁止提案新世代，凍結 Gen 33 直到達標。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-19 22:38:59",
+    "updated_at": "2026-12-19 22:45:36",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -119,58 +126,58 @@
       "KRE",
       "EWY"
     ],
-    "total_samples": 2124,
+    "total_samples": 1888,
     "is_period": "2022-03-17 ~ 2024-07-10",
     "oos_period": "2024-07-24 ~ 2026-11-13",
     "full_5y_net_results": {
       "unconstitutional_below_ma60": {
-        "trades": 860,
-        "win_rate": 54.3,
-        "avg_ret": 1.83,
+        "trades": 763,
+        "win_rate": 54.78,
+        "avg_ret": 1.88,
         "max_drawdown": 62.66,
-        "profit_factor": 1.58,
-        "wilson_95ci_low": 51.0,
-        "wilson_95ci_high": 57.6,
+        "profit_factor": 1.6,
+        "wilson_95ci_low": 51.2,
+        "wilson_95ci_high": 58.3,
         "p_value": 0.0,
         "statistically_significant": true,
         "bonferroni_alpha": 0.05,
         "bonferroni_passed": true
       },
       "gen31_5d_short_net": {
-        "trades": 706,
-        "win_rate": 52.69,
-        "avg_ret": 0.03,
+        "trades": 635,
+        "win_rate": 51.34,
+        "avg_ret": -0.07,
         "max_drawdown": 23.98,
-        "profit_factor": 1.02,
-        "wilson_95ci_low": 49.0,
-        "wilson_95ci_high": 56.3,
-        "p_value": 0.4454,
+        "profit_factor": 0.96,
+        "wilson_95ci_low": 47.5,
+        "wilson_95ci_high": 55.2,
+        "p_value": 0.6392,
         "statistically_significant": false,
         "bonferroni_alpha": 0.05,
         "bonferroni_passed": false
       },
       "airiti_7pct_sl_20d_net": {
-        "trades": 452,
-        "win_rate": 50.0,
+        "trades": 406,
+        "win_rate": 49.75,
         "avg_ret": 1.04,
         "max_drawdown": 37.12,
         "profit_factor": 1.32,
-        "wilson_95ci_low": 45.4,
+        "wilson_95ci_low": 44.9,
         "wilson_95ci_high": 54.6,
-        "p_value": 0.0441,
-        "statistically_significant": true,
+        "p_value": 0.0579,
+        "statistically_significant": false,
         "bonferroni_alpha": 0.05,
-        "bonferroni_passed": true
+        "bonferroni_passed": false
       },
       "jf2024_vol_managed_7pct_sl_20d_net": {
-        "trades": 452,
-        "win_rate": 51.33,
-        "avg_ret": 0.75,
+        "trades": 406,
+        "win_rate": 51.23,
+        "avg_ret": 0.73,
         "max_drawdown": 9.03,
-        "profit_factor": 1.48,
-        "wilson_95ci_low": 46.7,
-        "wilson_95ci_high": 55.9,
-        "p_value": 0.0014,
+        "profit_factor": 1.46,
+        "wilson_95ci_low": 46.4,
+        "wilson_95ci_high": 56.1,
+        "p_value": 0.0032,
         "statistically_significant": true,
         "bonferroni_alpha": 0.0125,
         "bonferroni_passed": true
@@ -178,27 +185,27 @@
     },
     "oos_net_comparison": {
       "gen31_5d_short_oos_net": {
-        "trades": 358,
-        "win_rate": 49.16,
-        "avg_ret": -0.37,
+        "trades": 324,
+        "win_rate": 48.15,
+        "avg_ret": -0.48,
         "max_drawdown": 23.98,
-        "profit_factor": 0.8,
-        "wilson_95ci_low": 44.0,
-        "wilson_95ci_high": 54.3,
-        "p_value": 0.9383,
+        "profit_factor": 0.75,
+        "wilson_95ci_low": 42.8,
+        "wilson_95ci_high": 53.6,
+        "p_value": 0.973,
         "statistically_significant": false,
         "bonferroni_alpha": 0.05,
         "bonferroni_passed": false
       },
       "jf2024_vol_managed_7pct_sl_20d_oos_net": {
-        "trades": 230,
-        "win_rate": 50.43,
-        "avg_ret": 0.56,
+        "trades": 205,
+        "win_rate": 49.76,
+        "avg_ret": 0.58,
         "max_drawdown": 9.03,
-        "profit_factor": 1.36,
-        "wilson_95ci_low": 44.0,
-        "wilson_95ci_high": 56.8,
-        "p_value": 0.0376,
+        "profit_factor": 1.37,
+        "wilson_95ci_low": 43.0,
+        "wilson_95ci_high": 56.5,
+        "p_value": 0.0444,
         "statistically_significant": true,
         "bonferroni_alpha": 0.0125,
         "bonferroni_passed": false
@@ -206,9 +213,9 @@
     },
     "constitution_audit_passed": false,
     "constitution_audit_notes": [
-      "[Y5-未達顯著進步] 候選 OOS 勝率 50.4% vs 舊版 49.2%，進步未達 +2.0%"
+      "[Y5-未達顯著進步] 候選 OOS 勝率 49.8% vs 舊版 48.1%，進步未達 +2.0%"
     ],
-    "verdict": "ADVERSARIAL_5Y_VERIFIED: 在 5 年期地獄考場（含 2022 熊市＋6 檔地雷股＋強扣 0.50% 手續費）中，5日短線淨報酬為 +0.03%（被手續費吃光）；唯獨【JF 2024 波動率控倉 × 華藝 7% 停損 × 20日波段】全 5 年淨賺 +0.75% (PF=1.48, MaxDD=-9.03%, p=0.0014)，未知 OOS 淨賺 +0.56% (PF=1.36, MaxDD=-9.03%)！"
+    "verdict": "ADVERSARIAL_5Y_VERIFIED: 在 5 年期地獄考場（含 2022 熊市＋6 檔地雷股＋強扣 0.50% 手續費）中，5日短線淨報酬為 -0.07%（被手續費吃光）；唯獨【JF 2024 波動率控倉 × 華藝 7% 停損 × 20日波段】全 5 年淨賺 +0.73% (PF=1.46, MaxDD=-9.03%, p=0.0032)，未知 OOS 淨賺 +0.58% (PF=1.37, MaxDD=-9.03%)！"
   },
   "feature_engineering": {
     "source_course": "國立空中大學《資料科學的特徵工程》(Ch.3 MI / Ch.4 群組合成 / Ch.9 IQR 異常值 / Ch.11 Robust Scaling)",
@@ -660,7 +667,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-19 22:39:14",
+    "updated_at": "2026-12-19 22:45:46",
     "macro_stress_score": 68.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -859,7 +866,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-19 22:39:21",
+    "updated_at": "2026-12-19 22:45:52",
     "liquidity_stress_score": 82.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -895,7 +902,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-19 22:40:13",
+    "updated_at": "2026-12-19 22:46:50",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -941,7 +948,7 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-19 22:39:31",
+    "generated_at": "2026-12-19 22:46:06",
     "sources_status": {
       "total_fetched": 69,
       "unique_articles": 59,
@@ -1160,7 +1167,7 @@
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-19 22:39:53",
+    "updated_at": "2026-12-19 22:46:28",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 15,
     "triple_sword_pass_count": 1,
@@ -1427,7 +1434,7 @@
   },
   "shadow_universe_scan": {
     "status": "SHADOW_ONLY_NO_TRADE",
-    "as_of": "2026-12-19 22:39:54",
+    "as_of": "2026-12-19 22:46:28",
     "source": "TWSE+TPEX_FULL_MARKET + market_history.db",
     "full_universe_scanned": 1962,
     "gpa_median_threshold": 15.0,
