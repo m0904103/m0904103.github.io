@@ -248,7 +248,7 @@ def run_macro_geopolitics_radar(
     elif stress >= 55.0:
         regime = "ORANGE_STAGFLATION_RISK"
         cash_floor_pct = 55
-        action_note = "停滯性通膨與關稅摩擦警戒！維持 55%~70% 高現金水位，避開高關稅轉口股與高本益比 AI 股。"
+        action_note = "停滯性通膨與關稅摩擦警戒！總經模組建議維持 55%~70% 高現金水位（模組建議，非憲法水位，憲法水位見首屏），避開高關稅轉口股與高本益比 AI 股。"
     elif stress >= 35.0:
         regime = "YELLOW_TARIFF_FRICTION"
         cash_floor_pct = 40

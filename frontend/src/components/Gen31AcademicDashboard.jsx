@@ -169,6 +169,8 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
     (mr?.orb_mode || '').includes('鎖定') ||
     (oiContracts !== null && oiContracts <= -70000)
   );
+  const unifiedUsVix = stocks?.indices?.['美國 VIX (恐慌)']?.close ?? stocks?.indices?.['US VIX (恐慌)']?.close ?? stocks?.indices?.['US VIX']?.close ?? data.live_vix;
+  const vixAsOf = stocks?.quote_as_of || (data.updated_at ? String(data.updated_at).slice(0, 10) : '--');
   const regimeInfo = REGIME_ZH[mg.macro_regime] || { label: '🟡 總經即時監控中', tone: 'amber' };
   const buyPassed = snap.constitution_buy_passed ?? 0;
   const authCashPct = typeof mr?.cash_pct === 'number' ? mr.cash_pct : null;
@@ -349,7 +351,7 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
                   <span>③ 衍生性避險防護罩</span>
                 </h3>
                 <span className="text-xs font-mono text-gray-300">
-                  美股 VIX (CBOE ^VIX) {typeof data.live_vix === 'number' ? data.live_vix.toFixed(2) : '--'}
+                  美股 VIX (CBOE ^VIX 同源) {typeof unifiedUsVix === 'number' ? unifiedUsVix.toFixed(2) : (unifiedUsVix ? Number(unifiedUsVix).toFixed(2) : '--')}（截至 {vixAsOf}）
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
@@ -578,6 +580,7 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
               <h3 className="flex items-center gap-2 text-cyan-300 font-black text-sm">
                 <ShieldAlert size={16} aria-hidden="true" />
                 <span>⚔️ 法人三劍客：20週線 × 60日AVWAP × 2.5×ATR 雲端停損表</span>
+                <span className="text-[11px] font-mono text-gray-400 font-normal">（資料截至 {itp.updated_at || data.updated_at || '--'}）</span>
               </h3>
               <div className="flex items-center gap-2 flex-wrap">
                 {isBreakerLocked && (

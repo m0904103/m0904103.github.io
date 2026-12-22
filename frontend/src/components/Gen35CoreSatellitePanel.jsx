@@ -380,7 +380,11 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
 
                 <div className={`p-2.5 rounded-xl border text-[11px] font-bold leading-relaxed ${vrpColor}`}>
                   <div className="flex items-center justify-between font-mono text-xs mb-1">
-                    <span>美股 VIX (CBOE) {typeof vrp.vix === 'number' ? vrp.vix.toFixed(2) : vrp.vix} vs RV21 {vrp.spy_rv21_pct}%</span>
+                    {(() => {
+                      const sharedUsVix = stocks?.indices?.['美國 VIX (恐慌)']?.close ?? stocks?.indices?.['US VIX (恐慌)']?.close ?? stocks?.indices?.['US VIX']?.close ?? vrp.vix;
+                      const vixTxt = sharedUsVix != null ? Number(sharedUsVix).toFixed(2) : '--';
+                      return <span>美股 VIX (CBOE 同源) {vixTxt} vs RV21 {vrp.spy_rv21_pct}%</span>;
+                    })()}
                     <span>VRP {vrp.vrp > 0 ? `+${vrp.vrp}` : vrp.vrp}</span>
                   </div>
                   <div className="text-[11px] font-medium">{vrp.label}</div>

@@ -114,14 +114,20 @@ function App() {
       let stockData = scanRes.data;
       // Calculate data age - handles both UTC ISO format ("2026-06-03T12:01:00Z") and legacy ("2026-06-03 12:01")
       if (stockData.last_updated) {
-        const rawStr = stockData.last_updated;
-        // Parse: if it ends with Z it's UTC ISO, otherwise assume legacy local format
-        const dataTime = new Date(rawStr.includes('Z') ? rawStr : rawStr.replace(' ', 'T'));
+        const rawStr = String(stockData.last_updated).trim();
+        let dataTime;
+        if (rawStr.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(rawStr)) {
+          dataTime = new Date(rawStr);
+        } else {
+          // script_run_at / last_updated 本身為台灣時間 (UTC+8)，補上 +08:00 避免被誤認 UTC 而重複加 8 小時
+          dataTime = new Date(rawStr.replace(' ', 'T') + '+08:00');
+        }
         const ageMs = new Date() - dataTime;
         const ageMin = Math.floor(ageMs / 60000);
         setDataAgeMinutes(ageMin);
-        // Display in Taiwan time (UTC+8)
-        const displayStr = dataTime.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
+        const displayStr = isNaN(dataTime.getTime())
+          ? rawStr
+          : dataTime.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
         setDataLastUpdatedStr(displayStr);
       }
       if (stockData && stockData.stocks) {
@@ -138,6 +144,8 @@ function App() {
           tri_resonance_summary: stockData.tri_resonance_summary,
           taifex_oi: stockData.taifex_oi,
           taifex_oi_as_of: oiAsOfVal,
+          quote_as_of: stockData.quote_as_of || '',
+          script_run_at: stockData.script_run_at || '',
         };
       } else if (!stockData || !stockData.tw) {
         // Fallback to prevent TypeError in render if data is corrupted
@@ -303,6 +311,21 @@ function App() {
     return counts;
   }, [currentMarketStocks, indices]);
 
+  const [sortMode, setSortMode] = useState('formal_winrate'); // 'formal_winrate' (正式預設不變) | 'shadow_expectancy' (一週影子對照)
+
+  const calcShadowExpectancy = (s) => {
+    const bt = s.backtest || {};
+    const n = Number(bt.trade_count ?? 0);
+    const totRet = bt.total_return != null ? Number(bt.total_return) : null;
+    const isTw = s.market === 'tw' || String(s.symbol || '').endsWith('.TW') || String(s.symbol || '').endsWith('.TWO');
+    const roundTripCostPct = isTw ? 0.471 : 0.20; // 嚴格對齊帳本：台股 0.0855%+0.3855%=0.471%，美股 0.10%*2=0.20%
+    if (n <= 0 || totRet === null) {
+      return { n, netExp: null, sufficient: false, costPct: roundTripCostPct };
+    }
+    const netExp = totRet / n - roundTripCostPct;
+    return { n, netExp: Number(netExp.toFixed(2)), sufficient: n >= 30, costPct: roundTripCostPct };
+  };
+
   const displayStocks = currentMarketStocks.filter(s => {
     const matchSearch = s.symbol.toLowerCase().includes(searchTerm.toLowerCase()) || s.name.includes(searchTerm);
     const matchSector = selectedSector ? s.sector === selectedSector : true;
@@ -325,6 +348,14 @@ function App() {
 
     return searchTerm.trim() ? matchSearch : (matchSearch && matchSector && matchFilter);
   }).sort((a, b) => {
+    if (sortMode === 'shadow_expectancy') {
+      const exA = calcShadowExpectancy(a);
+      const exB = calcShadowExpectancy(b);
+      if (exA.sufficient !== exB.sufficient) return exB.sufficient ? 1 : -1;
+      const valA = exA.netExp ?? -999;
+      const valB = exB.netExp ?? -999;
+      if (valB !== valA) return valB - valA;
+    }
     const scoreA = calculateWinRateScore(a, indices).score;
     const scoreB = calculateWinRateScore(b, indices).score;
     const btWrA = a.backtest?.win_rate != null ? Number(a.backtest.win_rate) : 50.0;
@@ -737,9 +768,30 @@ function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <aside className="lg:col-span-4 glass rounded-3xl overflow-hidden border border-white/5 h-[600px] flex flex-col">
              <div className="p-4 bg-[#161A1E] border-b border-white/5 space-y-3">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center gap-2 flex-wrap">
                   <span className="text-xs font-black text-gray-400 uppercase tracking-widest">市場診斷名單</span>
-                  <span className="text-[10px] text-gray-500">最後更新: {lastUpdated.toLocaleTimeString()}</span>
+                  <span className="text-[10px] text-gray-500 font-mono">
+                    資料日期：{stocks?.quote_as_of || '--'} · 同步 {dataLastUpdatedStr || lastUpdated.toLocaleTimeString('zh-TW', { hour12: false })}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-1.5 text-[10px]">
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setSortMode('formal_winrate')}
+                      className={`px-2 py-0.5 rounded font-bold border transition-all ${sortMode === 'formal_winrate' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-white/5 text-gray-400 border-white/10'}`}
+                    >
+                      正式：勝率排序
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSortMode('shadow_expectancy')}
+                      className={`px-2 py-0.5 rounded font-bold border transition-all ${sortMode === 'shadow_expectancy' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-white/5 text-gray-400 border-white/10'}`}
+                    >
+                      影子：扣成本期望值（樣本≥30）
+                    </button>
+                  </div>
+                  <span className="text-gray-500 hidden sm:inline">影子並列一週</span>
                 </div>
                 {/* ⚡ Quick Filter Chips */}
                 <QuickFilterBar 
@@ -887,8 +939,31 @@ function App() {
                                     : 'bg-gray-800 text-gray-400'
                             }`}>{stock.signal}</span>
                             <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/30">
-                              勝率 {stock.backtest?.win_rate != null ? `${stock.backtest.win_rate}%` : '65%'}
+                              勝率 {stock.backtest?.win_rate != null ? `${stock.backtest.win_rate}%（${stock.backtest?.trade_count ?? 0}次）` : '65%'}
                             </span>
+                            {(() => {
+                              const ex = calcShadowExpectancy(stock);
+                              const mrSide = stocks?.market_regime;
+                              const isLockedSide = Boolean(mrSide?.code === 'BEAR_LIQUIDITY_CRISIS' || mrSide?.taiex_above_ma60 === false || (typeof mrSide?.foreign_oi === 'number' && mrSide.foreign_oi <= -70000));
+                              if (!ex.sufficient) {
+                                return (
+                                  <span
+                                    title={`扣成本單筆期望值 ${ex.netExp !== null ? `${ex.netExp}%` : '--'}（扣來回成本 ${ex.costPct}%｜截至 ${stocks?.quote_as_of || '--'}），樣本 ${ex.n} < 30 次不進影子前段`}
+                                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded border border-gray-600/40 text-gray-400 bg-gray-800/40 ${isLockedSide ? 'grayscale' : ''}`}
+                                  >
+                                    影子：樣本不足({ex.n}次){ex.netExp !== null ? ` ${ex.netExp >= 0 ? '+' : ''}${ex.netExp}%` : ''}
+                                  </span>
+                                );
+                              }
+                              return (
+                                <span
+                                  title={`扣來回成本 ${ex.costPct}%｜樣本 ${ex.n} 次｜截至 ${stocks?.quote_as_of || '--'}`}
+                                  className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${isLockedSide ? 'grayscale opacity-70 border-gray-500/40 text-gray-300 bg-gray-800/50' : ex.netExp >= 0 ? 'border-amber-500/40 text-amber-300 bg-amber-500/15' : 'border-rose-500/40 text-rose-300 bg-rose-500/10'}`}
+                                >
+                                  影子期望 {ex.netExp >= 0 ? '+' : ''}{ex.netExp}%（{ex.n}次）{isLockedSide ? ' · 僅觀察' : ''}
+                                </span>
+                              );
+                            })()}
                           </div>
                       </div>
                     </div>

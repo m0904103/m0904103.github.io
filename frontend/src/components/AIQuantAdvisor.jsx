@@ -887,9 +887,9 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
           <div className="flex items-center gap-2.5">
             <Target size={22} className="text-emerald-400" />
             <div>
-              <h3 className="text-base font-black text-white flex items-center gap-2">
+              <h3 className="text-base font-black text-white flex items-center gap-2 flex-wrap">
                 ⭐ 2027 核心推薦參考組合與量化配比
-                <span className="text-xs text-gray-400 font-normal">（點選任一檔可即時聯動技術圖表）</span>
+                <span className="text-xs text-gray-400 font-normal">（點選任一檔可即時聯動技術圖表｜資料截至 {stocks?.quote_as_of || (trendHealth?.updated_at ? String(trendHealth.updated_at).slice(0, 10) : '--')}）</span>
               </h3>
               <p className="text-xs text-gray-400">
                 以限制性等風險貢獻 (Constrained ERC) 橫跨五大低相關板塊（{universeMode === 'us' ? '純美股 100%｜Gen 32 紅隊定案' : '美股 76.0% ＋ 台股 24.0%｜Gen 32 紅隊審計定案'}），兼顧 2027 成長與極致防禦
