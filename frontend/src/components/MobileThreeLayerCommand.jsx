@@ -200,7 +200,7 @@ export default function MobileThreeLayerCommand({
             : 'bg-emerald-950/35 border-emerald-500/40'
         }`}>
           <div className="flex items-center justify-between text-xs md:text-sm font-bold text-gray-300">
-            <span>崩盤預警燈</span>
+            <span>台股崩盤預警燈</span>
             <AlertTriangle size={18} className={
               cl?.light === 'red' ? 'text-red-400' : cl?.light === 'yellow' ? 'text-amber-400' : 'text-emerald-400'
             } />
@@ -212,9 +212,12 @@ export default function MobileThreeLayerCommand({
           </div>
           <div className="mt-1.5 text-sm text-gray-300 truncate">
             {cl
-              ? `成立 ${cl.active_conditions_count}/3 條件（台VIX ${Number(cl.conditions?.vix_high?.tw_vix ?? 0).toFixed(2)} / 美VIX ${Number(cl.conditions?.vix_high?.us_vix ?? 0).toFixed(2)}）`
+              ? `成立 ${cl.active_conditions_count}/3（台VIX ${Number(cl.conditions?.vix_high?.tw_vix ?? 0).toFixed(2)}｜美VIX ${Number(cl.conditions?.vix_high?.us_vix ?? 0).toFixed(2)}）`
               : '載入中...'}
             {isClStale && clTs && ' ⚠️ 過期'}
+          </div>
+          <div className="mt-1 text-[11px] text-gray-400">
+            僅警示台股風險，不連坐美股禁買
           </div>
         </div>
 

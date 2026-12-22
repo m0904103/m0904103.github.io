@@ -767,8 +767,8 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               } />
               <div>
                 <h3 className="text-base font-black text-white">
-                  🚦 動能崩盤預警燈
-                  <span className="ml-2 text-xs font-normal text-gray-400">（影子顯示，不觸發交易）</span>
+                  🚦 台股崩盤預警燈
+                  <span className="ml-2 text-xs font-normal text-gray-400">（僅台股風險警示，不連坐美股禁買；影子顯示不觸發交易）</span>
                 </h3>
                 <p className="text-xs text-gray-400">資料更新：{crashLight.updated_at}</p>
               </div>
@@ -785,21 +785,21 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             <div className={`p-3 rounded-xl border ${crashLight.conditions?.market_below_ma60?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">1. 市場跌破季線 (&lt;60MA) {crashLight.conditions?.market_below_ma60?.triggered ? '✅' : '⬜'}</div>
+              <div className="font-black text-gray-200">1. 市場跌破季線 (&lt;60MA｜台股 vs 美股) {crashLight.conditions?.market_below_ma60?.triggered ? '✅' : '⬜'}</div>
               <div className="mt-1 font-mono text-gray-400">
-                台股 {crashLight.conditions?.market_below_ma60?.tw_bias_ma60_pct}% ｜ SPY {crashLight.conditions?.market_below_ma60?.spy_bias_ma60_pct}%
+                台股加權 {crashLight.conditions?.market_below_ma60?.tw_bias_ma60_pct}% ｜ 美股 SPY {crashLight.conditions?.market_below_ma60?.spy_bias_ma60_pct}%
               </div>
             </div>
             <div className={`p-3 rounded-xl border ${crashLight.conditions?.vix_high?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">2. VIX 高檔 (台指或美 VIX &gt; 25) {crashLight.conditions?.vix_high?.triggered ? '✅' : '⬜'}</div>
+              <div className="font-black text-gray-200">2. VIX 高檔 (&gt;25｜期交所台VIX vs CBOE美VIX) {crashLight.conditions?.vix_high?.triggered ? '✅' : '⬜'}</div>
               <div className="mt-1 font-mono text-gray-400">
                 台指 VIX (期交所) {crashLight.conditions?.vix_high?.tw_vix != null ? Number(crashLight.conditions.vix_high.tw_vix).toFixed(2) : '--'} ｜ 美股 VIX (CBOE) {crashLight.conditions?.vix_high?.us_vix != null ? Number(crashLight.conditions.vix_high.us_vix).toFixed(2) : '--'}
               </div>
             </div>
             <div className={`p-3 rounded-xl border ${crashLight.conditions?.sharp_rebound?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">3. 單日大反彈 (&gt;2%) {crashLight.conditions?.sharp_rebound?.triggered ? '✅' : '⬜'}</div>
+              <div className="font-black text-gray-200">3. 單日大反彈 (&gt;2%｜台股 vs 美股) {crashLight.conditions?.sharp_rebound?.triggered ? '✅' : '⬜'}</div>
               <div className="mt-1 font-mono text-gray-400">
-                台股 {crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct}% ｜ SPY {crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct}%
+                台股加權 {crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct}% ｜ 美股 SPY {crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct}%
               </div>
             </div>
           </div>
