@@ -148,10 +148,8 @@ export default function MobileThreeLayerCommand({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        {/* 卡片 1：買進風險閘門 */}
+        {/* 卡片 1：買進風險閘門（狀態警示卡永不灰化，紅燈必須醒目） */}
         <div className={`rounded-2xl p-4 border shadow-lg transition-all ${
-          isMainStale ? 'grayscale opacity-80' : ''
-        } ${
           isDataMissing
             ? 'bg-gray-900/60 border-gray-500/40'
             : isBreakerLocked
@@ -193,10 +191,8 @@ export default function MobileThreeLayerCommand({
           </div>
         </div>
 
-        {/* 卡片 3：崩盤預警燈 */}
+        {/* 卡片 3：崩盤預警燈（狀態警示卡永不灰化，警示燈必須醒目） */}
         <div className={`rounded-2xl p-4 border shadow-lg ${
-          isClStale ? 'grayscale opacity-75' : ''
-        } ${
           cl?.light === 'red'
             ? 'bg-red-950/40 border-red-500/40'
             : cl?.light === 'yellow'

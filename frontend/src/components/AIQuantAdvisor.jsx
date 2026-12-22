@@ -986,7 +986,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               : `約 ${estShares} 股`;
             const isZero = effectiveWeight === 0;
             const mrLock = stocks?.market_regime;
-            const isTwRec = rec.market === 'tw';
+            const isTwRec = rec.market === 'tw' || String(rec.symbol || '').endsWith('.TW') || String(rec.symbol || '').endsWith('.TWO');
             // 灰化邏輯拆台美（2026-12-23）：台股卡跟台指期閘門；美股卡只看美股自身季線與美股廣度，不因台指期紅燈灰化
             const isTwGateLocked = Boolean(
               mrLock?.code === 'BEAR_LIQUIDITY_CRISIS' ||
