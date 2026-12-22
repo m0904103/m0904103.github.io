@@ -127,6 +127,7 @@ function App() {
       if (stockData && stockData.stocks) {
         const tw = stockData.stocks.filter(s => s.market === 'tw');
         const us = stockData.stocks.filter(s => s.market === 'us');
+        const oiAsOfVal = stockData.taifex_oi_as_of || stockData.quote_as_of || '';
         stockData = {
           tw,
           us,
@@ -135,6 +136,8 @@ function App() {
           quant_advisor: stockData.quant_advisor,
           rsi_loop: stockData.rsi_loop,
           tri_resonance_summary: stockData.tri_resonance_summary,
+          taifex_oi: stockData.taifex_oi,
+          taifex_oi_as_of: oiAsOfVal,
         };
       } else if (!stockData || !stockData.tw) {
         // Fallback to prevent TypeError in render if data is corrupted
@@ -216,7 +219,9 @@ function App() {
         <div className={`w-full p-3 sm:py-2.5 sm:px-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 font-black text-sm transition-all shadow-lg ${taifexAlertClass}`}>
           <div className="flex items-center gap-2 min-w-0">
             <ShieldCheck size={18} className="shrink-0 text-red-400" />
-            <span className="truncate sm:whitespace-normal font-bold">阿村伯期貨防護罩：外資台指期未平倉</span>
+            <span className="truncate sm:whitespace-normal font-bold">
+              阿村伯期貨防護罩：外資台指期未平倉{stocks?.taifex_oi_as_of ? `（截至 ${stocks.taifex_oi_as_of}）` : ''}
+            </span>
           </div>
           <div className="flex items-center justify-between sm:justify-end gap-2 text-right shrink-0">
             <span className="text-xs opacity-75 sm:hidden font-normal">淨空單：</span>
@@ -227,15 +232,15 @@ function App() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="glass rounded-2xl p-4 border-l-4 border-l-blue-400">
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">美國 VIX (恐慌)</span>
+            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">美國 VIX (CBOE ^VIX)</span>
             <div className="text-2xl font-black mt-1 flex items-center text-blue-400">
-               {usVix}
+               {Number(usVix).toFixed(2)}
             </div>
           </div>
           <div className={`glass rounded-2xl p-4 border-l-4 ${twVix > 35 ? 'border-l-purple-600 bg-purple-600/5' : 'border-l-red-500'}`}>
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">台指 VIX (波動率)</span>
+            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">台指 VIX (期交所 TAIFEX)</span>
             <div className="text-2xl font-black mt-1 flex items-center text-purple-500">
-               {twVix} {twVix > 35 && <span className="ml-2 text-[10px] font-bold text-red-500">極端恐慌</span>}
+               {Number(twVix).toFixed(2)} {twVix > 35 && <span className="ml-2 text-[10px] font-bold text-red-500">極端恐慌</span>}
             </div>
           </div>
           <div className="glass rounded-2xl p-4 border-l-4 border-l-cyan-500">
@@ -508,7 +513,7 @@ function App() {
         {layer3Expanded && (
         <section id="weather-station" className="space-y-4">
           {renderWeatherStation()}
-          <InstitutionalRadar indices={indices} taifexOi={taifexOi} />
+          <InstitutionalRadar indices={indices} taifexOi={taifexOi} oiAsOf={stocks?.taifex_oi_as_of} />
           <Gen31AcademicDashboard onSelectStock={handleSelectStock} stocks={stocks} />
         </section>
         )}

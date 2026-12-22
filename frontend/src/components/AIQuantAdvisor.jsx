@@ -791,9 +791,9 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               </div>
             </div>
             <div className={`p-3 rounded-xl border ${crashLight.conditions?.vix_high?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">2. VIX 高檔 (&gt;25) {crashLight.conditions?.vix_high?.triggered ? '✅' : '⬜'}</div>
+              <div className="font-black text-gray-200">2. VIX 高檔 (台指或美 VIX &gt; 25) {crashLight.conditions?.vix_high?.triggered ? '✅' : '⬜'}</div>
               <div className="mt-1 font-mono text-gray-400">
-                台指VIX {crashLight.conditions?.vix_high?.tw_vix} ｜ 美VIX {crashLight.conditions?.vix_high?.us_vix}
+                台指 VIX (期交所) {crashLight.conditions?.vix_high?.tw_vix != null ? Number(crashLight.conditions.vix_high.tw_vix).toFixed(2) : '--'} ｜ 美股 VIX (CBOE) {crashLight.conditions?.vix_high?.us_vix != null ? Number(crashLight.conditions.vix_high.us_vix).toFixed(2) : '--'}
               </div>
             </div>
             <div className={`p-3 rounded-xl border ${crashLight.conditions?.sharp_rebound?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
@@ -985,14 +985,32 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               ? (estShares >= 1000 ? `約 ${(estShares / 1000).toFixed(1)} 張 (${estShares.toLocaleString()}股)` : `約 ${estShares} 股 (盤中零股)`)
               : `約 ${estShares} 股`;
             const isZero = effectiveWeight === 0;
-            const dynAction = isExcluded ? rec.action : (isBelowMA60 ? '【🛑 破季線禁區・0元觀望】' : rec.action);
-            const dynActionColor = isExcluded ? rec.actionColor : (isBelowMA60 ? 'text-amber-300 bg-amber-500/20 border-amber-500/40' : rec.actionColor);
+            const mrLock = stocks?.market_regime;
+            const isGateLocked = Boolean(
+              mrLock?.code === 'BEAR_LIQUIDITY_CRISIS' ||
+              mrLock?.taiex_above_ma60 === false ||
+              (mrLock?.orb_mode || '').includes('鎖定') ||
+              (typeof mrLock?.foreign_oi === 'number' && mrLock.foreign_oi <= -70000)
+            );
+            const showGateOverlay = isGateLocked && !isShortTreasury && !isExcluded;
+            const dynAction = isExcluded
+              ? rec.action
+              : showGateOverlay
+                ? '🔴 閘門鎖定，僅觀察不執行'
+                : (isBelowMA60 ? '【🛑 破季線禁區・0元觀望】' : rec.action);
+            const dynActionColor = isExcluded
+              ? rec.actionColor
+              : showGateOverlay
+                ? 'text-red-300 bg-red-500/20 border-red-500/40'
+                : (isBelowMA60 ? 'text-amber-300 bg-amber-500/20 border-amber-500/40' : rec.actionColor);
 
             return (
               <div
                 key={rec.symbol}
                 onClick={() => handleStockClick(rec)}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer group flex flex-col justify-between ${
+                  showGateOverlay ? 'grayscale opacity-70 ' : ''
+                }${
                   isExcluded
                     ? 'bg-red-950/10 border-red-500/30 hover:border-red-500/60'
                     : isBelowMA60

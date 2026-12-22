@@ -883,7 +883,7 @@ def run_rsi_self_improvement(conn, stocks):
         }
 
     audit_history.append(
-        f"Iter 5 [Gen 30 紅隊無盲點 RSI 閉環部署完成]: 帳本累計追蹤 {cand_trades} 筆高勝率樣本，20日勝率 {cand_wr20}%、期望值 +{cand_exp20}%；當前嚴選 Strong Buy {strong_buy_cnt} 檔 / 待命 Buy {buy_cnt} 檔（熊市防線 75% 現金＋SGOV 短債）！"
+        f"Iter 5 [Gen 30 紅隊無盲點 RSI 閉環部署完成]: 帳本累計追蹤 {cand_trades} 筆高勝率樣本，20日勝率 {cand_wr20}%、期望值 +{cand_exp20}%；當前嚴選 Strong Buy {strong_buy_cnt} 檔 / 待命 Buy {buy_cnt} 檔（憲法現金水位見首屏，含 SGOV 短債防禦）！"
     )
 
     return {

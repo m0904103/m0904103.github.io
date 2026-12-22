@@ -168,7 +168,12 @@ export default function MobileThreeLayerCommand({
             {isDataMissing ? '⚪ 無法判定' : isBreakerLocked ? '🔴 鎖定禁買' : '🟢 已解除'}
           </div>
           <div className="mt-1.5 text-sm text-gray-300 font-mono">
-            {isDataMissing ? '數據缺失（不自動鎖定或解除）' : `外資期貨 ${foreignOi.toLocaleString()} 口`}
+            {isDataMissing
+              ? '數據缺失（不自動鎖定或解除）'
+              : `外資期貨 ${foreignOi.toLocaleString()} 口（截至 ${liveData?.taifex_oi_as_of || stocks?.taifex_oi_as_of || quoteAsOf || '--'}）`}
+          </div>
+          <div className="mt-1.5 text-[11px] text-gray-400 leading-snug">
+            解鎖：指數站上季線且外資淨空回到 -50,000 以內轉綠；-50,000 至 -70,000 黃燈半倉；季線下或 &lt;= -70,000 紅燈全鎖
           </div>
         </div>
 
@@ -210,7 +215,9 @@ export default function MobileThreeLayerCommand({
             {cl?.light === 'red' ? '🔴 紅燈高危' : cl?.light === 'yellow' ? '🟡 黃燈警戒' : '🟢 綠燈正常'}
           </div>
           <div className="mt-1.5 text-sm text-gray-300 truncate">
-            {cl ? `成立 ${cl.active_conditions_count}/3 條件` : '載入中...'}
+            {cl
+              ? `成立 ${cl.active_conditions_count}/3 條件（台VIX ${Number(cl.conditions?.vix_high?.tw_vix ?? 0).toFixed(2)} / 美VIX ${Number(cl.conditions?.vix_high?.us_vix ?? 0).toFixed(2)}）`
+              : '載入中...'}
             {isClStale && clTs && ' ⚠️ 過期'}
           </div>
         </div>
@@ -243,7 +250,14 @@ export default function MobileThreeLayerCommand({
       <div className="rounded-2xl p-4 md:p-5 border border-white/10 bg-[#12161A] shadow-lg space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-black text-white">🛡️ 第二層：核心持股與停損距離警示（動態讀取帳本）</span>
-          <span className="text-xs text-gray-400">帳本更新：{ledgerTs || '未同步'}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-gray-400">帳本更新：{ledgerTs || '未同步'}</span>
+            {ledgerTs && parseAgeHours(ledgerTs) > 48 && (
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                ⚠️ 帳本截至 {ledgerTs.slice(0, 10)}，之後持股異動未反映
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -268,7 +282,7 @@ export default function MobileThreeLayerCommand({
               </span>
             </div>
             <div className="mt-2 text-sm text-gray-200 font-mono">
-              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ 距 {remP1 ?? '--'}：<span className="text-amber-300">{distP1}%</span> ｜ 距 {remP2 ?? '--'}：<span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
+              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ <span className="text-gray-400 font-sans">成本未知（遺留持股）</span> ｜ 距 {remP1 ?? '--'}：<span className="text-amber-300">{distP1}%</span> ｜ 距 {remP2 ?? '--'}：<span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
             </div>
             <div className="mt-1 text-xs text-gray-400 font-mono">
               報價日：{etf406AsOf || '未更新'}{isEtf406Stale ? ' ⚠️ 非當日收盤' : etf406AsOf ? '（當日收盤）' : ''}

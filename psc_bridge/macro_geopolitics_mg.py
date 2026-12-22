@@ -244,7 +244,7 @@ def run_macro_geopolitics_radar(
     if stress >= 75.0:
         regime = "RED_GEOPOLITICAL_SHOCK"
         cash_floor_pct = 70
-        action_note = "總經地緣高壓紅燈！嚴守 70% 現金堡壘，僅配置關稅絕緣(SGOV/PGR/LLY)與地緣對沖(XLE/GLD/ITA)。"
+        action_note = "總經地緣高壓紅燈！總經模組建議維持 70% 高現金防禦（模組建議，非憲法水位，憲法水位見首屏），僅配置關稅絕緣(SGOV/PGR/LLY)與地緣對沖(XLE/GLD/ITA)。"
     elif stress >= 55.0:
         regime = "ORANGE_STAGFLATION_RISK"
         cash_floor_pct = 55

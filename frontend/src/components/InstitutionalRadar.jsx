@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, ShieldAlert, Building2, Flame, Droplets, ArrowRight, Zap, Info } from 'lucide-react';
 
-export default function InstitutionalRadar({ indices = {}, taifexOi = -89522 }) {
+export default function InstitutionalRadar({ indices = {}, taifexOi = -89522, oiAsOf = '' }) {
   const usVix = indices["US VIX (恐慌)"]?.close || indices["US VIX"]?.close || 14.97;
   const twVix = indices["台指 VIX (波動率)"]?.close || indices["台指VIX (波動率)"]?.close || 28.25;
   const retailSmall = indices["散戶小台多空比"]?.close || indices["小台散戶多空比"]?.close || 33.30;
@@ -62,7 +62,9 @@ export default function InstitutionalRadar({ indices = {}, taifexOi = -89522 }) 
         {/* 1. TAIFEX OI */}
         <div className="bg-[#0B0E11]/80 p-4 rounded-2xl border border-rose-500/30 relative overflow-hidden">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-[10px] font-black text-rose-400 uppercase tracking-widest">外資台指期未平倉 (OI)</span>
+            <span className="text-[10px] font-black text-rose-400 uppercase tracking-widest">
+              外資台指期未平倉 (OI){oiAsOf ? `｜截至 ${oiAsOf}` : ''}
+            </span>
             {taifexOi <= -70000 && <span className="text-[9px] px-1.5 py-0.2 bg-rose-600/30 text-rose-300 rounded font-bold">紅燈全鎖</span>}
             {taifexOi > -70000 && taifexOi <= -50000 && <span className="text-[9px] px-1.5 py-0.2 bg-amber-600/30 text-amber-300 rounded font-bold">黃燈限半倉</span>}
           </div>

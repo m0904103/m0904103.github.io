@@ -50,6 +50,13 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
 
   if (err || !data) return null;
 
+  const mr = stocks?.market_regime || {};
+  const isBreakerLocked = Boolean(
+    mr?.code === 'BEAR_LIQUIDITY_CRISIS' ||
+    mr?.taiex_above_ma60 === false ||
+    (mr?.orb_mode || '').includes('鎖定') ||
+    (typeof mr?.foreign_oi === 'number' && mr.foreign_oi <= -70000)
+  );
   const dm2 = data.dm2_core || {};
   const m3 = data.m3_pead_satellite || {};
   const tailRadar = data.tail_risk_radar || null;
@@ -129,24 +136,34 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
       {/* Row 1: Two Core Side-by-Side Modules */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Module 1: 80% Core DM2 */}
-        <div className="rounded-2xl bg-black/35 border border-emerald-500/25 p-4 flex flex-col justify-between space-y-3">
+        <div className={`rounded-2xl bg-black/35 border border-emerald-500/25 p-4 flex flex-col justify-between space-y-3 ${isBreakerLocked ? 'grayscale opacity-70' : ''}`}>
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-xs font-black text-emerald-400">
                 <ShieldCheck size={15} />
                 <span>模組一｜80% 核心：DM2 月末雙動能（4 檔 ETF）</span>
               </div>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">
-                21Y +12.12%｜DSR 98%
-              </span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {isBreakerLocked && (
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 font-black">
+                    🔴 閘門鎖定，僅觀察不執行
+                  </span>
+                )}
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">
+                  21Y +12.12%｜DSR 98%
+                </span>
+              </div>
             </div>
 
             <div className={`p-3 rounded-xl border text-xs font-black ${
-              dm2.regime === 'DEFENSIVE_CASH'
+              isBreakerLocked || dm2.regime === 'DEFENSIVE_CASH'
                 ? 'bg-amber-500/10 border-amber-500/40 text-amber-300'
                 : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
             }`}>
-              <div>{dm2.headline || '計算中...'}</div>
+              <div>
+                {dm2.headline || '計算中...'}
+                {isBreakerLocked ? '（🔴 閘門鎖定，僅觀察不執行）' : ''}
+              </div>
               <div className="text-[11px] font-normal text-gray-300 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                 <span>月末定錨：{dm2.month_end_date || dm2.as_of}</span>
                 <span>美債門檻(SGOV)：{dm2.sgov_hurdle_12m_pct > 0 ? `+${dm2.sgov_hurdle_12m_pct}%` : `${dm2.sgov_hurdle_12m_pct}%`}</span>
@@ -363,7 +380,7 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
 
                 <div className={`p-2.5 rounded-xl border text-[11px] font-bold leading-relaxed ${vrpColor}`}>
                   <div className="flex items-center justify-between font-mono text-xs mb-1">
-                    <span>VIX {vrp.vix} vs RV21 {vrp.spy_rv21_pct}%</span>
+                    <span>美股 VIX (CBOE) {typeof vrp.vix === 'number' ? vrp.vix.toFixed(2) : vrp.vix} vs RV21 {vrp.spy_rv21_pct}%</span>
                     <span>VRP {vrp.vrp > 0 ? `+${vrp.vrp}` : vrp.vrp}</span>
                   </div>
                   <div className="text-[11px] font-medium">{vrp.label}</div>
