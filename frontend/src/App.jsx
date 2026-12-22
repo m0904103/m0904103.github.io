@@ -118,8 +118,9 @@ function App() {
 
       let stockData = scanRes.data;
       // Calculate data age - handles both UTC ISO format ("2026-06-03T12:01:00Z") and legacy ("2026-06-03 12:01")
-      if (stockData.last_updated) {
-        const rawStr = String(stockData.last_updated).trim();
+      const syncTs = stockData.script_run_at || stockData.last_updated;
+      if (syncTs) {
+        const rawStr = String(syncTs).trim();
         let dataTime;
         if (rawStr.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(rawStr)) {
           dataTime = new Date(rawStr);
@@ -585,7 +586,7 @@ function App() {
                     </span>
                   </div>
                   <p className="text-xs text-gray-300 mt-1">
-                    早盤 ORB：{orbStr} ｜ 現金下限 {cashLim.toFixed(1)}% ｜ 台股站上季線 {mr?.tw_breadth_60ma ?? '--'}%
+                    早盤 ORB：{orbStr} ｜ 現金下限 {cashLim.toFixed(1)}% ｜ {activeMarket === 'tw' ? `台股站上季線 ${mr?.tw_breadth_60ma ?? '--'}%` : `美股站上季線 ${mr?.us_breadth_60ma ?? '--'}%`}
                     {rsiInfo ? ` ｜ 歷史訊號帳本 ${rsiInfo.total_evaluated?.toLocaleString() ?? rsiInfo.total_logged} 筆已結算（截至 ${rsiInfo.trade_date || '--'}）` : ''}。點此查看「動態風險平價」最新推薦配比 👉
                   </p>
                 </div>

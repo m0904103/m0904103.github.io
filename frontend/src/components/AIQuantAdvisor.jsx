@@ -630,9 +630,11 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                 <AlertTriangle size={24} />
                 {regimeCode} ({regimeLabel})
               </div>
-              <div className="text-xs text-gray-400 mt-1 leading-relaxed">
-                實測因子：外資期貨淨留倉 <b className="text-white font-mono">{Number(foreignOi).toLocaleString()} 口</b>、台指 VIX <b className="text-purple-400 font-mono">{twVix}</b>、台股站上 60MA 比例 <b className="text-emerald-400 font-mono">{mr?.tw_breadth_60ma ?? '--'}%</b>。
-              </div>
+              {activeMarket === 'tw' && (
+                <div className="text-xs text-gray-400 mt-1 leading-relaxed">
+                  實測因子：外資期貨淨留倉 <b className="text-white font-mono">{Number(foreignOi).toLocaleString()} 口</b>、台指 VIX <b className="text-purple-400 font-mono">{twVix}</b>、台股站上 60MA 比例 <b className="text-emerald-400 font-mono">{mr?.tw_breadth_60ma ?? '--'}%</b>。
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap md:flex-nowrap gap-2 shrink-0">
