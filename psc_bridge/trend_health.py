@@ -75,17 +75,18 @@ def compute_trend_health(scan_data=None):
         w = float(cfg["weight_pct"])
         excl = bool(cfg["excluded"])
 
-        c, ma20, ma60 = _fetch_yf_ma(sym)
-        if c is None and sym in scan_map:
+        if sym in scan_map:
             s = scan_map[sym]
             c = float(s.get("price") or s.get("close") or 0.0)
             ma60 = float(s.get("ma60") or 0.0)
             ma20 = float(s.get("ma20") or ma60 or 0.0)
+        else:
+            c, ma20, ma60 = _fetch_yf_ma(sym)
 
         c = round(float(c or 0.0), 2)
         ma20 = round(float(ma20 or 0.0), 2)
         ma60 = round(float(ma60 or 0.0), 2)
-        above_ma60 = (c > ma60 > 0)
+        above_ma60 = (round(c, 2) > round(ma60, 2) > 0)
         bias_pct = round((c - ma60) / ma60 * 100.0, 2) if ma60 > 0 and c > 0 else 0.0
         ma20_above_ma60 = (ma20 > ma60 > 0)
 

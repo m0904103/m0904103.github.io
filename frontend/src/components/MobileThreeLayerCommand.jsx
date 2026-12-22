@@ -84,8 +84,8 @@ export default function MobileThreeLayerCommand({
   const isClStale = parseAgeHours(clTs) > 24;
   const isThStale = parseAgeHours(thTs) > 24;
 
-  // 單一真相渲染：全部持倉股數、現金、成本與警戒價均動態讀自 live_portfolio.json -> ledger_positions（絕不寫死在前端）
-  const allList = [...(stocks?.tw || []), ...(stocks?.us || []), ...(liveData?.stocks || []), ...(th?.tickers || [])];
+  // 單一真相渲染：全站同一標的優先讀 stocks.tw / stocks.us（scan_results.json 單一價格來源）
+  const allList = [...(stocks?.tw || []), ...(stocks?.us || []), ...(liveData?.stocks || [])];
   const findStock = (sym) => allList.find((s) => String(s?.symbol || '').replace('.TW', '') === sym) || null;
   const findPrice = (sym) => {
     const found = findStock(sym);
@@ -139,16 +139,23 @@ export default function MobileThreeLayerCommand({
   const spyBias = (spyPrice > 0 && spyMa60 > 0) ? ((spyPrice - spyMa60) / spyMa60 * 100).toFixed(1) : '--';
   const qqqBias = (qqqPrice > 0 && qqqMa60 > 0) ? ((qqqPrice - qqqMa60) / qqqMa60 * 100).toFixed(1) : '--';
   const usDefenseSyms = ['PGR', 'ITA', 'COST', 'V', 'MA', 'LLY'];
-  const thTickers = Array.isArray(th?.tickers) ? th.tickers : [];
   const usDefenseDetails = usDefenseSyms.map((sym) => {
-    const thMatch = thTickers.find((t) => String(t?.symbol || '').replace('.TW', '') === sym);
-    const st = thMatch || findStock(sym);
+    const st = findStock(sym);
     const p = Number(st?.price || st?.close || 0);
     const m = Number(st?.ma60 || 0);
-    const above = p > 0 && m > 0 && p >= m;
-    return { sym, price: p, ma60: m, above };
+    const p2 = Number(p.toFixed(2));
+    const m2 = Number(m.toFixed(2));
+    const above = p2 > 0 && m2 > 0 && p2 > m2;
+    const atMa60 = p2 > 0 && m2 > 0 && p2 === m2;
+    return { sym, price: p, ma60: m, above, atMa60 };
   });
   const usDefenseAbove = usDefenseDetails.filter((d) => d.above).map((d) => d.sym);
+  const usSessionLabel = liveData?.us_quote_session || (() => {
+    const hr = new Date().getHours();
+    const min = new Date().getMinutes();
+    const hm = hr * 60 + min;
+    return (hm >= 300 && hm < 1290) ? '收盤' : '盤中';
+  })();
 
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
@@ -189,7 +196,7 @@ export default function MobileThreeLayerCommand({
               : 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300'
           }`}>
             <Clock size={12} />
-            <span>報價日：{quoteAsOf || '讀取中...'}</span>
+            <span>報價日：{quoteAsOf || '讀取中...'}（美股{usSessionLabel}）</span>
             {isQuoteNotToday && (
               <span>⚠️ 報價為 {formatQuoteDateZh(quoteAsOf)}收盤</span>
             )}
@@ -254,11 +261,13 @@ export default function MobileThreeLayerCommand({
                     className={`px-1.5 py-0.5 rounded border ${
                       d.above
                         ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                        : d.atMa60
+                        ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
                         : 'bg-rose-500/15 border-rose-500/35 text-rose-300'
                     }`}
                     title={d.price > 0 && d.ma60 > 0 ? `現價 $${d.price.toFixed(2)} vs 60MA $${d.ma60.toFixed(2)}` : '無資料'}
                   >
-                    {d.above ? '✅' : '❌'} {d.sym}
+                    {d.above ? '✅' : d.atMa60 ? '🟡貼季線' : '❌'} {d.sym}
                   </span>
                 ))}
               </div>
@@ -392,7 +401,7 @@ export default function MobileThreeLayerCommand({
             {th ? `${th.risk_sleeve_health_pct ?? th.weighted_health_pct}%` : '--'}
           </div>
           <div className="mt-1.5 text-sm text-gray-300 truncate">
-            {th ? `風險袖(不含SGOV) · 含SGOV ${th.weighted_health_pct}% · ${th.above_ma60_count}/16` : '載入中...'}
+            {th ? `風險袖(不含SGOV) · 含SGOV ${th.weighted_health_pct}% · ${th.above_ma60_count}/${th.total_tickers ?? 16}` : '載入中...'}
             {isThStale && thTs && ' ⚠️ 過期'}
           </div>
         </div>
@@ -407,13 +416,13 @@ export default function MobileThreeLayerCommand({
             <span className="text-xs text-gray-400">帳本更新：{ledgerTs || '未同步'}</span>
             {ledgerTs && parseAgeHours(ledgerTs) > 48 && (
               <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                ⚠️ 帳本截至 {ledgerTs.slice(0, 10)}，之後持股異動未反映
+                ⚠️ 實盤帳本截至 {ledgerTs.slice(0, 10)}（最後對帳日：00632R 平倉後尚無新成交）
               </span>
             )}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* 00406A 持股動態渲染 */}
           <div className={`p-3.5 rounded-xl border ${isEtf406Stale ? 'grayscale opacity-80' : ''} ${
             etf406Alert === 'red'
@@ -435,7 +444,10 @@ export default function MobileThreeLayerCommand({
               </span>
             </div>
             <div className="mt-2 text-sm text-gray-200 font-mono">
-              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ <span className="text-gray-400 font-sans">成本未知（遺留持股）</span> ｜ 距 {remP1 ?? '--'}：<span className="text-amber-300">{distP1}%</span> ｜ 距 {remP2 ?? '--'}：<span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
+              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ <span className="text-gray-400 font-sans">成本未知（遺留持股）</span>
+            </div>
+            <div className="mt-1 text-xs text-gray-300 font-mono">
+              {remP1 ?? '--'}(減碼警戒一) 距 <span className="text-amber-300">{distP1}%</span> ｜ {remP2 ?? '--'}(清倉停損二) 距 <span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
             </div>
             <div className="mt-1 text-xs text-gray-400 font-mono">
               報價日：{etf406AsOf || '未更新'}{isEtf406Stale ? ' ⚠️ 非當日收盤' : etf406AsOf ? '（當日收盤）' : ''}
@@ -456,13 +468,31 @@ export default function MobileThreeLayerCommand({
               現價 <span className="font-black text-white">{sgovPrice !== null ? `$${sgovPrice.toFixed(2)}` : '--'}</span> ｜ 均價含費 <span className="text-cyan-300">{sgovCostAvg !== null ? `$${Number(sgovCostAvg).toFixed(2)}` : '--'}</span>{sgovFillPrice !== null ? `（成交 $${sgovFillPrice}）` : ''}
             </div>
             <div className="mt-1 text-xs text-gray-400 font-mono">
-              成交日：{sgovFillDate || '--'} ｜ 美元現金：<span className="text-amber-300">{sgovUsdCash !== null ? `$${Number(sgovUsdCash).toLocaleString()}` : '--'}</span> ｜ 報價日：{sgovAsOf || '未更新'}{isSgovStale ? ' ⚠️ 過期' : sgovAsOf ? '（美股前收）' : ''}
+              成交日：{sgovFillDate || '--'} ｜ 美元現金：<span className="text-amber-300">{sgovUsdCash !== null ? `$${Number(sgovUsdCash).toLocaleString()}` : '--'}</span> ｜ 報價日：{sgovAsOf || '未更新'}{isSgovStale ? ' ⚠️ 過期' : sgovAsOf ? `（美股${usSessionLabel}）` : ''}
             </div>
-            {jointLedger?.note && (
-              <div className="mt-1 text-[11px] text-gray-400">
-                共同專戶備註：{jointLedger.note}
+          </div>
+
+          {/* 共同專戶 VTI / DIA 持股動態渲染 */}
+          <div className="p-3.5 rounded-xl border bg-blue-950/20 border-blue-500/35">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-black text-white">
+                共同專戶 VTI / DIA（50% 持分）
+              </span>
+              <span className="text-xs font-black px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300">
+                🇺🇸 長抱底倉
+              </span>
+            </div>
+            <div className="mt-2 text-sm text-gray-200 font-mono space-y-0.5">
+              <div>
+                VTI {jointLedger?.vti_total_shares ?? '--'} 股（個人 {jointLedger?.vti_total_shares != null ? jointLedger.vti_total_shares / 2 : '--'} 股）｜現價 <span className="font-black text-white">{findPrice('VTI') !== null ? `$${findPrice('VTI').toFixed(2)}` : '--'}</span>
               </div>
-            )}
+              <div>
+                DIA {jointLedger?.dia_total_shares ?? '--'} 股（個人 {jointLedger?.dia_total_shares != null ? jointLedger.dia_total_shares / 2 : '--'} 股）｜現價 <span className="font-black text-white">{findPrice('DIA') !== null ? `$${findPrice('DIA').toFixed(2)}` : '--'}</span>
+              </div>
+            </div>
+            <div className="mt-1 text-xs text-gray-400 font-mono">
+              成本未知（共同專戶未載入成交均價）｜ 共同現金：<span className="text-amber-300">{jointLedger?.joint_usd_cash != null ? `$${Number(jointLedger.joint_usd_cash).toFixed(2)}` : '--'}</span>
+            </div>
           </div>
         </div>
       </div>

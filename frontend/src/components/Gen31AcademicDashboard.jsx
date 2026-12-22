@@ -346,9 +346,9 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
             tone={liqTone}
           />
           <MeterBar
-            label="📉 260檔跌破季線比例"
+            label={`📉 全掃描池(${fatTail.sample_size ?? 260}檔台美股)跌破季線`}
             value={fatTail.below_ma60_breadth_pct}
-            statusText={`${fatTail.below_ma60_breadth_pct ?? '--'}% 走弱`}
+            statusText={`${fatTail.below_ma60_breadth_pct ?? '--'}% 走弱（母體 ${fatTail.sample_size ?? 260} 檔）`}
             tone={breadthTone}
           />
         </div>

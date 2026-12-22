@@ -579,7 +579,7 @@ function App() {
                   </div>
                   <p className="text-xs text-gray-300 mt-1">
                     早盤 ORB：{orbStr} ｜ 現金下限 {cashLim.toFixed(1)}% ｜ 台股站上季線 {mr?.tw_breadth_60ma ?? '--'}%
-                    {rsiInfo ? ` ｜ 帳本累計 ${rsiInfo.total_logged} 檔追蹤` : ''}。點此查看「動態風險平價」最新推薦配比 👉
+                    {rsiInfo ? ` ｜ 歷史訊號帳本 ${rsiInfo.total_evaluated?.toLocaleString() ?? rsiInfo.total_logged} 筆已結算（截至 ${rsiInfo.trade_date || '--'}）` : ''}。點此查看「動態風險平價」最新推薦配比 👉
                   </p>
                 </div>
               </div>
@@ -925,14 +925,16 @@ function App() {
                          </div>
                          <div className="flex flex-col items-end gap-1 shrink-0">
                             <span className={`px-2 py-0.5 rounded-lg text-[10px] font-black ${
-                              stock.signal === 'Strong Buy'
+                              stock.symbol === 'SGOV'
+                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                : stock.signal === 'Strong Buy'
                                 ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm shadow-emerald-500/20'
                                 : stock.signal === 'Buy'
                                   ? 'bg-red-600/20 text-red-400 border border-red-500/30'
                                   : stock.signal === 'Avoid'
                                     ? 'bg-red-950/40 text-red-500/70 border border-red-900/40'
                                     : 'bg-gray-800 text-gray-400'
-                            }`}>{stock.signal}</span>
+                            }`}>{stock.symbol === 'SGOV' ? '🛡️ 停泊核心' : stock.signal}</span>
                             <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/30">
                               勝率 {stock.backtest?.win_rate != null ? `${stock.backtest.win_rate}%（${stock.backtest?.trade_count ?? 0}次）` : '65%'}
                             </span>

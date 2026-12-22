@@ -593,11 +593,11 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                   Gen{rsiInfo?.gen_version || 18}-RSI-Live
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                  帳本追蹤 {rsiInfo?.total_logged ?? 0} 檔
+                  歷史訊號帳本 {rsiInfo?.total_evaluated?.toLocaleString() ?? 0} 筆已結算（截至 {rsiInfo?.trade_date || '--'}）
                 </span>
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                基於即時市場寬度 ({mr?.tw_breadth_60ma ?? '--'}% 站上60MA)、動態等風險貢獻 (ERC) 與顏春煌教授 60MA 剛性防衛線
+                基於即時市場寬度 ({activeMarket === 'us' ? `美股掃描池 ${mr?.us_breadth_60ma ?? '--'}%` : `台股掃描池 ${mr?.tw_breadth_60ma ?? '--'}%`} 站上60MA)、動態等風險貢獻 (ERC) 與顏春煌教授 60MA 剛性防衛線
               </p>
             </div>
           </div>
@@ -666,8 +666,8 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
           </div>
         </div>
 
-        {/* 🧬 模組一之二：RSI (Recursive Self-Improvement) 遞迴自我改進實戰驗算面板 */}
-        {rsiInfo?.evolution_report && (() => {
+        {/* 🧬 模組一之二：RSI (Recursive Self-Improvement) 遞迴自我改進實戰驗算面板 (台股模式專屬) */}
+        {activeMarket === 'tw' && rsiInfo?.evolution_report && (() => {
           const evo = rsiInfo.evolution_report;
           const attr = evo.attribution || {};
           return (
@@ -680,7 +680,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                   </span>
                 </div>
                 <span className="text-xs font-mono text-emerald-200 bg-emerald-500/15 px-2.5 py-0.5 rounded-lg border border-emerald-500/30">
-                  實戰驗算帳本：{rsiInfo.total_evaluated?.toLocaleString()} 筆真實買訊 ｜ 嚴選樣本：{evo.evolved_trades?.toLocaleString()} 筆
+                  Gen{evo.gen_version} 已結算帳本：{rsiInfo.total_evaluated?.toLocaleString()} 筆（截至 {rsiInfo.trade_date || '--'}）｜ 嚴選進化樣本：{evo.evolved_trades?.toLocaleString()} 筆
                 </span>
               </div>
 
@@ -767,72 +767,105 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
         </div>
       </div>
 
-      {/* 🚨 模組 1.4：動能崩盤預警燈 (Daniel & Moskowitz 2016) */}
-      {crashLight && (
-        <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <AlertTriangle size={20} className={
-                crashLight.light === 'red' ? 'text-red-400' : crashLight.light === 'yellow' ? 'text-amber-400' : 'text-emerald-400'
-              } />
+      {/* 🚨 模組 1.4：台美分離動能崩盤預警燈 (Shadow / Display Only) */}
+      {crashLight && (() => {
+        const isUs = activeMarket === 'us';
+        const c1 = isUs ? Boolean(crashLight.conditions?.market_below_ma60?.spy_below_ma60) : Boolean(crashLight.conditions?.market_below_ma60?.tw_below_ma60);
+        const usVixNum = crashLight.conditions?.vix_high?.us_vix != null ? Number(crashLight.conditions.vix_high.us_vix) : null;
+        const twVixNum = crashLight.conditions?.vix_high?.tw_vix != null ? Number(crashLight.conditions.vix_high.tw_vix) : null;
+        const c2 = isUs ? (usVixNum !== null && usVixNum > 25) : (twVixNum !== null && twVixNum > 25);
+        const c3 = isUs ? ((crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct ?? 0) > 2.0) : ((crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct ?? 0) > 2.0);
+        const cnt = [c1, c2, c3].filter(Boolean).length;
+        const lightKey = cnt >= 2 ? 'red' : cnt === 1 ? 'yellow' : 'green';
+        const verdictText = lightKey === 'red'
+          ? (isUs ? '紅燈：美股動能崩盤高風險期' : '紅燈：台股動能崩盤高風險期，衛星降權觀察')
+          : lightKey === 'yellow'
+          ? (isUs ? '黃燈：美股單項警戒，嚴守個股季線紀律' : '黃燈：台股單項警戒，留意風險控管')
+          : (isUs ? '綠燈：美股未觸發崩盤條件' : '綠燈：台股未觸發崩盤條件');
+        return (
+          <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-black text-white">
-                  🚦 台股崩盤預警燈
-                  <span className="ml-2 text-xs font-normal text-gray-400">（僅台股風險警示，不連坐美股禁買；影子顯示不觸發交易）</span>
+                  {isUs ? '🚨 美股動能崩盤預警燈（僅計美股條件，不混入台股）' : '🚨 台股動能崩盤預警燈（僅計台股條件，不混入美股）'}
                 </h3>
-                <p className="text-xs text-gray-400">資料更新：{crashLight.updated_at}</p>
+                <p className="text-xs text-gray-400">Barroso &amp; Santa-Clara (2015 JFE) 動能崩盤三條件即時監測（{stocks?.script_run_at || crashLight.updated_at}）</p>
+              </div>
+              <span className={`px-3 py-1 rounded-full text-xs font-black border ${
+                lightKey === 'red'
+                  ? 'bg-red-500/20 border-red-500/40 text-red-300'
+                  : lightKey === 'yellow'
+                  ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                  : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+              }`}>
+                {lightKey === 'red' ? '🔴' : lightKey === 'yellow' ? '🟡' : '🟢'} {verdictText} ({cnt}/3)
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div className={`p-3 rounded-xl border ${c1 ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+                <div className="font-black text-gray-200">{isUs ? '1. 美股 SPY 跌破季線 (<60MA)' : '1. 台股加權跌破季線 (<60MA)'} {c1 ? '✅' : '⬜'}</div>
+                <div className="mt-1 font-mono text-gray-400">
+                  {isUs ? `美股 SPY 乖離 ${crashLight.conditions?.market_below_ma60?.spy_bias_ma60_pct ?? '--'}%` : `台股加權乖離 ${crashLight.conditions?.market_below_ma60?.tw_bias_ma60_pct ?? '--'}%`}
+                </div>
+              </div>
+              <div className={`p-3 rounded-xl border ${c2 ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+                <div className="font-black text-gray-200">{isUs ? '2. 美股 VIX 高檔 (>25｜CBOE)' : '2. 台指 VIX 高檔 (>25｜期交所)'} {c2 ? '✅' : '⬜'}</div>
+                <div className="mt-1 font-mono text-gray-400">
+                  {isUs ? `CBOE 美VIX ${usVixNum != null ? usVixNum.toFixed(2) : '--'}` : `期交所台VIX ${twVixNum != null ? twVixNum.toFixed(2) : '--'}`}
+                </div>
+              </div>
+              <div className={`p-3 rounded-xl border ${c3 ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+                <div className="font-black text-gray-200">{isUs ? '3. 美股 SPY 單日大反彈 (>2%)' : '3. 台股加權單日大反彈 (>2%)'} {c3 ? '✅' : '⬜'}</div>
+                <div className="mt-1 font-mono text-gray-400">
+                  {isUs ? `美股 SPY 漲跌 ${crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct ?? '--'}%` : `台股加權漲跌 ${crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct ?? '--'}%`}
+                </div>
               </div>
             </div>
-            <span className={`px-3 py-1 rounded-full text-xs font-black border ${
-              crashLight.light === 'red'
-                ? 'bg-red-500/20 border-red-500/40 text-red-300'
-                : crashLight.light === 'yellow'
-                ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-            }`}>
-              {crashLight.light === 'red' ? '🔴' : crashLight.light === 'yellow' ? '🟡' : '🟢'} {crashLight.verdict} ({crashLight.active_conditions_count}/3)
-            </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <div className={`p-3 rounded-xl border ${crashLight.conditions?.market_below_ma60?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">1. 市場跌破季線 (&lt;60MA｜台股 vs 美股) {crashLight.conditions?.market_below_ma60?.triggered ? '✅' : '⬜'}</div>
-              <div className="mt-1 font-mono text-gray-400">
-                台股加權 {crashLight.conditions?.market_below_ma60?.tw_bias_ma60_pct}% ｜ 美股 SPY {crashLight.conditions?.market_below_ma60?.spy_bias_ma60_pct}%
-              </div>
-            </div>
-            <div className={`p-3 rounded-xl border ${crashLight.conditions?.vix_high?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">2. VIX 高檔 (&gt;25｜期交所台VIX vs CBOE美VIX) {crashLight.conditions?.vix_high?.triggered ? '✅' : '⬜'}</div>
-              <div className="mt-1 font-mono text-gray-400">
-                台指 VIX (期交所) {crashLight.conditions?.vix_high?.tw_vix != null ? Number(crashLight.conditions.vix_high.tw_vix).toFixed(2) : '--'} ｜ 美股 VIX (CBOE) {crashLight.conditions?.vix_high?.us_vix != null ? Number(crashLight.conditions.vix_high.us_vix).toFixed(2) : '--'}
-              </div>
-            </div>
-            <div className={`p-3 rounded-xl border ${crashLight.conditions?.sharp_rebound?.triggered ? 'bg-red-950/20 border-red-500/30' : 'bg-white/[0.03] border-white/10'}`}>
-              <div className="font-black text-gray-200">3. 單日大反彈 (&gt;2%｜台股 vs 美股) {crashLight.conditions?.sharp_rebound?.triggered ? '✅' : '⬜'}</div>
-              <div className="mt-1 font-mono text-gray-400">
-                台股加權 {crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct}% ｜ 美股 SPY {crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct}%
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+        );
+      })()}
 
-      {/* ⭐ 模組 1.5：2027 組合趨勢健康度儀表板（Shadow / Display Only） */}
-      {trendHealth && (
+      {/* ⭐ 模組 1.5：2027 組合趨勢健康度儀表板（分台美市場＋與下方卡片名單完全對齊） */}
+      {trendHealth && (() => {
+        const listPool = activeMarket === 'us' ? (stocks?.us || []) : (stocks?.tw || []);
+        const recStats = activeRecs.map((rec) => {
+          const cleanSym = rec.symbol.replace(/\.TWO?$/, '');
+          const liveSt = listPool.find(s => s.symbol === rec.symbol || s.symbol.replace(/\.TWO?$/, '') === cleanSym);
+          const p = liveSt?.close ?? liveSt?.price ?? null;
+          const m = liveSt?.ma60 ?? null;
+          const m20 = liveSt?.ma20 ?? null;
+          const p2 = p != null ? Number(Number(p).toFixed(2)) : null;
+          const m2 = m != null ? Number(Number(m).toFixed(2)) : null;
+          const above = p2 != null && m2 != null && m2 > 0 && p2 > m2;
+          const atMa = p2 != null && m2 != null && m2 > 0 && p2 === m2;
+          const biasPct = (p2 != null && m2 != null && m2 > 0) ? Number(((p2 - m2) / m2 * 100).toFixed(2)) : 0;
+          const ma20Above = (m20 != null && m2 != null && m2 > 0 && Number(m20) > m2);
+          const isSgov = cleanSym === 'SGOV';
+          const isExcl = rec.weightPct === 0;
+          const effW = (!isExcl && (above || isSgov)) ? rec.weightPct : 0;
+          return { sym: cleanSym, name: rec.name, price: p2, ma60: m2, biasPct, ma20Above, weight: rec.weightPct, above, atMa, isSgov, isExcl, effW };
+        });
+        const totalCnt = recStats.length;
+        const aboveCnt = recStats.filter(r => r.above).length;
+        const sumTargetW = recStats.reduce((acc, r) => acc + r.weight, 0);
+        const sumActiveW = recStats.reduce((acc, r) => acc + r.effW, 0);
+        const cashPoolW = Math.max(0, Number((sumTargetW - sumActiveW).toFixed(1)));
+        return (
         <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
             <div className="flex items-center gap-2.5">
               <Activity size={20} className="text-cyan-400" />
               <div>
                 <h3 className="text-base font-black text-white">
-                  🩺 2027 組合趨勢健康度儀表板
-                  <span className="ml-2 text-xs font-normal text-gray-400">（僅顯示追蹤，不觸發交易）</span>
+                  🩺 2027 組合趨勢健康度儀表板（{activeMarket === 'us' ? '🇺🇸 美股 ' + totalCnt + ' 檔' : '🇹🇼 台股 ' + totalCnt + ' 檔'}）
+                  <span className="ml-2 text-xs font-normal text-gray-400">（與下方卡片名單一致，僅顯示追蹤）</span>
                 </h3>
-                <p className="text-xs text-gray-400">資料更新：{trendHealth.updated_at}</p>
+                <p className="text-xs text-gray-400">資料更新：{stocks?.script_run_at || trendHealth.updated_at} ｜ 有效權重 {sumActiveW.toFixed(1)}% ＋ 破季線/觀望轉現金池 {cashPoolW.toFixed(1)}% ＝ {sumTargetW.toFixed(1)}%</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-black">
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-200">
-                站上季線：{trendHealth.above_ma60_count} / {trendHealth.total_tickers} 檔
+                嚴格站上季線：{aboveCnt} / {totalCnt} 檔
               </span>
               <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
                 風險袖：{trendHealth.risk_sleeve_health_pct ?? trendHealth.weighted_health_pct}%（3日平滑 {trendHealth.risk_sleeve_smoothed_pct ?? '--'}%）
@@ -861,35 +894,38 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
               ))}
             </div>
           )}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-            {trendHealth.tickers.map((t) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            {recStats.map((t) => (
               <div
-                key={t.symbol}
+                key={t.sym}
                 className={`p-2 rounded-xl border text-xs ${
-                  t.excluded
+                  t.isExcl
                     ? 'bg-red-950/20 border-red-500/25 opacity-75'
-                    : t.above_ma60
+                    : t.above
                     ? 'bg-emerald-950/25 border-emerald-500/30'
+                    : t.atMa
+                    ? 'bg-amber-950/25 border-amber-500/30'
                     : 'bg-white/[0.03] border-white/10'
                 }`}
               >
                 <div className="flex items-center justify-between font-black">
-                  <span className="text-white">{t.symbol.replace('.TW', '')}</span>
-                  <span>{t.above_ma60 ? '🟢' : '🔴'}</span>
+                  <span className="text-white">{t.sym}</span>
+                  <span>{t.above ? '🟢' : t.atMa ? '🟡' : '🔴'}</span>
                 </div>
                 <div className="text-[11px] text-gray-400 truncate">{t.name}</div>
-                <div className="mt-1 font-mono text-[11px] text-gray-200">${t.close}</div>
-                <div className={`font-mono text-[10px] ${t.bias_ma60_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                  季線 {t.bias_ma60_pct >= 0 ? '+' : ''}{t.bias_ma60_pct}%
+                <div className="mt-1 font-mono text-[11px] text-gray-200">{t.price != null ? `$${t.price}` : '--'}</div>
+                <div className={`font-mono text-[10px] ${t.biasPct > 0 ? 'text-emerald-400' : t.atMa ? 'text-amber-300' : 'text-rose-400'}`}>
+                  {t.atMa ? '貼季線 0.00%' : `季線 ${t.biasPct >= 0 ? '+' : ''}${t.biasPct}%`}
                 </div>
                 <div className="text-[10px] text-gray-500">
-                  20&gt;60: {t.ma20_above_ma60 ? '✅' : '❌'} {t.excluded ? '· 剔除' : `· ${t.weight_pct}%`}
+                  20&gt;60: {t.ma20Above ? '✅' : '❌'} {t.isExcl ? '· 剔除' : `· ${t.weight}%`}
                 </div>
               </div>
             ))}
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* ⭐ 模組二：2027 正規軍量化推薦參考名單與精準配比 */}
       <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-5">
@@ -963,16 +999,16 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
               const list = rec.market === 'tw' ? (stocks.tw || []) : (stocks.us || []);
               liveStock = list.find(s => s.symbol === rec.symbol || s.symbol.replace(/\.TWO?$/, '') === cleanSym);
             }
-            const thTicker = trendHealth?.tickers?.find(
-              t => t.symbol === rec.symbol || t.symbol.replace(/\.TWO?$/, '') === cleanSym
-            );
-            const livePrice = liveStock?.close ?? liveStock?.price ?? thTicker?.close ?? null;
-            const liveSL = liveStock?.ma60 ?? thTicker?.ma60 ?? null;
+            const livePrice = liveStock?.close ?? liveStock?.price ?? null;
+            const liveSL = liveStock?.ma60 ?? null;
             const isShortTreasury = cleanSym === 'SGOV';
-            const isBelowMA60 = !isShortTreasury && livePrice !== null && liveSL !== null && livePrice < liveSL * 0.992;
+            const p2 = livePrice !== null ? Number(Number(livePrice).toFixed(2)) : null;
+            const m2 = liveSL !== null ? Number(Number(liveSL).toFixed(2)) : null;
+            const isAtMA60 = !isShortTreasury && p2 !== null && m2 !== null && m2 > 0 && p2 === m2;
+            const isBelowMA60 = !isShortTreasury && p2 !== null && m2 !== null && m2 > 0 && p2 < m2;
             const isExcluded = rec.weightPct === 0;
             // 雙師鐵律：破季線標的「目前試算買進」強制歸零 (0 萬)，嚴禁左側接刀
-            const effectiveWeight = (isExcluded || isBelowMA60 || livePrice === null) ? 0 : rec.weightPct;
+            const effectiveWeight = (isExcluded || isBelowMA60 || isAtMA60 || livePrice === null) ? 0 : rec.weightPct;
             const liveTP = isShortTreasury || livePrice === null
               ? 0
               : (isExcluded || isBelowMA60)
@@ -1017,6 +1053,8 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                 ? '🔴 台股閘門鎖定，僅觀察不執行'
                 : (isBelowMA60
                     ? '【🛑 破季線禁區・0元觀望】'
+                    : isAtMA60
+                    ? '【🟡 貼季線・0元觀望】'
                     : (!isTwRec && isUsDefense ? `${rec.action}｜🛡️ 美股防禦半倉影子（免台指連坐）` : rec.action));
             const dynActionColor = isExcluded
               ? rec.actionColor

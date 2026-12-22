@@ -136,7 +136,7 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
           </h3>
         </div>
         <span className="text-[11px] text-gray-400 font-mono">
-          更新：{data.updated_at?.slice(0, 16) || '--'}
+          更新：{(stocks?.script_run_at || data.updated_at)?.slice(0, 16) || '--'}（{activeMarket === 'us' ? '🇺🇸 美股模式' : '🇹🇼 台股模式'}）
         </span>
       </div>
 
@@ -243,7 +243,8 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
           </div>
         </div>
 
-        {/* Module 2: 20% Satellite M3 PEAD + Meta-Labeling */}
+        {/* Module 2: 20% Satellite M3 PEAD + Meta-Labeling (TW only) */}
+        {activeMarket === 'tw' ? (
         <div className="rounded-2xl bg-black/35 border border-cyan-500/25 p-4 flex flex-col justify-between space-y-3">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -336,6 +337,12 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
             <span>單檔上限 1/4 Kelly (5.7%~7%)</span>
           </div>
         </div>
+        ) : (
+        <div className="rounded-2xl bg-black/25 border border-white/10 p-4 flex flex-col justify-center space-y-2 text-xs text-gray-400">
+          <div className="font-black text-cyan-300">模組二｜20% 台股衛星（M3 營收驚喜）</div>
+          <div>🇺🇸 美股模式已隱藏台股衛星與台股處置雷達；美股僅看左側 DM2 雙動能核心（QQQ / SPY / ACWX / SGOV）。</div>
+        </div>
+        )}
       </div>
 
       {/* Row 2: Gen 36 Grandmaster Risk Radars & 5% Short-Term Guardrails */}
