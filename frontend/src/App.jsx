@@ -944,12 +944,15 @@ function App() {
                             {(() => {
                               const ex = calcShadowExpectancy(stock);
                               const mrSide = stocks?.market_regime;
-                              const isLockedSide = Boolean(mrSide?.code === 'BEAR_LIQUIDITY_CRISIS' || mrSide?.taiex_above_ma60 === false || (typeof mrSide?.foreign_oi === 'number' && mrSide.foreign_oi <= -70000));
+                              const isTwCard = stock.market === 'tw' || String(stock.symbol || '').endsWith('.TW') || String(stock.symbol || '').endsWith('.TWO');
+                              const isTwLockedSide = Boolean(mrSide?.code === 'BEAR_LIQUIDITY_CRISIS' || mrSide?.taiex_above_ma60 === false || (typeof mrSide?.foreign_oi === 'number' && mrSide.foreign_oi <= -70000));
+                              // 灰化拆台美：美股卡不因台指期紅燈灰化，僅看自身季線
+                              const cardGray = isTwCard ? isTwLockedSide : (Number(stock.close || stock.price || 0) < Number(stock.ma60 || 0));
                               if (!ex.sufficient) {
                                 return (
                                   <span
                                     title={`扣成本單筆期望值 ${ex.netExp !== null ? `${ex.netExp}%` : '--'}（扣來回成本 ${ex.costPct}%｜截至 ${stocks?.quote_as_of || '--'}），樣本 ${ex.n} < 30 次不進影子前段`}
-                                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded border border-gray-600/40 text-gray-400 bg-gray-800/40 ${isLockedSide ? 'grayscale' : ''}`}
+                                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded border border-gray-600/40 text-gray-400 bg-gray-800/40 ${cardGray ? 'grayscale' : ''}`}
                                   >
                                     影子：樣本不足({ex.n}次){ex.netExp !== null ? ` ${ex.netExp >= 0 ? '+' : ''}${ex.netExp}%` : ''}
                                   </span>
@@ -958,9 +961,9 @@ function App() {
                               return (
                                 <span
                                   title={`扣來回成本 ${ex.costPct}%｜樣本 ${ex.n} 次｜截至 ${stocks?.quote_as_of || '--'}`}
-                                  className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${isLockedSide ? 'grayscale opacity-70 border-gray-500/40 text-gray-300 bg-gray-800/50' : ex.netExp >= 0 ? 'border-amber-500/40 text-amber-300 bg-amber-500/15' : 'border-rose-500/40 text-rose-300 bg-rose-500/10'}`}
+                                  className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${cardGray ? 'grayscale opacity-70 border-gray-500/40 text-gray-300 bg-gray-800/50' : ex.netExp >= 0 ? 'border-amber-500/40 text-amber-300 bg-amber-500/15' : 'border-rose-500/40 text-rose-300 bg-rose-500/10'}`}
                                 >
-                                  影子期望 {ex.netExp >= 0 ? '+' : ''}{ex.netExp}%（{ex.n}次）{isLockedSide ? ' · 僅觀察' : ''}
+                                  影子期望 {ex.netExp >= 0 ? '+' : ''}{ex.netExp}%（{ex.n}次）{isTwCard && isTwLockedSide ? ' · 僅觀察' : ''}
                                 </span>
                               );
                             })()}

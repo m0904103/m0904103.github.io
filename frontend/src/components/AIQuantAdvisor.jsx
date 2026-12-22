@@ -986,18 +986,25 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
               : `約 ${estShares} 股`;
             const isZero = effectiveWeight === 0;
             const mrLock = stocks?.market_regime;
-            const isGateLocked = Boolean(
+            const isTwRec = rec.market === 'tw';
+            // 灰化邏輯拆台美（2026-12-23）：台股卡跟台指期閘門；美股卡只看美股自身季線與美股廣度，不因台指期紅燈灰化
+            const isTwGateLocked = Boolean(
               mrLock?.code === 'BEAR_LIQUIDITY_CRISIS' ||
               mrLock?.taiex_above_ma60 === false ||
               (mrLock?.orb_mode || '').includes('鎖定') ||
               (typeof mrLock?.foreign_oi === 'number' && mrLock.foreign_oi <= -70000)
             );
-            const showGateOverlay = isGateLocked && !isShortTreasury && !isExcluded;
+            const isUsDefense = ['PGR', 'ITA', 'LLY', 'COST', 'V', 'MA'].includes(cleanSym);
+            const showGateOverlay = isTwRec
+              ? (isTwGateLocked && !isShortTreasury && !isExcluded)
+              : false;
             const dynAction = isExcluded
               ? rec.action
               : showGateOverlay
-                ? '🔴 閘門鎖定，僅觀察不執行'
-                : (isBelowMA60 ? '【🛑 破季線禁區・0元觀望】' : rec.action);
+                ? '🔴 台股閘門鎖定，僅觀察不執行'
+                : (isBelowMA60
+                    ? '【🛑 破季線禁區・0元觀望】'
+                    : (!isTwRec && isUsDefense ? `${rec.action}｜🛡️ 美股防禦半倉影子（免台指連坐）` : rec.action));
             const dynActionColor = isExcluded
               ? rec.actionColor
               : showGateOverlay
