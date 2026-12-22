@@ -19,34 +19,114 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
-LIVE_PORTFOLIO_PATH = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "q_quant_888",
-    "live_portfolio.json",
-)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE_PORTFOLIO_PATH = os.path.join(BASE_DIR, "q_quant_888", "live_portfolio.json")
+SCAN_RESULTS_PATH = os.path.join(BASE_DIR, "q_quant_888", "scan_results.json")
+GEN35_SIGNALS_PATH = os.path.join(BASE_DIR, "q_quant_888", "gen35_signals.json")
+PAPER_LEDGER_PATH = os.path.join(BASE_DIR, "data", "paper_trading_ledger.json")
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
 
-# 張大哥核心鐵三角 + 衛星持股與關注焦點清單
-CORE_AND_SATELLITE_WATCHLIST = [
+# 憲法 4 檔核心基礎資產（僅作基底，其餘衛星與持倉全數由程式動態算出）
+CORE_BASE = [
     ("VTI", "美股全市場核心", "CORE"),
     ("DIA", "道瓊藍籌核心", "CORE"),
     ("GLD", "黃金避險穩定器", "CORE"),
     ("SGOV", "短債現金盾", "CORE"),
-    ("GOOGL", "Alphabet (已出清觀察)", "SATELLITE"),
-    ("ITA", "美國軍工防禦", "SATELLITE"),
-    ("PGR", "前進保險防禦", "SATELLITE"),
-    ("NVDA", "AI 算力龍頭", "SATELLITE"),
-    ("TSM", "台積電 ADR", "SATELLITE"),
-    ("LLY", "禮來生技防禦", "SATELLITE"),
-    ("2330.TW", "台積電", "SATELLITE"),
-    ("2355.TW", "敬鵬(法說追蹤)", "SATELLITE"),
-    ("2383.TW", "台光電(CCL)", "SATELLITE"),
-    ("3017.TW", "奇鋐(液冷)", "SATELLITE"),
-    ("0050.TW", "元大台灣50", "CORE"),
 ]
+
+
+def _safe_load_json(path: str) -> Dict[str, Any]:
+    try:
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8-sig") as f:
+                return json.load(f)
+    except Exception:
+        pass
+    return {}
+
+
+def _build_dynamic_watchlist(max_total: int = 15) -> List[tuple]:
+    """
+    動態組裝「法人三劍客」監控清單（零寫死過時衛星股）：
+      1. 憲法核心資產 + 真實帳本有效持倉 (CORE)
+      2. 紙上實戰當期衛星部位 (paper_trading_ledger.json)
+      3. Gen35 M3 PEAD 雷達高分候選 (gen35_signals.json)
+      4. 全站多頭掃描 Strong Buy / Buy 高分前段班 (scan_results.json)
+    """
+    watchlist: List[tuple] = []
+    seen = set()
+
+    def _add(sym: str, label: str, role: str) -> None:
+        s = str(sym or "").strip().upper()
+        if not s or s in seen or len(watchlist) >= max_total:
+            return
+        seen.add(s)
+        watchlist.append((s, label, role))
+
+    # 1. 憲法核心基底
+    for sym, lbl, role in CORE_BASE:
+        _add(sym, lbl, role)
+
+    # 2. 真實帳本現有非反向有效持倉 (live_portfolio.json -> ledger_positions)
+    lp = (_safe_load_json(LIVE_PORTFOLIO_PATH).get("ledger_positions") or {})
+    if float((lp.get("etf_00406a") or {}).get("shares") or 0) > 0:
+        _add("00406A.TW", "主動中信台灣收益(庫存)", "CORE")
+    if float((lp.get("tsmc_2330") or {}).get("shares") or 0) > 0:
+        _add("2330.TW", "台積電(庫存)", "CORE")
+
+    # 3. 紙上實戰帳戶 A 現有衛星部位
+    paper = _safe_load_json(PAPER_LEDGER_PATH)
+    sat_pos = ((paper.get("account_A_gen32") or {}).get("satellite_positions") or {})
+    for sym in sat_pos:
+        _add(sym, f"{sym} (實戰衛星倉)", "SATELLITE")
+
+    # 4. Gen35 M3 PEAD 雷達動態精選 (strict_hits -> near_misses 依 meta_score 排序)
+    gen35 = _safe_load_json(GEN35_SIGNALS_PATH)
+    m3 = gen35.get("m3_pead_satellite") or {}
+    m3_pool = list(m3.get("strict_hits") or []) + list(m3.get("near_misses") or [])
+    m3_pool.sort(key=lambda x: float(x.get("meta_score") or 0.0), reverse=True)
+    for row in m3_pool[:4]:
+        sym = row.get("symbol")
+        nm = row.get("name") or sym
+        _add(sym, f"{nm}(M3動能精選)", "SATELLITE")
+
+    # 5. 全站 scan_results.json 動態高分訊號（美股與台股各補齊前段班）
+    scan = _safe_load_json(SCAN_RESULTS_PATH)
+    stocks = scan.get("stocks") or []
+    sig_rank = {"Strong Buy": 3, "Buy": 2, "Hold": 1}
+
+    def _stock_sort_key(x: Dict[str, Any]):
+        return (
+            sig_rank.get(str(x.get("signal")), 0),
+            float(x.get("win_rate_20d") or 0.0),
+            float(x.get("score") or 0.0),
+        )
+
+    us_cands = [
+        x for x in stocks
+        if not str(x.get("symbol", "")).endswith((".TW", ".TWO"))
+    ]
+    tw_cands = [
+        x for x in stocks
+        if str(x.get("symbol", "")).endswith((".TW", ".TWO"))
+        and "00632R" not in str(x.get("symbol", ""))
+    ]
+    us_cands.sort(key=_stock_sort_key, reverse=True)
+    tw_cands.sort(key=_stock_sort_key, reverse=True)
+
+    for row in us_cands[:4]:
+        nm = row.get("name") or row.get("symbol")
+        sig = row.get("signal") or "Watch"
+        _add(row.get("symbol"), f"{nm}({sig})", "SATELLITE")
+    for row in tw_cands[:4]:
+        nm = row.get("name") or row.get("symbol")
+        sig = row.get("signal") or "Watch"
+        _add(row.get("symbol"), f"{nm}({sig})", "SATELLITE")
+
+    return watchlist
 
 
 def _fetch_1y_ohlcv(symbol: str) -> List[Dict[str, float]]:
@@ -190,11 +270,13 @@ def analyze_ticker_triple_sword(
 
 def run_institutional_tech_pro() -> Dict[str, Any]:
     psc_map = _load_psc_live_prices()
-    items = [analyze_ticker_triple_sword(sym, lbl, role, psc_map) for sym, lbl, role in CORE_AND_SATELLITE_WATCHLIST]
+    dynamic_list = _build_dynamic_watchlist(max_total=15)
+    items = [analyze_ticker_triple_sword(sym, lbl, role, psc_map) for sym, lbl, role in dynamic_list]
     valid = [x for x in items if x.get("status") != "DATA_UNAVAILABLE"]
     all_pass = [x for x in valid if x["verdict"] == "ALL_3_PASS"]
     return {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "watchlist_mode": "DYNAMIC_QUANT_COMPUTED",
         "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
         "total_scanned": len(valid),
         "triple_sword_pass_count": len(all_pass),
