@@ -1,27 +1,15 @@
 {
   "version": "Gen35",
   "engine_edition": "Gen36_Grandmaster_Sealed",
-  "updated_at": "2026-12-22 21:04:13 +08:00",
+  "updated_at": "2026-12-22 21:44:24 +08:00",
   "dm2_core": {
     "status": "ERROR",
     "errors": [
-      "GLD: The read operation timed out"
+      "QQQ: Remote end closed connection without response",
+      "GLD: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+      "SGOV: <urlopen error _ssl.c:1063: The handshake operation timed out>"
     ],
     "assets": [
-      {
-        "symbol": "QQQ",
-        "name": "納斯達克100 (科技成長)",
-        "price": 677.99,
-        "as_of": "2026-12-21",
-        "month_end_date": "2026-11-30",
-        "chg_1d_pct": 0.19,
-        "ret_1m_pct": 5.29,
-        "ret_6m_pct": -10.67,
-        "ret_9m_pct": 8.74,
-        "ret_12m_pct": 6.78,
-        "ret_12m_live_pct": 12.03,
-        "rv21_pct": 42.38
-      },
       {
         "symbol": "SPY",
         "name": "標普500 (美國大盤)",
@@ -35,20 +23,6 @@
         "ret_12m_pct": 8.4,
         "ret_12m_live_pct": 9.65,
         "rv21_pct": 28.77
-      },
-      {
-        "symbol": "SGOV",
-        "name": "0-3月美債 (現金避風港)",
-        "price": 100.3,
-        "as_of": "2026-12-21",
-        "month_end_date": "2026-11-30",
-        "chg_1d_pct": 0.01,
-        "ret_1m_pct": 0.35,
-        "ret_6m_pct": 1.89,
-        "ret_9m_pct": 2.8,
-        "ret_12m_pct": 3.74,
-        "ret_12m_live_pct": 3.78,
-        "rv21_pct": 0.34
       }
     ]
   },
@@ -338,7 +312,7 @@
   },
   "vrp_climate": {
     "status": "ERROR",
-    "error": "missing SPY rv21"
+    "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
   },
   "short_term_guardrails": {
     "etf_rebalance_lock": {
@@ -349,40 +323,6 @@
     "us_supply_chain_lead_lag": {
       "leaders": [
         {
-          "symbol": "NVDA",
-          "name": "輝達 (AI 伺服器/散熱)",
-          "date": "2026-12-21",
-          "price": 141.44,
-          "chg_1d_pct": 0.16,
-          "tw_supply_chain": [
-            "3017 奇鋐",
-            "2383 台光電",
-            "2330 台積電"
-          ]
-        },
-        {
-          "symbol": "TSM",
-          "name": "台積電 ADR (晶圓代工)",
-          "date": "2026-12-21",
-          "price": 358.04,
-          "chg_1d_pct": 0.84,
-          "tw_supply_chain": [
-            "2330 台積電",
-            "3037 欣興"
-          ]
-        },
-        {
-          "symbol": "AVGO",
-          "name": "博通 (ASIC/高速網通)",
-          "date": "2026-12-21",
-          "price": 399.79,
-          "chg_1d_pct": 2.42,
-          "tw_supply_chain": [
-            "2383 台光電",
-            "3037 欣興"
-          ]
-        },
-        {
           "symbol": "MU",
           "name": "美光 (HBM/記憶體)",
           "date": "2026-12-21",
@@ -390,17 +330,6 @@
           "chg_1d_pct": -0.79,
           "tw_supply_chain": [
             "2408 南亞科"
-          ]
-        },
-        {
-          "symbol": "AAPL",
-          "name": "蘋果 (消費電子/PCB)",
-          "date": "2026-12-21",
-          "price": 342.01,
-          "chg_1d_pct": 1.26,
-          "tw_supply_chain": [
-            "2330 台積電",
-            "3037 欣興"
           ]
         }
       ],
