@@ -11,7 +11,7 @@ import {
   Lock,
 } from 'lucide-react';
 
-const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
+const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState(null);
@@ -51,12 +51,19 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
   if (err || !data) return null;
 
   const mr = stocks?.market_regime || {};
-  const isBreakerLocked = Boolean(
+  const isBreakerLocked = activeMarket === 'tw' && Boolean(
     mr?.code === 'BEAR_LIQUIDITY_CRISIS' ||
     mr?.taiex_above_ma60 === false ||
     (mr?.orb_mode || '').includes('鎖定') ||
     (typeof mr?.foreign_oi === 'number' && mr.foreign_oi <= -70000)
   );
+  const usList = stocks?.us || [];
+  const spyRow = usList.find((s) => s?.symbol === 'SPY');
+  const qqqRow = usList.find((s) => s?.symbol === 'QQQ');
+  const spyBelowMa60 = Boolean(spyRow && Number(spyRow.ma60) > 0 && Number(spyRow.price || spyRow.close) < Number(spyRow.ma60));
+  const qqqBelowMa60 = Boolean(qqqRow && Number(qqqRow.ma60) > 0 && Number(qqqRow.price || qqqRow.close) < Number(qqqRow.ma60));
+  const belowMa60Names = [spyBelowMa60 ? 'SPY' : null, qqqBelowMa60 ? 'QQQ' : null].filter(Boolean);
+  const usTrendCapped = belowMa60Names.length > 0;
   const dm2 = data.dm2_core || {};
   const m3 = data.m3_pead_satellite || {};
   const tailRadar = data.tail_risk_radar || null;
@@ -156,13 +163,15 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks }) => {
             </div>
 
             <div className={`p-3 rounded-xl border text-xs font-black ${
-              isBreakerLocked || dm2.regime === 'DEFENSIVE_CASH'
+              isBreakerLocked || dm2.regime === 'DEFENSIVE_CASH' || usTrendCapped
                 ? 'bg-amber-500/10 border-amber-500/40 text-amber-300'
                 : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
             }`}>
               <div>
-                {dm2.headline || '計算中...'}
-                {isBreakerLocked ? '（🔴 閘門鎖定，僅觀察不執行）' : ''}
+                {(usTrendCapped && String(dm2.headline || '').includes('全力進攻'))
+                  ? `🟡 DM2 12M 動能為正（但 ${belowMa60Names.join('/')} 仍在 60MA 季線下，觀察待站穩）`
+                  : (dm2.headline || '計算中...')}
+                {isBreakerLocked ? '（🔴 台股閘門鎖定，僅觀察不執行）' : ''}
               </div>
               <div className="text-[11px] font-normal text-gray-300 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                 <span>月末定錨：{dm2.month_end_date || dm2.as_of}</span>

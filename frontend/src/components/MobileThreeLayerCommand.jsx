@@ -139,12 +139,16 @@ export default function MobileThreeLayerCommand({
   const spyBias = (spyPrice > 0 && spyMa60 > 0) ? ((spyPrice - spyMa60) / spyMa60 * 100).toFixed(1) : '--';
   const qqqBias = (qqqPrice > 0 && qqqMa60 > 0) ? ((qqqPrice - qqqMa60) / qqqMa60 * 100).toFixed(1) : '--';
   const usDefenseSyms = ['PGR', 'ITA', 'COST', 'V', 'MA', 'LLY'];
-  const usDefenseAbove = usDefenseSyms.filter((sym) => {
-    const st = findStock(sym);
+  const thTickers = Array.isArray(th?.tickers) ? th.tickers : [];
+  const usDefenseDetails = usDefenseSyms.map((sym) => {
+    const thMatch = thTickers.find((t) => String(t?.symbol || '').replace('.TW', '') === sym);
+    const st = thMatch || findStock(sym);
     const p = Number(st?.price || st?.close || 0);
     const m = Number(st?.ma60 || 0);
-    return p > 0 && m > 0 && p > m;
+    const above = p > 0 && m > 0 && p >= m;
+    return { sym, price: p, ma60: m, above };
   });
+  const usDefenseAbove = usDefenseDetails.filter((d) => d.above).map((d) => d.sym);
 
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
@@ -243,8 +247,20 @@ export default function MobileThreeLayerCommand({
               <div className="mt-2 text-2xl md:text-3xl font-black font-mono text-cyan-300">
                 {usDefenseAbove.length}/{usDefenseSyms.length} 站上季線
               </div>
-              <div className="mt-1.5 text-xs text-gray-300 truncate">
-                {usDefenseAbove.length > 0 ? `✅ ${usDefenseAbove.join('、')}（可半倉觀察）` : '全部仍在季線下觀望'}
+              <div className="mt-2 flex flex-wrap gap-1 text-[11px] font-mono">
+                {usDefenseDetails.map((d) => (
+                  <span
+                    key={d.sym}
+                    className={`px-1.5 py-0.5 rounded border ${
+                      d.above
+                        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                        : 'bg-rose-500/15 border-rose-500/35 text-rose-300'
+                    }`}
+                    title={d.price > 0 && d.ma60 > 0 ? `現價 $${d.price.toFixed(2)} vs 60MA $${d.ma60.toFixed(2)}` : '無資料'}
+                  >
+                    {d.above ? '✅' : '❌'} {d.sym}
+                  </span>
+                ))}
               </div>
             </div>
 

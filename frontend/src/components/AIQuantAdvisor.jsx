@@ -506,11 +506,17 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
     actionColor: 'text-emerald-400 bg-emerald-500/20 border-emerald-500/30',
   })) : RECOMMENDATIONS_CROSS;
 
-  const baseRecs = universeMode === 'us' ? dynamicUs : dynamicCross;
-  const activeRecs = baseRecs.filter((item) => {
+  const effectiveUniverse = activeMarket === 'us' ? 'us' : universeMode;
+  const baseRecs = effectiveUniverse === 'us' ? dynamicUs : dynamicCross;
+  const marketFilteredRecs = baseRecs.filter((item) => {
     const isTwItem = item.market === 'tw' || String(item.symbol || '').endsWith('.TW') || String(item.symbol || '').endsWith('.TWO');
     return activeMarket === 'us' ? !isTwItem : isTwItem;
   });
+  const activeRecs = marketFilteredRecs.length > 0
+    ? filteredRecs
+    : (activeMarket === 'us'
+        ? RECOMMENDATIONS_US
+        : RECOMMENDATIONS_CROSS.filter((item) => item.market === 'tw' || String(item.symbol || '').endsWith('.TW')));
 
   // Extract live macroeconomic indicators dynamically from backend market_regime or indices (no silent fake fallback)
   const isDataMissing = mr?.data_missing === true || mr?.code === 'DATA_MISSING';
@@ -899,7 +905,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                 <span className="text-xs text-gray-400 font-normal">（點選任一檔可即時聯動技術圖表｜資料截至 {stocks?.quote_as_of || (trendHealth?.updated_at ? String(trendHealth.updated_at).slice(0, 10) : '--')}）</span>
               </h3>
               <p className="text-xs text-gray-400">
-                以限制性等風險貢獻 (Constrained ERC) 橫跨五大低相關板塊（{universeMode === 'us' ? '純美股 100%｜Gen 32 紅隊定案' : '美股 76.0% ＋ 台股 24.0%｜Gen 32 紅隊審計定案'}），兼顧 2027 成長與極致防禦
+                以限制性等風險貢獻 (Constrained ERC) 橫跨五大低相關板塊（{activeMarket === 'us' ? '純美股 100% 核心與防禦配置｜Gen 32 紅隊定案' : '台股專屬篩選（對應跨市場 24.0% 台股部位）｜Gen 32 紅隊審計定案'}），兼顧 2027 成長與極致防禦
               </p>
             </div>
           </div>

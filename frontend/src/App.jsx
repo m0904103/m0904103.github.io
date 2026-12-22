@@ -361,24 +361,16 @@ function App() {
       const valB = exB.netExp ?? -999;
       if (valB !== valA) return valB - valA;
     }
+    const btWrA = a.backtest?.win_rate != null ? Number(a.backtest.win_rate) : -1;
+    const btWrB = b.backtest?.win_rate != null ? Number(b.backtest.win_rate) : -1;
+    if (btWrB !== btWrA) return btWrB - btWrA;
+
     const scoreA = calculateWinRateScore(a, indices).score;
     const scoreB = calculateWinRateScore(b, indices).score;
-    const btWrA = a.backtest?.win_rate != null ? Number(a.backtest.win_rate) : 50.0;
-    const btWrB = b.backtest?.win_rate != null ? Number(b.backtest.win_rate) : 50.0;
+    if (scoreB !== scoreA) return scoreB - scoreA;
 
-    // 0. Tier 0 Priority: Stocks triggering >=90 Score AND >=65% RSI Backtest Win Rate get #1 Top Priority!
-    const isTopTriggerA = (scoreA >= 90 && btWrA >= 65) ? 1 : 0;
-    const isTopTriggerB = (scoreB >= 90 && btWrB >= 65) ? 1 : 0;
-    if (isTopTriggerB !== isTopTriggerA) return isTopTriggerB - isTopTriggerA;
-
-    // 1. Dual-Factor Composite Score: TINs Score (50%) + RSI Backtest Win Rate (50%)
-    const compositeA = scoreA * 0.5 + btWrA * 0.5;
-    const compositeB = scoreB * 0.5 + btWrB * 0.5;
-
-    // Prioritize composite score descending
-    if (Math.abs(compositeB - compositeA) > 0.5) {
-      return compositeB - compositeA;
-    }
+    const tcDiff = (b.backtest?.trade_count ?? 0) - (a.backtest?.trade_count ?? 0);
+    if (tcDiff !== 0) return tcDiff;
 
     // 2. Sort by signal strength (Strong Buy first)
     const rankDiff = (signalRank[a.signal] ?? 9) - (signalRank[b.signal] ?? 9);
@@ -729,7 +721,7 @@ function App() {
           {/* Tab Views */}
           {activeMainTab === 'algo' && layer3Expanded && (
             <div className="space-y-6">
-              <Gen35CoreSatellitePanel onSelectStock={handleSelectStock} stocks={stocks} />
+              <Gen35CoreSatellitePanel onSelectStock={handleSelectStock} stocks={stocks} activeMarket={activeMarket} />
               <AIQuantAdvisor onSelectStock={handleSelectStock} stocks={stocks} activeMarket={activeMarket} />
             </div>
           )}
