@@ -220,7 +220,7 @@ export default function MobileThreeLayerCommand({
                 {usVixRaw != null ? Number(usVixRaw).toFixed(2) : '--'}
               </div>
               <div className="mt-1.5 text-xs text-gray-300">
-                美股站上季線廣度：{mr?.us_breadth_60ma ?? '--'}%（免台指連坐）
+                美股站上季線廣度：{mr?.us_breadth_60ma ?? '--'}%（母體 {stocks?.us?.length || 126} 檔美股｜免台指連坐）
               </div>
             </div>
 
@@ -504,7 +504,7 @@ export default function MobileThreeLayerCommand({
         className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-white/15 bg-[#161C24] hover:bg-[#1C242E] text-sm font-black text-gray-100 transition-colors"
       >
         <span>
-          📊 第三層：完整戰情明細（Gen 32 / Gen 35・影子對照・2027 16 檔明細）
+          📊 第三層：完整戰情明細（Gen 32 / Gen 35・影子對照・{screenMode === 'us' ? '2027 14 檔明細' : '2027 台股 4 檔明細'}）
         </span>
         <span className="flex items-center gap-1 text-cyan-300 text-xs">
           {layer3Expanded ? '收合細節' : '點開看細節'}

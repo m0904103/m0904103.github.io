@@ -228,44 +228,51 @@ function App() {
 
     return (
       <div className="space-y-4 mb-6">
-        {/* Level 3: TAIFEX Weather Radar Banner */}
-        <div className={`w-full p-3 sm:py-2.5 sm:px-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 font-black text-sm transition-all shadow-lg ${taifexAlertClass}`}>
-          <div className="flex items-center gap-2 min-w-0">
-            <ShieldCheck size={18} className="shrink-0 text-red-400" />
-            <span className="truncate sm:whitespace-normal font-bold">
-              阿村伯期貨防護罩：外資台指期未平倉{stocks?.taifex_oi_as_of ? `（截至 ${stocks.taifex_oi_as_of}）` : ''}
-            </span>
-          </div>
-          <div className="flex items-center justify-between sm:justify-end gap-2 text-right shrink-0">
-            <span className="text-xs opacity-75 sm:hidden font-normal">淨空單：</span>
-            <span className="text-xl sm:text-2xl font-mono tracking-wider font-extrabold text-red-400 whitespace-nowrap drop-shadow">
-              {taifexOi.toLocaleString()} 口
-            </span>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="glass rounded-2xl p-4 border-l-4 border-l-blue-400">
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">美國 VIX (CBOE ^VIX)</span>
-            <div className="text-2xl font-black mt-1 flex items-center text-blue-400">
-               {Number(usVix).toFixed(2)}
+        {activeMarket === 'tw' && (
+          <div className={`w-full p-3 sm:py-2.5 sm:px-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 font-black text-sm transition-all shadow-lg ${taifexAlertClass}`}>
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck size={18} className="shrink-0 text-red-400" />
+              <span className="truncate sm:whitespace-normal font-bold">
+                阿村伯期貨防護罩：外資台指期未平倉{stocks?.taifex_oi_as_of ? `（截至 ${stocks.taifex_oi_as_of}）` : ''}
+              </span>
+            </div>
+            <div className="flex items-center justify-between sm:justify-end gap-2 text-right shrink-0">
+              <span className="text-xs opacity-75 sm:hidden font-normal">淨空單：</span>
+              <span className="text-xl sm:text-2xl font-mono tracking-wider font-extrabold text-red-400 whitespace-nowrap drop-shadow">
+                {taifexOi.toLocaleString()} 口
+              </span>
             </div>
           </div>
-          <div className={`glass rounded-2xl p-4 border-l-4 ${twVix > 35 ? 'border-l-purple-600 bg-purple-600/5' : 'border-l-red-500'}`}>
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">台指 VIX (期交所 TAIFEX)</span>
-            <div className="text-2xl font-black mt-1 flex items-center text-purple-500">
-               {Number(twVix).toFixed(2)} {twVix > 35 && <span className="ml-2 text-[10px] font-bold text-red-500">極端恐慌</span>}
+        )}
+        <div className={`grid gap-4 ${activeMarket === 'us' ? 'grid-cols-1' : 'grid-cols-2 md:grid-cols-3'}`}>
+          {activeMarket === 'us' && (
+            <div className="glass rounded-2xl p-4 border-l-4 border-l-blue-400">
+              <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">美國 VIX (CBOE ^VIX)</span>
+              <div className="text-2xl font-black mt-1 flex items-center text-blue-400">
+                 {Number(usVix).toFixed(2)}
+              </div>
             </div>
-          </div>
-          <div className="glass rounded-2xl p-4 border-l-4 border-l-cyan-500">
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">散戶小台多空比</span>
-            <div className={`text-2xl font-black mt-1 ${Number(retailSmall) < 0 ? 'text-green-400' : 'text-cyan-400'}`}>
-              {Number(retailSmall) > 0 ? `+${retailSmall}` : retailSmall}%
-            </div>
-          </div>
-          <div className="glass rounded-2xl p-4 border-l-4 border-l-orange-500">
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">全市場 P/C Ratio</span>
-            <div className="text-2xl font-black mt-1 text-orange-400">{putCall}%</div>
-          </div>
+          )}
+          {activeMarket === 'tw' && (
+            <>
+              <div className={`glass rounded-2xl p-4 border-l-4 ${twVix > 35 ? 'border-l-purple-600 bg-purple-600/5' : 'border-l-red-500'}`}>
+                <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">台指 VIX (期交所 TAIFEX)</span>
+                <div className="text-2xl font-black mt-1 flex items-center text-purple-500">
+                   {Number(twVix).toFixed(2)} {twVix > 35 && <span className="ml-2 text-[10px] font-bold text-red-500">極端恐慌</span>}
+                </div>
+              </div>
+              <div className="glass rounded-2xl p-4 border-l-4 border-l-cyan-500">
+                <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">散戶小台多空比</span>
+                <div className={`text-2xl font-black mt-1 ${Number(retailSmall) < 0 ? 'text-green-400' : 'text-cyan-400'}`}>
+                  {Number(retailSmall) > 0 ? `+${retailSmall}` : retailSmall}%
+                </div>
+              </div>
+              <div className="glass rounded-2xl p-4 border-l-4 border-l-orange-500">
+                <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">全市場 P/C Ratio</span>
+                <div className="text-2xl font-black mt-1 text-orange-400">{putCall}%</div>
+              </div>
+            </>
+          )}
         </div>
         <div className="bg-white/5 p-4 rounded-2xl border border-white/10 italic text-sm text-gray-300">
           <Quote size={14} className="inline mr-2 text-yellow-500" /> {wisdom}
@@ -539,7 +546,7 @@ function App() {
         {layer3Expanded && (
         <section id="weather-station" className="space-y-4">
           {renderWeatherStation()}
-          <InstitutionalRadar indices={indices} taifexOi={taifexOi} oiAsOf={stocks?.taifex_oi_as_of} />
+          {activeMarket === 'tw' && <InstitutionalRadar indices={indices} taifexOi={taifexOi} oiAsOf={stocks?.taifex_oi_as_of} />}
           <Gen31AcademicDashboard onSelectStock={handleSelectStock} stocks={stocks} activeMarket={activeMarket} />
         </section>
         )}
@@ -611,10 +618,11 @@ function App() {
                   </span>
                 </div>
                 <span className="text-[11px] text-gray-400 font-mono">
-                  掃描時間：{tri.updated_at || '--'}
+                  掃描時間：{stocks?.script_run_at || tri.updated_at || '--'}
                 </span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 gap-3 text-xs">
+                {activeMarket === 'tw' && (
                 <div className="p-3 rounded-xl bg-black/30 border border-white/10">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="font-bold text-gray-200">🇹🇼 台股三週期共振比</span>
@@ -631,6 +639,8 @@ function App() {
                     🔴 空頭防雷（禁買）：{tri.tw?.bear_list?.length ? tri.tw.bear_list.slice(0, 6).map(x => `${x.symbol.replace('.TW','')} ${x.name}`).join('、') : '無'}
                   </div>
                 </div>
+                )}
+                {activeMarket === 'us' && (
                 <div className="p-3 rounded-xl bg-black/30 border border-white/10">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="font-bold text-gray-200">🇺🇸 美股三週期共振比</span>
@@ -647,6 +657,7 @@ function App() {
                     🔴 空頭防雷（禁買）：{tri.us?.bear_list?.length ? tri.us.bear_list.slice(0, 6).map(x => `${x.symbol}`).join('、') : '無'}
                   </div>
                 </div>
+                )}
               </div>
               <div className="mt-2.5 text-[11px] text-amber-300/90 flex items-center gap-1.5">
                 <span>🛡️ 雙師鐵律：凡「週K＋日K 雙空頭共振」系統一票否決禁買；60 分 K 僅作確認燈號，波段進場仍嚴守顏老師 13:15 尾盤確認與買進日低點停損！</span>

@@ -199,7 +199,7 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
               🏛️ Gen {data.active_gen || 31} 空大六大聖殿戰情室
             </h2>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/15 text-blue-200 border border-blue-400/30">
-              即時更新 {data.updated_at}
+              即時更新 {stocks?.script_run_at || data.updated_at}
             </span>
           </div>
           <p className="text-xs sm:text-sm text-gray-300">
@@ -282,7 +282,7 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
                 {mr?.us_breadth_60ma != null ? `${mr.us_breadth_60ma}%` : '--'}
               </div>
               <div className="text-xs text-gray-400 mt-1">
-                美股模式（不連坐外資台指期空單）
+                母體 {stocks?.us?.length || 126} 檔美股成分（不連坐外資台指期空單）
               </div>
             </div>
           )}
@@ -309,20 +309,21 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
                 {marketPassedBuys.map((item) => {
                   const sym = item.symbol;
                   const label = sym.replace(/\.TWO?$/, '');
+                  const pool = [...(stocks?.tw || []), ...(stocks?.us || [])];
+                  const found = pool.find((x) => x.symbol === sym);
+                  const liveP = found?.price ?? found?.close ?? item.price;
                   return (
                     <button
                       key={sym}
                       type="button"
-                      title={`${sym} ${item.name || ''}｜$${item.price ?? '--'}｜評分 ${item.score ?? '--'}`}
+                      title={`${sym} ${item.name || ''}｜$${liveP ?? '--'}｜評分 ${item.score ?? '--'}`}
                       onClick={() => {
-                        if (!onSelectStock || !stocks) return;
-                        const pool = [...(stocks.tw || []), ...(stocks.us || [])];
-                        const found = pool.find((x) => x.symbol === sym);
-                        if (found) onSelectStock(found);
+                        if (!onSelectStock || !found) return;
+                        onSelectStock(found);
                       }}
                       className="px-2 py-0.5 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-500/40 text-[11px] font-mono font-bold transition-all cursor-pointer"
                     >
-                      {label} {item.price ? `$${item.price}` : ''}
+                      {label} {liveP ? `$${liveP}` : ''}
                     </button>
                   );
                 })}
@@ -602,7 +603,7 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
               <h3 className="flex items-center gap-2 text-cyan-300 font-black text-sm">
                 <ShieldAlert size={16} aria-hidden="true" />
                 <span>⚔️ 法人三劍客（{activeMarket === 'us' ? '🇺🇸 美股' : '🇹🇼 台股'}）：20週線 × 60日AVWAP × 2.5×ATR 雲端停損表</span>
-                <span className="text-[11px] font-mono text-gray-400 font-normal">（資料截至 {itp.updated_at || data.updated_at || '--'}）</span>
+                <span className="text-[11px] font-mono text-gray-400 font-normal">（資料截至 {stocks?.script_run_at || itp.updated_at || data.updated_at || '--'}）</span>
               </h3>
               <div className="flex items-center gap-2 flex-wrap">
                 {showTwBreaker && (
@@ -628,13 +629,17 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5 font-mono">
-                  {itpStops.map((row) => (
+                  {itpStops.map((row) => {
+                    const pool = [...(stocks?.tw || []), ...(stocks?.us || [])];
+                    const liveRow = pool.find((x) => x.symbol === row.symbol);
+                    const unifiedPrice = liveRow?.price ?? liveRow?.close ?? row.price;
+                    return (
                     <tr key={row.symbol} className="hover:bg-white/[0.03]">
                       <td className="py-1.5 pr-2 font-sans">
                         <span className="font-black text-white font-mono">{row.symbol.replace(/\.TW$/, '')}</span>
                         <span className="text-gray-400 ml-1.5 text-[11px]">{row.label}</span>
                       </td>
-                      <td className="py-1.5 px-2 text-right text-white font-bold">{row.price}</td>
+                      <td className="py-1.5 px-2 text-right text-white font-bold">{unifiedPrice}</td>
                       <td className="py-1.5 px-2 text-center">{row.weekly_mtf_ok ? '✅' : '⚠️'}</td>
                       <td className={`py-1.5 px-2 text-right ${row.above_avwap60 ? 'text-emerald-300' : 'text-rose-300'}`}>
                         {row.avwap60}
@@ -648,7 +653,8 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMa
                           : row.verdict_zh}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

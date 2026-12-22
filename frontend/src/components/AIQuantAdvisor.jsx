@@ -597,7 +597,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                 </span>
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                基於即時市場寬度 ({activeMarket === 'us' ? `美股掃描池 ${mr?.us_breadth_60ma ?? '--'}%` : `台股掃描池 ${mr?.tw_breadth_60ma ?? '--'}%`} 站上60MA)、動態等風險貢獻 (ERC) 與顏春煌教授 60MA 剛性防衛線
+                基於即時市場寬度 ({activeMarket === 'us' ? `美股掃描池(${stocks?.us?.length || 126}檔) ${mr?.us_breadth_60ma ?? '--'}%` : `台股掃描池(${stocks?.tw?.length || 141}檔) ${mr?.tw_breadth_60ma ?? '--'}%`} 站上60MA)、動態等風險貢獻 (ERC) 與顏春煌教授 60MA 剛性防衛線
               </p>
             </div>
           </div>
@@ -884,7 +884,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
               </span>
             </div>
           </div>
-          {trendHealth.factor_health && (
+          {activeMarket === 'tw' && trendHealth.factor_health && (
             <div className="flex flex-wrap gap-2 mb-3 text-xs">
               {Object.entries(trendHealth.factor_health).map(([fk, fv]) => (
                 <span key={fk} className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">

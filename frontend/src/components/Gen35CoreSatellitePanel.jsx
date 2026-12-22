@@ -217,7 +217,7 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
                             </span>
                           )}
                         </td>
-                        <td className="py-1.5 px-2 text-right text-gray-200">${a.price}</td>
+                        <td className="py-1.5 px-2 text-right text-gray-200">${(usList.find((x) => x?.symbol === a.symbol)?.price ?? a.price)}</td>
                         <td className={`py-1.5 px-2 text-right font-bold ${
                           a.ret_12m_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'
                         }`}>
@@ -348,8 +348,8 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
       {/* Row 2: Gen 36 Grandmaster Risk Radars & 5% Short-Term Guardrails */}
       {(tailRadar || vrp || guardrails) && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
-          {/* Card 3: Kelly & Jiang Tail Risk Radar */}
-          {tailRadar && (
+          {/* Card 3: Kelly & Jiang Tail Risk Radar (TW only) */}
+          {activeMarket === 'tw' && tailRadar && (
             <div className="rounded-2xl bg-black/35 border border-rose-500/25 p-3.5 flex flex-col justify-between space-y-2.5">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
@@ -377,8 +377,8 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
             </div>
           )}
 
-          {/* Card 4: VRP Options & Vol Climate */}
-          {vrp && vrp.status === 'OK' && (() => {
+          {/* Card 4: VRP Options & Vol Climate (US only) */}
+          {activeMarket === 'us' && vrp && vrp.status === 'OK' && (() => {
             const vrpAgeDays = vrp.as_of ? (Date.now() - new Date(`${vrp.as_of}T23:59:59`).getTime()) / 86400000 : 99;
             const isVrpStale = vrpAgeDays > 1.5;
             return (
@@ -414,8 +414,8 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
             );
           })()}
 
-          {/* Card 5: 5% Short-Term Guardrails + 07:00 US Lead-Lag */}
-          {guardrails && (
+          {/* Card 5: 5% Short-Term Guardrails + 07:00 US Lead-Lag (TW only) */}
+          {activeMarket === 'tw' && guardrails && (
             <div className="rounded-2xl bg-black/35 border border-amber-500/25 p-3.5 flex flex-col justify-between space-y-2.5">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
