@@ -13,21 +13,17 @@ export default function MobileThreeLayerCommand({
   stocks,
   indices,
   taifexOi,
+  screenMode = 'tw',
+  onChangeScreenMode,
   layer3Expanded,
   onToggleLayer3,
 }) {
   const [liveData, setLiveData] = useState(null);
   const [crashLight, setCrashLight] = useState(null);
   const [trendHealth, setTrendHealth] = useState(null);
-  const [screenMode, setScreenMode] = useState(() => {
-    try {
-      const twNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
-      const mins = twNow.getHours() * 60 + twNow.getMinutes();
-      return (mins >= 21 * 60 + 30 || mins <= 4 * 60) ? 'us' : 'tw';
-    } catch (_) {
-      return 'tw';
-    }
-  });
+  const setScreenMode = (nextMode) => {
+    if (onChangeScreenMode) onChangeScreenMode(nextMode);
+  };
 
   useEffect(() => {
     const t = Date.now();

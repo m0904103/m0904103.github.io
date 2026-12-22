@@ -464,7 +464,7 @@ const RECOMMENDATIONS_CROSS = [
   }
 ];
 
-export default function AIQuantAdvisor({ onSelectStock, stocks }) {
+export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = 'tw' }) {
   const [totalCapital, setTotalCapital] = useState(100); // 預設 100 萬元實戰本金
   const [filterType, setFilterType] = useState('all'); // 'all', 'buy', 'avoid'
   const [universeMode, setUniverseMode] = useState('cross'); // 'us' (純美股 ERC 2.0) | 'cross' (台美跨市場 2.0)
@@ -506,7 +506,11 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
     actionColor: 'text-emerald-400 bg-emerald-500/20 border-emerald-500/30',
   })) : RECOMMENDATIONS_CROSS;
 
-  const activeRecs = universeMode === 'us' ? dynamicUs : dynamicCross;
+  const baseRecs = universeMode === 'us' ? dynamicUs : dynamicCross;
+  const activeRecs = baseRecs.filter((item) => {
+    const isTwItem = item.market === 'tw' || String(item.symbol || '').endsWith('.TW') || String(item.symbol || '').endsWith('.TWO');
+    return activeMarket === 'us' ? !isTwItem : isTwItem;
+  });
 
   // Extract live macroeconomic indicators dynamically from backend market_regime or indices (no silent fake fallback)
   const isDataMissing = mr?.data_missing === true || mr?.code === 'DATA_MISSING';
@@ -889,6 +893,9 @@ export default function AIQuantAdvisor({ onSelectStock, stocks }) {
             <div>
               <h3 className="text-base font-black text-white flex items-center gap-2 flex-wrap">
                 ⭐ 2027 核心推薦參考組合與量化配比
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${activeMarket === 'us' ? 'bg-blue-500/20 text-blue-300 border-blue-500/40' : 'bg-red-500/20 text-red-300 border-red-500/40'}`}>
+                  {activeMarket === 'us' ? '🇺🇸 美股模式（僅顯示美股）' : '🇹🇼 台股模式（僅顯示台股）'}
+                </span>
                 <span className="text-xs text-gray-400 font-normal">（點選任一檔可即時聯動技術圖表｜資料截至 {stocks?.quote_as_of || (trendHealth?.updated_at ? String(trendHealth.updated_at).slice(0, 10) : '--')}）</span>
               </h3>
               <p className="text-xs text-gray-400">

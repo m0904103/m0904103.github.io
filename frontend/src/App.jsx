@@ -74,8 +74,13 @@ function App() {
   const [systemStatus, setSystemStatus] = useState("online");
   const [cloudStatus, setCloudStatus] = useState("connecting"); 
   const [activeMarket, setActiveMarket] = useState(() => {
-    const hour = new Date().getHours();
-    return (hour >= 8 && hour < 18) ? "tw" : "us";
+    try {
+      const twNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+      const mins = twNow.getHours() * 60 + twNow.getMinutes();
+      return (mins >= 21 * 60 + 30 || mins <= 4 * 60) ? "us" : "tw";
+    } catch (_) {
+      return "tw";
+    }
   });
   const [activeTab, setActiveTab] = useState("regular"); 
   const [selectedSector, setSelectedSector] = useState(null);
@@ -536,6 +541,8 @@ function App() {
           stocks={stocks}
           indices={indices}
           taifexOi={taifexOi}
+          screenMode={activeMarket}
+          onChangeScreenMode={setActiveMarket}
           layer3Expanded={layer3Expanded}
           onToggleLayer3={() => setLayer3Expanded((v) => !v)}
         />
@@ -545,7 +552,7 @@ function App() {
         <section id="weather-station" className="space-y-4">
           {renderWeatherStation()}
           <InstitutionalRadar indices={indices} taifexOi={taifexOi} oiAsOf={stocks?.taifex_oi_as_of} />
-          <Gen31AcademicDashboard onSelectStock={handleSelectStock} stocks={stocks} />
+          <Gen31AcademicDashboard onSelectStock={handleSelectStock} stocks={stocks} activeMarket={activeMarket} />
         </section>
         )}
 
@@ -727,7 +734,7 @@ function App() {
           {activeMainTab === 'algo' && layer3Expanded && (
             <div className="space-y-6">
               <Gen35CoreSatellitePanel onSelectStock={handleSelectStock} stocks={stocks} />
-              <AIQuantAdvisor onSelectStock={handleSelectStock} stocks={stocks} />
+              <AIQuantAdvisor onSelectStock={handleSelectStock} stocks={stocks} activeMarket={activeMarket} />
             </div>
           )}
 

@@ -60,7 +60,7 @@ function MeterBar({ label, value, max = 100, statusText, tone = 'amber' }) {
   );
 }
 
-export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
+export default function Gen31AcademicDashboard({ onSelectStock, stocks, activeMarket = 'tw' }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   // 行動優先與降噪設計：支援「精簡看盤（一秒結論）」與「專業全覽（六大引擎）」雙模式，並記憶偏好
@@ -129,7 +129,10 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
   const nfYellow = Array.isArray(nf.yellow_watch_top) ? nf.yellow_watch_top : [];
   const nfCounts = nf.summary_counts || {};
   const itp = data.institutional_tech_pro || {};
-  const itpStops = Array.isArray(itp.watchlist_stops) ? itp.watchlist_stops : [];
+  const itpAllStops = Array.isArray(itp.watchlist_stops) ? itp.watchlist_stops : [];
+  const isTwSym = (sym) => String(sym || '').endsWith('.TW') || String(sym || '').endsWith('.TWO');
+  const itpStops = itpAllStops.filter((r) => (activeMarket === 'us' ? !isTwSym(r.symbol) : isTwSym(r.symbol)));
+  const itpPassCount = itpStops.filter((r) => r.verdict === 'ALL_3_PASS').length;
 
   const txOi = ds.taifex_foreign_txf || {};
   const vixDaily1Sigma = typeof ds.vix_daily_1sigma_move_pct === 'number' ? ds.vix_daily_1sigma_move_pct : '--';
@@ -172,7 +175,10 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
   const unifiedUsVix = stocks?.indices?.['美國 VIX (恐慌)']?.close ?? stocks?.indices?.['US VIX (恐慌)']?.close ?? stocks?.indices?.['US VIX']?.close ?? data.live_vix;
   const vixAsOf = stocks?.quote_as_of || (data.updated_at ? String(data.updated_at).slice(0, 10) : '--');
   const regimeInfo = REGIME_ZH[mg.macro_regime] || { label: '🟡 總經即時監控中', tone: 'amber' };
-  const buyPassed = snap.constitution_buy_passed ?? 0;
+  const allPassedBuys = Array.isArray(snap.passed_buys) ? snap.passed_buys : [];
+  const marketPassedBuys = allPassedBuys.filter((item) => (activeMarket === 'us' ? !isTwSym(item.symbol) : isTwSym(item.symbol)));
+  const buyPassed = marketPassedBuys.length;
+  const showTwBreaker = activeMarket === 'tw' && isBreakerLocked;
   const authCashPct = typeof mr?.cash_pct === 'number' ? mr.cash_pct : null;
   const modCashPct = mg.recommended_cash_floor_pct ?? 55;
 
@@ -255,24 +261,40 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
             <div className="text-xs text-gray-400 mt-1">憲法封頂 ≤ {kelly.constitution_a7_cap_pct ?? 25}%</div>
           </div>
 
-          <div className="rounded-xl p-3.5 bg-[#171C26] border border-white/10">
-            <div className="text-xs text-gray-300 font-bold">
-              外資台指期未平倉（截至 {oiAsOf}）
+          {activeMarket === 'tw' ? (
+            <div className="rounded-xl p-3.5 bg-[#171C26] border border-white/10">
+              <div className="text-xs text-gray-300 font-bold">
+                外資台指期未平倉（截至 {oiAsOf}）
+              </div>
+              <div className={`text-xl md:text-2xl font-mono font-black mt-1 ${oiAlert ? 'text-rose-400' : 'text-emerald-300'}`}>
+                {oiContracts !== null ? `${oiContracts.toLocaleString()} 口` : '--'}
+              </div>
+              <div className="text-xs text-gray-400 mt-1">
+                {oiAlert ? '🔴 史詩級空單警戒' : '🟢 籌碼風險可控'}
+              </div>
             </div>
-            <div className={`text-xl md:text-2xl font-mono font-black mt-1 ${oiAlert ? 'text-rose-400' : 'text-emerald-300'}`}>
-              {oiContracts !== null ? `${oiContracts.toLocaleString()} 口` : '--'}
+          ) : (
+            <div className="rounded-xl p-3.5 bg-[#171C26] border border-blue-500/25">
+              <div className="text-xs text-gray-300 font-bold">
+                🇺🇸 美股 60MA 站上季線廣度
+              </div>
+              <div className="text-xl md:text-2xl font-mono font-black mt-1 text-blue-300">
+                {mr?.us_breadth_60ma != null ? `${mr.us_breadth_60ma}%` : '--'}
+              </div>
+              <div className="text-xs text-gray-400 mt-1">
+                美股模式（不連坐外資台指期空單）
+              </div>
             </div>
-            <div className="text-xs text-gray-400 mt-1">
-              {oiAlert ? '🔴 史詩級空單警戒' : '🟢 籌碼風險可控'}
-            </div>
-          </div>
+          )}
 
-          <div className={`rounded-xl p-3.5 bg-[#171C26] border border-white/10 ${isBreakerLocked ? 'grayscale opacity-65' : ''}`}>
+          <div className={`rounded-xl p-3.5 bg-[#171C26] border border-white/10 ${showTwBreaker ? 'grayscale opacity-65' : ''}`}>
             <div className="flex items-center justify-between gap-1 flex-wrap">
-              <div className="text-xs text-gray-300 font-bold">今日憲法放行買進</div>
-              {isBreakerLocked && (
+              <div className="text-xs text-gray-300 font-bold">
+                今日憲法放行買進（{activeMarket === 'us' ? '🇺🇸 美股' : '🇹🇼 台股'}）
+              </div>
+              {showTwBreaker && (
                 <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40">
-                  🔴 閘門鎖定，僅觀察不執行
+                  🔴 台股閘門鎖定，僅觀察不執行
                 </span>
               )}
             </div>
@@ -280,11 +302,11 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
               {buyPassed} 檔
             </div>
             <div className="text-xs text-gray-400 mt-1">
-              {isBreakerLocked ? '🔴 閘門鎖定，僅觀察不執行' : buyPassed === 0 ? '寧可空手絕不亂接刀' : '已通過15條憲法審計'}
+              {showTwBreaker ? '🔴 台股閘門鎖定，僅觀察不執行' : buyPassed === 0 ? '寧可空手絕不亂接刀' : '已通過15條憲法審計'}
             </div>
-            {Array.isArray(data?.snapshot?.passed_buys) && data.snapshot.passed_buys.length > 0 && (
+            {marketPassedBuys.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-2">
-                {data.snapshot.passed_buys.map((item) => {
+                {marketPassedBuys.map((item) => {
                   const sym = item.symbol;
                   const label = sym.replace(/\.TWO?$/, '');
                   return (
@@ -575,21 +597,21 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
 
         {/* ⚔️ 法人三劍客：20週線 + 60日AVWAP + 2.5x ATR 雲端移動停損價 */}
         {itpStops.length > 0 && (
-          <article className={`rounded-xl border border-cyan-500/30 bg-[#151A23] p-4 space-y-3 ${isBreakerLocked ? 'grayscale opacity-70' : ''}`}>
+          <article className={`rounded-xl border border-cyan-500/30 bg-[#151A23] p-4 space-y-3 ${showTwBreaker ? 'grayscale opacity-70' : ''}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-cyan-300 font-black text-sm">
                 <ShieldAlert size={16} aria-hidden="true" />
-                <span>⚔️ 法人三劍客：20週線 × 60日AVWAP × 2.5×ATR 雲端停損表</span>
+                <span>⚔️ 法人三劍客（{activeMarket === 'us' ? '🇺🇸 美股' : '🇹🇼 台股'}）：20週線 × 60日AVWAP × 2.5×ATR 雲端停損表</span>
                 <span className="text-[11px] font-mono text-gray-400 font-normal">（資料截至 {itp.updated_at || data.updated_at || '--'}）</span>
               </h3>
               <div className="flex items-center gap-2 flex-wrap">
-                {isBreakerLocked && (
+                {showTwBreaker && (
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-red-500/20 text-red-300 border border-red-500/40">
-                    🔴 閘門鎖定，僅觀察不執行
+                    🔴 台股閘門鎖定，僅觀察不執行
                   </span>
                 )}
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
-                  20年實測 Sharpe 0.73 · 三劍共振 {itp.triple_sword_pass_count ?? 0}/{itpStops.length} 檔
+                  20年實測 Sharpe 0.73 · 三劍共振 {itpPassCount}/{itpStops.length} 檔
                 </span>
               </div>
             </div>
@@ -621,8 +643,8 @@ export default function Gen31AcademicDashboard({ onSelectStock, stocks }) {
                         {row.chandelier_stop_2_5x} <span className="text-[10px] text-gray-400">({row.stop_distance_pct}%)</span>
                       </td>
                       <td className="py-1.5 pl-2 font-sans text-[11px] text-gray-200">
-                        {isBreakerLocked && (row.verdict === 'ALL_3_PASS' || row.verdict === 'WATCH_PULLBACK')
-                          ? `${row.verdict_zh}｜🔴 閘門鎖定，僅觀察不執行`
+                        {showTwBreaker && (row.verdict === 'ALL_3_PASS' || row.verdict === 'WATCH_PULLBACK')
+                          ? `${row.verdict_zh}｜🔴 台股閘門鎖定，僅觀察不執行`
                           : row.verdict_zh}
                       </td>
                     </tr>
