@@ -513,7 +513,7 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
     return activeMarket === 'us' ? !isTwItem : isTwItem;
   });
   const activeRecs = marketFilteredRecs.length > 0
-    ? filteredRecs
+    ? marketFilteredRecs
     : (activeMarket === 'us'
         ? RECOMMENDATIONS_US
         : RECOMMENDATIONS_CROSS.filter((item) => item.market === 'tw' || String(item.symbol || '').endsWith('.TW')));
