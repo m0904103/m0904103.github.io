@@ -528,10 +528,6 @@ function App() {
             </span>
           </div>
 
-          <div className="flex bg-[#161A1E] p-1 rounded-xl border border-white/5">
-            <button onClick={() => setActiveMarket("tw")} className={`px-4 py-1.5 text-xs font-black rounded-lg ${activeMarket === 'tw' ? 'bg-red-600 text-white' : 'text-gray-500'}`}>TAIWAN</button>
-            <button onClick={() => setActiveMarket("us")} className={`px-4 py-1.5 text-xs font-black rounded-lg ${activeMarket === 'us' ? 'bg-blue-600 text-white' : 'text-gray-500'}`}>USA</button>
-          </div>
         </div>
       </header>
 
