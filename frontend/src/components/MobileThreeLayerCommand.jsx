@@ -19,6 +19,15 @@ export default function MobileThreeLayerCommand({
   const [liveData, setLiveData] = useState(null);
   const [crashLight, setCrashLight] = useState(null);
   const [trendHealth, setTrendHealth] = useState(null);
+  const [screenMode, setScreenMode] = useState(() => {
+    try {
+      const twNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+      const mins = twNow.getHours() * 60 + twNow.getMinutes();
+      return (mins >= 21 * 60 + 30 || mins <= 4 * 60) ? 'us' : 'tw';
+    } catch (_) {
+      return 'tw';
+    }
+  });
 
   useEffect(() => {
     const t = Date.now();
@@ -122,12 +131,56 @@ export default function MobileThreeLayerCommand({
   const sgovUsdCash = sgovLedger?.usd_cash_remaining ?? null;
   const sgovLabel = sgovLedger?.label || (sgovShares !== null ? `已持有 ${sgovShares} 股` : '帳本未同步');
 
+  // 美股模式首屏指標（不連坐台指期）
+  const liveIndices = liveData?.indices || indices || {};
+  const usVixRaw = liveIndices['美國 VIX (恐慌)']?.close ?? liveIndices['US VIX (恐慌)']?.close ?? liveIndices['US VIX']?.close ?? cl?.conditions?.vix_high?.us_vix ?? null;
+  const spyStock = findStock('SPY');
+  const qqqStock = findStock('QQQ');
+  const spyPrice = Number(spyStock?.price || spyStock?.close || 0);
+  const spyMa60 = Number(spyStock?.ma60 || 0);
+  const qqqPrice = Number(qqqStock?.price || qqqStock?.close || 0);
+  const qqqMa60 = Number(qqqStock?.ma60 || 0);
+  const spyBias = (spyPrice > 0 && spyMa60 > 0) ? ((spyPrice - spyMa60) / spyMa60 * 100).toFixed(1) : '--';
+  const qqqBias = (qqqPrice > 0 && qqqMa60 > 0) ? ((qqqPrice - qqqMa60) / qqqMa60 * 100).toFixed(1) : '--';
+  const usDefenseSyms = ['PGR', 'ITA', 'COST', 'V', 'MA', 'LLY'];
+  const usDefenseAbove = usDefenseSyms.filter((sym) => {
+    const st = findStock(sym);
+    const p = Number(st?.price || st?.close || 0);
+    const m = Number(st?.ma60 || 0);
+    return p > 0 && m > 0 && p > m;
+  });
+
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
       {/* ==================== 第一層：首屏四卡片（2x2 網格，手機 3 秒看完） ==================== */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="text-sm font-black text-white tracking-wide">
-          ⚡ 第一層：3 秒核心決策總覽
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="text-sm font-black text-white tracking-wide">
+            ⚡ 第一層：3 秒核心決策總覽
+          </div>
+          <div className="flex items-center gap-1 p-0.5 rounded-xl bg-black/40 border border-white/10 text-xs font-black">
+            <button
+              type="button"
+              onClick={() => setScreenMode('tw')}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                screenMode === 'tw' ? 'bg-amber-500 text-black shadow' : 'text-gray-300 hover:text-white'
+              }`}
+            >
+              🇹🇼 台股模式
+            </button>
+            <button
+              type="button"
+              onClick={() => setScreenMode('us')}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                screenMode === 'us' ? 'bg-blue-500 text-white shadow' : 'text-gray-300 hover:text-white'
+              }`}
+            >
+              🇺🇸 美股模式
+            </button>
+          </div>
+          <span className="text-[11px] text-gray-400">
+            （21:30–04:00 自動切換美股模式）
+          </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border ${
@@ -147,6 +200,94 @@ export default function MobileThreeLayerCommand({
         </div>
       </div>
 
+      {screenMode === 'us' ? (
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {/* 美股卡 1：美股 VIX */}
+            <div className="rounded-2xl p-4 border bg-[#121822] border-blue-500/40 shadow-lg">
+              <div className="flex items-center justify-between text-xs md:text-sm font-bold text-gray-300">
+                <span>美股 VIX (CBOE ^VIX)</span>
+                <Activity size={18} className="text-blue-400" />
+              </div>
+              <div className="mt-2 text-2xl md:text-3xl font-black font-mono text-blue-300">
+                {usVixRaw != null ? Number(usVixRaw).toFixed(2) : '--'}
+              </div>
+              <div className="mt-1.5 text-xs text-gray-300">
+                美股站上季線廣度：{mr?.us_breadth_60ma ?? '--'}%（免台指連坐）
+              </div>
+            </div>
+
+            {/* 美股卡 2：SPY / QQQ 季線位置 */}
+            <div className={`rounded-2xl p-4 border shadow-lg ${
+              (spyPrice > spyMa60 && spyMa60 > 0) ? 'bg-emerald-950/35 border-emerald-500/40' : 'bg-amber-950/35 border-amber-500/40'
+            }`}>
+              <div className="flex items-center justify-between text-xs md:text-sm font-bold text-gray-300">
+                <span>SPY / QQQ 季線位置</span>
+                <ShieldCheck size={18} className="text-amber-300" />
+              </div>
+              <div className="mt-2 text-base md:text-lg font-black font-mono text-white space-y-0.5">
+                <div>
+                  SPY {spyPrice > 0 ? `$${spyPrice.toFixed(2)}` : '--'} <span className={Number(spyBias) >= 0 ? 'text-emerald-300 text-xs' : 'text-amber-300 text-xs'}>({spyBias !== '--' ? `${Number(spyBias) >= 0 ? '+' : ''}${spyBias}%` : '--'})</span>
+                </div>
+                <div>
+                  QQQ {qqqPrice > 0 ? `$${qqqPrice.toFixed(2)}` : '--'} <span className={Number(qqqBias) >= 0 ? 'text-emerald-300 text-xs' : 'text-amber-300 text-xs'}>({qqqBias !== '--' ? `${Number(qqqBias) >= 0 ? '+' : ''}${qqqBias}%` : '--'})</span>
+                </div>
+              </div>
+              <div className="mt-1 text-[11px] text-gray-400">
+                60MA：SPY {spyMa60 > 0 ? `$${spyMa60.toFixed(2)}` : '--'} ｜ QQQ {qqqMa60 > 0 ? `$${qqqMa60.toFixed(2)}` : '--'}
+              </div>
+            </div>
+
+            {/* 美股卡 3：美股防禦名單季線狀態 */}
+            <div className="rounded-2xl p-4 border bg-[#131C24] border-cyan-500/40 shadow-lg">
+              <div className="flex items-center justify-between text-xs md:text-sm font-bold text-gray-300">
+                <span>美股防禦名單季線狀態</span>
+                <ShieldCheck size={18} className="text-cyan-400" />
+              </div>
+              <div className="mt-2 text-2xl md:text-3xl font-black font-mono text-cyan-300">
+                {usDefenseAbove.length}/{usDefenseSyms.length} 站上季線
+              </div>
+              <div className="mt-1.5 text-xs text-gray-300 truncate">
+                {usDefenseAbove.length > 0 ? `✅ ${usDefenseAbove.join('、')}（可半倉觀察）` : '全部仍在季線下觀望'}
+              </div>
+            </div>
+
+            {/* 美股卡 4：SGOV 持股 */}
+            <div className="rounded-2xl p-4 border bg-emerald-950/30 border-emerald-500/40 shadow-lg">
+              <div className="flex items-center justify-between text-xs md:text-sm font-bold text-gray-300">
+                <span>SGOV 美元短債盾</span>
+                <Wallet size={18} className="text-emerald-400" />
+              </div>
+              <div className="mt-2 text-2xl md:text-3xl font-black font-mono text-emerald-300">
+                {sgovShares !== null ? `${sgovShares} 股` : '未同步'}
+              </div>
+              <div className="mt-1.5 text-xs text-gray-300 font-mono">
+                現價 {sgovPrice !== null ? `$${sgovPrice.toFixed(2)}` : '--'} ｜ 現金 {sgovUsdCash !== null ? `$${Number(sgovUsdCash).toLocaleString()}` : '--'}
+              </div>
+            </div>
+          </div>
+
+          {/* 台股狀態縮到下方並明確標明「台股」 */}
+          <div className="rounded-xl px-4 py-2.5 border border-red-500/35 bg-red-950/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-black text-red-300">🇹🇼 台股狀態（僅供台股參考，不連坐美股）：</span>
+              <span className="font-bold text-gray-200">
+                台股買進風險閘門：{isDataMissing ? '⚪ 無法判定' : isBreakerLocked ? '🔴 鎖定禁買' : '🟢 已解除'}（外資期貨 {foreignOi !== null ? `${foreignOi.toLocaleString()} 口` : '--'}）
+              </span>
+              <span className="font-bold text-gray-200">
+                ｜ 台股崩盤預警燈：{cl?.light === 'red' ? '🔴 紅燈高危' : cl?.light === 'yellow' ? '🟡 黃燈警戒' : '🟢 綠燈正常'}（{cl ? `${cl.active_conditions_count}/3` : '--'}）
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setScreenMode('tw')}
+              className="text-amber-300 hover:underline font-bold cursor-pointer"
+            >
+              展開台股模式 →
+            </button>
+          </div>
+        </div>
+      ) : (
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {/* 卡片 1：買進風險閘門（狀態警示卡永不灰化，紅燈必須醒目） */}
         <div className={`rounded-2xl p-4 border shadow-lg transition-all ${
@@ -244,6 +385,7 @@ export default function MobileThreeLayerCommand({
           </div>
         </div>
       </div>
+      )}
 
       {/* ==================== 第二層：核心持股警示（接近警戒線自動變色） ==================== */}
       <div className="rounded-2xl p-4 md:p-5 border border-white/10 bg-[#12161A] shadow-lg space-y-3">
