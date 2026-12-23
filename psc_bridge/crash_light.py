@@ -15,6 +15,47 @@ MUSE_DIR = r"C:\Users\manpo\OneDrive\桌面\05_個人財務與重要卷宗\ai_mi
 MUSE_MD = os.path.join(MUSE_DIR, "00_動能崩盤預警燈日報.md")
 
 
+def _fetch_twse_taiex_metrics():
+    """優先抓取證交所官方 MI_5MINS_HIST（避免 Yahoo ^TWII 漏掉 12/22 等交易日）"""
+    try:
+        import urllib.request
+        from datetime import timedelta
+        now = datetime.now()
+        months = []
+        cur = now.replace(day=1)
+        for _ in range(4):
+            months.append(cur.strftime("%Y%m01"))
+            cur = (cur - timedelta(days=1)).replace(day=1)
+        months.reverse()
+        dedup = {}
+        for ym in months:
+            url = f"https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?response=json&date={ym}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            d = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8"))
+            for r in d.get("data") or []:
+                parts = str(r[0]).strip().split("/")
+                if len(parts) == 3:
+                    dt = f"{int(parts[0]) + 1911:04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
+                    dedup[dt] = float(str(r[4]).replace(",", ""))
+        if len(dedup) >= 2:
+            sorted_rows = sorted(dedup.items())
+            closes = [v for _, v in sorted_rows]
+            c = closes[-1]
+            p = closes[-2]
+            ma60 = sum(closes[-60:]) / min(60, len(closes))
+            return {
+                "close": round(c, 2),
+                "ma60": round(ma60, 2),
+                "below_ma60": c < ma60,
+                "bias_ma60_pct": round((c - ma60) / ma60 * 100.0, 2) if ma60 > 0 else 0.0,
+                "chg_1d_pct": round((c - p) / p * 100.0, 2) if p > 0 else 0.0,
+                "as_of": sorted_rows[-1][0],
+            }
+    except Exception:
+        pass
+    return None
+
+
 def _fetch_index_metrics(symbol):
     try:
         import yfinance as yf
@@ -41,7 +82,7 @@ def _fetch_index_metrics(symbol):
 def compute_crash_light(scan_data=None):
     indices = (scan_data or {}).get("indices", {}) if isinstance(scan_data, dict) else {}
 
-    tw_m = _fetch_index_metrics("^TWII")
+    tw_m = _fetch_twse_taiex_metrics() or _fetch_index_metrics("^TWII")
     if tw_m is None:
         tw_node = indices.get("加權指數") or {}
         c = float(tw_node.get("close") or 36814.39)
