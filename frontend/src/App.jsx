@@ -152,6 +152,7 @@ function App() {
           taifex_oi_as_of: oiAsOfVal,
           quote_as_of: stockData.quote_as_of || '',
           script_run_at: stockData.script_run_at || '',
+          dual_source_audit: stockData.dual_source_audit || null,
         };
       } else if (!stockData || !stockData.tw) {
         // Fallback to prevent TypeError in render if data is corrupted
