@@ -485,9 +485,25 @@ export default function MobileThreeLayerCommand({
                 {etf406Alert === 'red' ? `🔴 觸及 ${remP2}` : etf406Alert === 'amber' ? `🟡 低於 ${remP1}` : etf406Alert === 'gray' ? '⚪ 無報價/未同步' : '🟢 領息續抱'}
               </span>
             </div>
-            <div className="mt-2 text-sm text-gray-200 font-mono">
-              現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ <span className="text-gray-400 font-sans">成本未知（遺留持股）</span>
-            </div>
+            {(() => {
+              const costAvg406 = etf406Ledger?.cost_avg ?? null;
+              const totalCost406 = etf406Ledger?.total_cost_twd ?? null;
+              const shares406 = etf406Ledger?.shares ?? (etf406Lots != null ? etf406Lots * 1000 : 7000);
+              const pnl406 = (etf406Price !== null && totalCost406 != null) ? (etf406Price * shares406 - totalCost406) : null;
+              const ret406Pct = (pnl406 !== null && totalCost406 > 0) ? (pnl406 / totalCost406 * 100) : null;
+              return (
+                <div className="mt-2 text-sm text-gray-200 font-mono space-y-0.5">
+                  <div>
+                    現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ 均價 <span className="text-cyan-300">{costAvg406 != null ? `$${Number(costAvg406).toFixed(2)}` : '--'}</span> ｜ 成本 <span className="text-gray-300">{totalCost406 != null ? `NT$${Number(totalCost406).toLocaleString()}` : '--'}</span>
+                  </div>
+                  {pnl406 !== null && (
+                    <div className="text-xs">
+                      試算損益：<span className={pnl406 >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>{pnl406 >= 0 ? '+' : ''}NT${Math.round(pnl406).toLocaleString()} ({ret406Pct >= 0 ? '+' : ''}{ret406Pct.toFixed(2)}%)</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
             <div className="mt-1 text-xs text-gray-300 font-mono">
               {remP1 ?? '--'}(減碼警戒一) 距 <span className="text-amber-300">{distP1}%</span> ｜ {remP2 ?? '--'}(清倉停損二) 距 <span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
             </div>
@@ -524,17 +540,40 @@ export default function MobileThreeLayerCommand({
                 🇺🇸 長抱底倉
               </span>
             </div>
-            <div className="mt-2 text-sm text-gray-200 font-mono space-y-0.5">
-              <div>
-                VTI {jointLedger?.vti_total_shares ?? '--'} 股（個人 {jointLedger?.vti_total_shares != null ? jointLedger.vti_total_shares / 2 : '--'} 股）｜現價 <span className="font-black text-white">{findPrice('VTI') !== null ? `$${findPrice('VTI').toFixed(2)}` : '--'}</span>
-              </div>
-              <div>
-                DIA {jointLedger?.dia_total_shares ?? '--'} 股（個人 {jointLedger?.dia_total_shares != null ? jointLedger.dia_total_shares / 2 : '--'} 股）｜現價 <span className="font-black text-white">{findPrice('DIA') !== null ? `$${findPrice('DIA').toFixed(2)}` : '--'}</span>
-              </div>
-            </div>
-            <div className="mt-1 text-xs text-gray-400 font-mono">
-              成本未知（共同專戶未載入成交均價）｜ 共同現金：<span className="text-amber-300">{jointLedger?.joint_usd_cash != null ? `$${Number(jointLedger.joint_usd_cash).toFixed(2)}` : '--'}</span>
-            </div>
+            {(() => {
+              const vtiP = findPrice('VTI');
+              const diaP = findPrice('DIA');
+              const vtiSh = jointLedger?.vti_total_shares ?? 15;
+              const diaSh = jointLedger?.dia_total_shares ?? 5;
+              const vtiCost = jointLedger?.vti_total_cost_usd ?? null;
+              const diaCost = jointLedger?.dia_total_cost_usd ?? null;
+              const totCost = jointLedger?.joint_total_cost_usd ?? null;
+              const totVal = (vtiP !== null && diaP !== null) ? (vtiP * vtiSh + diaP * diaSh) : null;
+              const totPnl = (totVal !== null && totCost !== null) ? (totVal - totCost) : null;
+              const totRetPct = (totPnl !== null && totCost > 0) ? (totPnl / totCost * 100) : null;
+              return (
+                <>
+                  <div className="mt-2 text-xs md:text-sm text-gray-200 font-mono space-y-1">
+                    <div>
+                      VTI {vtiSh}股（個人{vtiSh / 2}股）｜現價 <span className="font-black text-white">{vtiP !== null ? `$${vtiP.toFixed(2)}` : '--'}</span>｜均價 <span className="text-cyan-300">{jointLedger?.vti_cost_avg != null ? `$${Number(jointLedger.vti_cost_avg).toFixed(2)}` : '--'}</span>（成本 {vtiCost != null ? `$${Number(vtiCost).toLocaleString()}` : '--'}）
+                    </div>
+                    <div>
+                      DIA {diaSh}股（個人{diaSh / 2}股）｜現價 <span className="font-black text-white">{diaP !== null ? `$${diaP.toFixed(2)}` : '--'}</span>｜均價 <span className="text-cyan-300">{jointLedger?.dia_cost_avg != null ? `$${Number(jointLedger.dia_cost_avg).toFixed(2)}` : '--'}</span>（成本 {diaCost != null ? `$${Number(diaCost).toLocaleString()}` : '--'}）
+                    </div>
+                  </div>
+                  <div className="mt-1.5 text-xs text-gray-300 font-mono space-y-0.5">
+                    <div>
+                      合計成本 <span className="text-white font-bold">{totCost != null ? `$${Number(totCost).toLocaleString()}` : '--'}</span>（個人50% <span className="text-cyan-300">{jointLedger?.personal_50pct_cost_usd != null ? `$${Number(jointLedger.personal_50pct_cost_usd).toLocaleString()}` : '--'}</span>）｜ 共同現金：<span className="text-amber-300">{jointLedger?.joint_usd_cash != null ? `$${Number(jointLedger.joint_usd_cash).toFixed(2)}` : '--'}</span>
+                    </div>
+                    {totPnl !== null && (
+                      <div>
+                        共同試算損益：<span className={totPnl >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>{totPnl >= 0 ? '+' : ''}${totPnl.toFixed(2)} ({totRetPct >= 0 ? '+' : ''}{totRetPct.toFixed(2)}%)</span>（個人50% {totPnl >= 0 ? '+' : ''}${(totPnl / 2).toFixed(2)}）
+                      </div>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
           </div>
         </div>
       </div>
