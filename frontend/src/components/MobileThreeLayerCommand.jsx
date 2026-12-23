@@ -156,6 +156,19 @@ export default function MobileThreeLayerCommand({
     const hm = hr * 60 + min;
     return (hm >= 300 && hm < 1290) ? '收盤' : '盤中';
   })();
+  const twSessionLabel = (() => {
+    const d = new Date();
+    const day = d.getDay();
+    const hm = d.getHours() * 60 + d.getMinutes();
+    if (day >= 1 && day <= 5) {
+      if (hm >= 540 && hm < 810) return '盤中';
+      if (hm >= 810) return '收盤';
+    }
+    return '前收';
+  })();
+  const twiiClose = liveIndices['加權指數']?.close ?? liveIndices['TWII']?.close ?? null;
+  const twiiBias = cl?.conditions?.market_below_ma60?.tw_bias_ma60_pct ?? null;
+  const twiiChg = cl?.conditions?.sharp_rebound?.tw_chg_1d_pct ?? null;
 
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
@@ -196,7 +209,7 @@ export default function MobileThreeLayerCommand({
               : 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300'
           }`}>
             <Clock size={12} />
-            <span>報價日：{quoteAsOf || '讀取中...'}（美股{usSessionLabel}）</span>
+            <span>報價日：{quoteAsOf || '讀取中...'}（{screenMode === 'us' ? `美股${usSessionLabel}` : `台股${twSessionLabel}`}）</span>
             {isQuoteNotToday && (
               <span>⚠️ 報價為 {formatQuoteDateZh(quoteAsOf)}收盤</span>
             )}
@@ -327,10 +340,17 @@ export default function MobileThreeLayerCommand({
           }`}>
             {isDataMissing ? '⚪ 無法判定' : isBreakerLocked ? '🔴 鎖定禁買' : '🟢 已解除'}
           </div>
-          <div className="mt-1.5 text-sm text-gray-300 font-mono">
-            {isDataMissing
-              ? '數據缺失（不自動鎖定或解除）'
-              : `外資期貨 ${foreignOi.toLocaleString()} 口（截至 ${liveData?.taifex_oi_as_of || stocks?.taifex_oi_as_of || quoteAsOf || '--'}）`}
+          <div className="mt-1.5 text-sm text-gray-300 font-mono space-y-0.5">
+            <div>
+              加權指數 {twiiClose != null ? Number(twiiClose).toLocaleString() : '--'}
+              {twiiChg != null ? ` (${twiiChg >= 0 ? '+' : ''}${twiiChg}%)` : ''}
+              {twiiBias != null ? `｜季線 ${twiiBias >= 0 ? '+' : ''}${twiiBias}%` : ''}
+            </div>
+            <div>
+              {isDataMissing
+                ? '數據缺失（不自動鎖定或解除）'
+                : `外資期貨 ${foreignOi.toLocaleString()} 口（截至 ${liveData?.taifex_oi_as_of || stocks?.taifex_oi_as_of || quoteAsOf || '--'}）`}
+            </div>
           </div>
           <div className="mt-1.5 text-[11px] text-gray-400 leading-snug">
             解鎖：指數站上季線且外資淨空回到 -50,000 以內轉綠；-50,000 至 -70,000 黃燈半倉；季線下或 &lt;= -70,000 紅燈全鎖
@@ -450,7 +470,7 @@ export default function MobileThreeLayerCommand({
               {remP1 ?? '--'}(減碼警戒一) 距 <span className="text-amber-300">{distP1}%</span> ｜ {remP2 ?? '--'}(清倉停損二) 距 <span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
             </div>
             <div className="mt-1 text-xs text-gray-400 font-mono">
-              報價日：{etf406AsOf || '未更新'}{isEtf406Stale ? ' ⚠️ 非當日收盤' : etf406AsOf ? '（當日收盤）' : ''}
+              報價日：{etf406AsOf || '未更新'}{isEtf406Stale ? ' ⚠️ 非當日' : etf406AsOf ? `（台股${twSessionLabel}）` : ''}
             </div>
           </div>
 

@@ -284,7 +284,7 @@ const Gen35CoreSatellitePanel = ({ onSelectStock, stocks, activeMarket = 'tw' })
                     >
                       <div className="flex items-center flex-wrap gap-y-0.5">
                         <span className="font-black text-white">{h.code} {h.name}</span>
-                        <span className="ml-1.5 text-gray-400 font-mono">${h.close}</span>
+                        <span className="ml-1.5 text-gray-400 font-mono">${(stocks?.tw || []).find((x) => x.symbol === h.symbol || x.symbol?.replace(/\.TWO?$/, '') === h.code)?.price ?? h.close}</span>
                         {renderMetaBadge(h.meta_tier, h.meta_score)}
                       </div>
                       <div className="flex items-center gap-2 font-mono shrink-0">

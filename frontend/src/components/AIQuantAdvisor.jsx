@@ -1134,9 +1134,15 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
                   <div className="grid grid-cols-3 gap-1.5 text-[10px] pt-1">
                     <div className="p-1.5 rounded-lg bg-[#0F1316] text-center border border-white/5">
                       <span className="text-gray-500 block">開盤關鍵價 (二閘)</span>
-                      <span className={`font-mono font-bold ${rec.aboveKeyPrice !== false ? 'text-cyan-300' : 'text-amber-300'}`}>
-                        {rec.keyPrice ? (rec.market === 'tw' ? `NT$${rec.keyPrice}` : `US$${rec.keyPrice}`) : '--'}
-                      </span>
+                      {(() => {
+                        const kp = liveStock?.auto_order?.key_price ?? liveStock?.key_price ?? rec.keyPrice ?? null;
+                        const aboveKp = liveStock?.auto_order?.above_key_price ?? rec.aboveKeyPrice;
+                        return (
+                          <span className={`font-mono font-bold ${aboveKp !== false ? 'text-cyan-300' : 'text-amber-300'}`}>
+                            {kp ? (rec.market === 'tw' ? `NT$${kp}` : `US$${kp}`) : '無昨高低資料'}
+                          </span>
+                        );
+                      })()}
                     </div>
                     <div className="p-1.5 rounded-lg bg-[#0F1316] text-center border border-white/5">
                       <span className="text-gray-500 block">{isShortTreasury ? '淨值參考區間' : '季線防守點 (SL)'}</span>
