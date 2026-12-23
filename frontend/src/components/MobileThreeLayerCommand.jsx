@@ -217,6 +217,22 @@ export default function MobileThreeLayerCommand({
           <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border bg-white/5 border-white/10 text-gray-400">
             <span>腳本執行：{scriptRunAt || '讀取中...'}</span>
           </div>
+          {(() => {
+            const audit = liveData?.dual_source_audit || stocks?.dual_source_audit;
+            if (!audit) return null;
+            if (audit.status === 'MISMATCH') {
+              return (
+                <div className="flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border bg-red-950/80 border-red-500 text-red-200 font-black animate-pulse">
+                  <span>{audit.message}</span>
+                </div>
+              );
+            }
+            return (
+              <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border bg-emerald-950/40 border-emerald-500/30 text-emerald-300">
+                <span>{audit.message}</span>
+              </div>
+            );
+          })()}
         </div>
       </div>
 

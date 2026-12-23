@@ -778,12 +778,12 @@ export default function AIQuantAdvisor({ onSelectStock, stocks, activeMarket = '
         const c2 = isUs ? (usVixNum !== null && usVixNum > 25) : (twVixNum !== null && twVixNum > 25);
         const c3 = isUs ? ((crashLight.conditions?.sharp_rebound?.spy_chg_1d_pct ?? 0) > 2.0) : ((crashLight.conditions?.sharp_rebound?.tw_chg_1d_pct ?? 0) > 2.0);
         const cnt = [c1, c2, c3].filter(Boolean).length;
-        const lightKey = cnt >= 2 ? 'red' : cnt === 1 ? 'yellow' : 'green';
+        const lightKey = cnt >= 3 ? 'red' : cnt === 2 ? 'yellow' : 'green';
         const verdictText = lightKey === 'red'
           ? (isUs ? '紅燈：美股動能崩盤高風險期' : '紅燈：台股動能崩盤高風險期，衛星降權觀察')
           : lightKey === 'yellow'
-          ? (isUs ? '黃燈：美股單項警戒，嚴守個股季線紀律' : '黃燈：台股單項警戒，留意風險控管')
-          : (isUs ? '綠燈：美股未觸發崩盤條件' : '綠燈：台股未觸發崩盤條件');
+          ? (isUs ? '黃燈：美股動能崩盤警戒（嚴守個股季線紀律）' : '黃燈：台股動能崩盤警戒（跌破季線＋高波動）')
+          : (isUs ? '綠燈：美股動能結構正常' : '綠燈：台股動能結構正常');
         return (
           <div className="glass rounded-3xl p-5 md:p-6 border border-white/10 bg-[#12161A] shadow-xl space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
