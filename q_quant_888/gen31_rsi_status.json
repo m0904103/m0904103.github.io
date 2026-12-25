@@ -1,6 +1,6 @@
 {
   "engine": "Gen 32 Constitutional RSI (阿村伯×顏老師憲法層 + AI 遞迴進化層)",
-  "updated_at": "2026-12-25 16:50:37",
+  "updated_at": "2026-12-25 16:56:17",
   "constitution": {
     "version": "Gen31-Constitution-v1.1",
     "sha256_seal": "2f67605b8a1de3ab",
@@ -100,7 +100,7 @@
     "message": "依防過擬合規則：OOS 交易數 31/100 筆（< 100 筆），禁止提案新世代，凍結 Gen 33 直到達標。"
   },
   "walkforward_rsi_lab": {
-    "updated_at": "2026-12-25 16:49:41",
+    "updated_at": "2026-12-25 16:55:41",
     "lookback_window": "5Y_ADVERSARIAL_NET_OF_COST",
     "round_trip_cost_pct": 0.5,
     "universe_size": 18,
@@ -653,7 +653,7 @@
   },
   "macro_geopolitics": {
     "source_course": "國立空中大學《115上_全球經貿個案解讀(一)》（方誠教授）",
-    "updated_at": "2026-12-25 16:49:46",
+    "updated_at": "2026-12-25 16:55:46",
     "macro_stress_score": 68.0,
     "macro_regime": "ORANGE_STAGFLATION_RISK",
     "recommended_cash_floor_pct": 55,
@@ -852,7 +852,7 @@
       "國立空中大學《貨幣銀行學》（黃昱程、楊啟均教授）",
       "國立空中大學《總體經濟學》（IS-LM / AD-AS 貨幣傳導）"
     ],
-    "updated_at": "2026-12-25 16:49:51",
+    "updated_at": "2026-12-25 16:55:51",
     "liquidity_stress_score": 82.0,
     "liquidity_regime": "RESTRICTIVE_LIQUIDITY_SQUEEZE",
     "yield_curve_clock": {
@@ -888,7 +888,7 @@
       "國立空中大學《機器學習的原理與應用》",
       "國立空中大學《理財規劃與實務》"
     ],
-    "updated_at": "2026-12-25 16:50:36",
+    "updated_at": "2026-12-25 16:56:16",
     "oos_wilson_95ci": {
       "point_est_pct": 0.0,
       "ci95_low_pct": 0.0,
@@ -934,30 +934,68 @@
     }
   },
   "news_flash_sentinel": {
-    "generated_at": "2026-12-25 16:50:15",
+    "generated_at": "2026-12-25 16:55:55",
     "sources_status": {
-      "total_fetched": 39,
-      "unique_articles": 38,
-      "feed_errors": [
-        {
-          "source": "鉅亨網(us_stock)",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "source": "鉅亨網(headline)",
-          "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
-        }
-      ]
+      "total_fetched": 69,
+      "unique_articles": 62,
+      "feed_errors": []
     },
-    "news_risk_temperature": 24,
-    "news_regime": "GREEN_CALM",
+    "news_risk_temperature": 48,
+    "news_regime": "YELLOW_CAUTION",
     "summary_counts": {
-      "red_nuke_alerts": 0,
-      "yellow_watch": 12,
-      "noise_filtered_out": 26
+      "red_nuke_alerts": 1,
+      "yellow_watch": 21,
+      "noise_filtered_out": 40
     },
-    "red_nuke_top": [],
+    "red_nuke_top": [
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "Megaspeed將於新加坡遭起訴！涉輝達晶片非法轉運中國",
+        "summary": "Megaspeed涉輝達晶片非法轉運至中國，預計周一（28日）在新加坡法院被起訴，面臨兩項處理犯罪所得指控。 新加坡警方與海關自2025年2月調查，財政部本周擴大範圍，任命調查官查Megaspeed及另外3家公司。 美國11月將Megaspeed列入貿易黑名單，正調查相關事項。",
+        "published": "2026-12-24 16:30 UTC",
+        "url": "https://news.cnyes.com/news/id/6704437",
+        "level": "RED_NUKE",
+        "risk_score": 80,
+        "tags": [
+          "重大訴訟",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
+      }
+    ],
     "yellow_watch_top": [
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "〈美股盤後〉美中貿易休戰推升道瓊漲432點！川普證實將簽AI晶片管制法 費半尾盤收黑",
+        "summary": "美中貿易休戰延六個月，美股周四收紅；標普500周線連兩周上漲，為9月以來首見。 美國將限制中國取得AI晶片，北京研擬報復；費半指數周跌4.4%，周四收跌0.9%。 大型科技股走強撐盤，Meta、Alphabet上漲；輝達漲0.72%，台積電ADR跌0.5%。",
+        "published": "2026-12-24 19:01 UTC",
+        "url": "https://news.cnyes.com/news/id/6704454",
+        "level": "YELLOW_WATCH",
+        "risk_score": 100,
+        "tags": [
+          "追蹤GOOGL",
+          "川普政策",
+          "台積電",
+          "AI龍頭NVDA"
+        ],
+        "hit_tickers": []
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "美股投資人歡慶聖誕行情！華爾街看好2027年續漲 但好光景能持續多久？",
+        "summary": "華爾街看好美股延續漲勢，標普500預估2027年底達8250點，較現況上漲18%。 AI資料中心與軟體資本支出支撐美股，但晶片出口管制、AI監管與獲利轉化不確定性仍存。 通膨高於2%目標、Fed近4個月兩度升息，美國聯邦債務逼近41兆美元成市場隱憂。",
+        "published": "2026-12-25 01:20 UTC",
+        "url": "https://news.cnyes.com/news/id/6704641",
+        "level": "YELLOW_WATCH",
+        "risk_score": 72,
+        "tags": [
+          "利率政策",
+          "通膨數據",
+          "美股盤勢",
+          "美股大盤"
+        ],
+        "hit_tickers": []
+      },
       {
         "source": "YahooFinance_Watchlist",
         "title": "Why Alphabet Ranked Seventh Despite English Capital’s $12.1 Million Stake",
@@ -973,6 +1011,21 @@
         "hit_tickers": [
           "GOOGL"
         ]
+      },
+      {
+        "source": "鉅亨網(us_stock)",
+        "title": "華爾街對2027年美股展望分歧大！標普500最高看9000點、AI泡沫與Fed利率成最大變數",
+        "summary": "華爾街對2027年股市與Fed政策看法分歧擴大，標普500年底預測區間從7000到9000點。 AI資本支出能否持續、帶來實際回報，成為左右市場情緒與經濟走向的關鍵變數。 企業加速發股債籌資、通膨與政治變化升溫，避險需求也升至2021年來高點。",
+        "published": "2026-12-25 05:10 UTC",
+        "url": "https://news.cnyes.com/news/id/6704756",
+        "level": "YELLOW_WATCH",
+        "risk_score": 54,
+        "tags": [
+          "通膨數據",
+          "美股盤勢",
+          "美股大盤"
+        ],
+        "hit_tickers": []
       },
       {
         "source": "GoogleNews_MacroRisk",
@@ -1035,107 +1088,65 @@
         ]
       },
       {
-        "source": "YahooFinance_Watchlist",
-        "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally — SPCX, MRNA, ANT, BE, VKTX In Focus",
-        "summary": "President Donald Trump told NBC News on Thursday that he does not plan to veto the sweeping export-control legislation.",
-        "published": "Thu, 24 Dec 2026 23:48:01 +0000",
-        "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-gains-for-second-straight-week-as-investors-brace-for-year-end-rally-spcx-mrna-ant-be-vktx-in-focus/cNdlBNYRaJH?.tsrc=rss",
+        "source": "鉅亨網(us_stock)",
+        "title": "2027年美股還能漲？專家：別掉進「漲多就該跌」的賭徒謬誤",
+        "summary": "Hulbert依1793年以來資料稱，美股歷年上漲率74.1%，前期走勢強弱與隔年上漲機率相近。 標普500過去15年年化報酬率14.5%；他警告別因連漲多年就預期2027年更易下跌。 他認為歷史漲跌已反映在價格中，2026年及更早表現難單獨作為判斷2027年美股依據。",
+        "published": "2026-12-25 00:30 UTC",
+        "url": "https://news.cnyes.com/news/id/6703388",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "川普政策",
+          "美股盤勢",
           "美股大盤"
         ],
         "hit_tickers": []
       },
       {
-        "source": "YahooFinance_Watchlist",
-        "title": "Google Stock Always Bounced Back After a Red Year. Can It in 2027?",
-        "summary": "Google stock is set for its first losing year since 2022 as Alphabet's AI spending strains cash heading into 2027.",
-        "published": "Fri, 25 Dec 2026 03:45:03 +0000",
-        "url": "https://beincrypto.com/google-stock-red-year-rebound-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+        "source": "鉅亨網(us_stock)",
+        "title": "川普打破沉默！表態將簽AI晶片出口管制法案 坦言恐引發貿易戰",
+        "summary": "川普稱將簽署國會通過的《出口管制現代化法案》，但坦言法案可能引發問題、貿易戰甚至更糟後果。 中國外交部警告，若美方持續推進相關立法，中方將採取堅決反制；稀土可能成為報復籌碼。 消息拖累半導體股，ASML跌1.5%，MRVL、INTC、AMAT、ARM、MU、AMD收黑，輝達漲幅收斂。",
+        "published": "2026-12-24 20:00 UTC",
+        "url": "https://news.cnyes.com/news/id/6704569",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "追蹤GOOGL",
-          "持股GOOGL"
+          "川普政策",
+          "AI龍頭NVDA"
         ],
         "hit_tickers": []
       },
       {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold near one-month low as US rate-hike bets persist despite soft inflation data - CNBC",
-        "summary": "Gold near one-month low as US rate-hike bets persist despite soft inflation data CNBC",
-        "published": "Wed, 23 Dec 2026 04:46:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTjZOUnU3ZXc5dHNWTTJzMnZvcUJkVms2SXYxb3hPOWhDVG93dF9LT2FoQVBGdk1HeVVNaW1YU3dEUDJUZS1xeW1pT19mUzZnYmlnRndEZTRfRXZtWFhCVks0SkFKYlE1dktxbEdhZVpNb1lNcTUxSndZTDNuYzgwYUhB0gGHAUFVX3lxTE5ycTVWOGFZaHRxUXFoTlNjNjlnUkRuUzVuSW1hbXl2Y1JQQ3Q5YzZYT0R2aGZkWEJsZ09XMG9pU040UmJvVWJTZ1JSWlhodU9YM0xXNEJwRmR5M1hraGpNdDBwaWJiS19XMnhWOTVuU29rWGx6YXJmd3UxZUZncklET2lpSV9kOA?oc=5",
+        "source": "鉅亨網(us_stock)",
+        "title": "Fed近21年來首度在1月升息？市場押注機率達85%",
+        "summary": "11月PCE年增3.8%、核心3.4%，通膨回升使市場押注Fed明年1月再升息1碼機率達85%。 若成真，將是Fed自2006年以來首度在1月升息，也是繼本月後連兩次會議升息。 花旗稱1月升息可能性「非常高」；Gregory Daco估1月、3月各升1碼後暫停。",
+        "published": "2026-12-24 16:00 UTC",
+        "url": "https://news.cnyes.com/news/id/6703799",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "通膨數據",
-          "黃金動態"
+          "利率政策",
+          "通膨數據"
         ],
         "hit_tickers": []
       },
       {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week - Kitco",
-        "summary": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week Kitco",
-        "published": "Thu, 24 Dec 2026 20:09:25 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTUpqX05ZVmFkZ3YyUE5BbWRhbkxPMVRJaHFxVW1hbEt0Zk1lbTk4ZGMxeUlac2IteFo4SlZHei12S2dZREw5SVpBTDVPQ3JnXzVRWWYwTmVpZ0g1d3dSdWhsaTEtWkp1YThacWJldXFfaGVGSnh5QjNCbUtIVmozTnZ1UGZPXzJIY3ROSm85QnVuM01CdGZBcmxYc2RSU1VWeUYwRE9ISklFYW56TF9Ra29nejhRamM?oc=5",
+        "source": "鉅亨網(us_stock)",
+        "title": "科技股漲太猛！伊爾艾朗買到第4階段就停手 點名2027年最被低估的AI風險",
+        "summary": "伊爾艾朗警告，2027年市場最被低估的尾部風險，是AI熱潮可能突然停擺。 他指兩大導火線：AI代理失控進入關鍵基礎設施，及AI產業融資不透明、槓桿偏高。 他稱輝達、甲骨文支撐循環融資，若2027年升息或建設放慢，資金動能恐降溫。",
+        "published": "2026-12-24 15:30 UTC",
+        "url": "https://news.cnyes.com/news/id/6703385",
         "level": "YELLOW_WATCH",
         "risk_score": 36,
         "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold heads for third straight weekly loss on Fed rate hike concerns - CNBC",
-        "summary": "Gold heads for third straight weekly loss on Fed rate hike concerns CNBC",
-        "published": "Thu, 24 Dec 2026 04:29:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT1Q5MHIycmMtdDdYcWY5RVNBNlhMWmlRWWdDMmZ4UW5YMVlNc3FoWnZCVjVUajFuWm0yQml0MWFxRWtZQWZSWXVDejh4S1B1QV9rTGtDa3VRdHVHVWV2WHFDdloxaFhkSzRuMDRXT1pralVCekVQREQwWUU3bGxlbl9n0gGHAUFVX3lxTFBUVWEtb01HaTVoOFhaeTZjSHlHUjRhcFNtbGVIWUgyeENqc3JnVjNEOGdzWDlZYzFldEEyckRweEViMXMxOUY5RGtFc090SG9uRzdXVWoxUXc5emZiaFlWTWpsT2N4ZW5tVXd3cDRuZ19zbzUzTXVVY05zWlF1MDZLTk9TZUVQSQ?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold price drops as US data bolsters case for Fed rate hikes - Mining.com",
-        "summary": "Gold price drops as US data bolsters case for Fed rate hikes Mining.com",
-        "published": "Wed, 23 Dec 2026 15:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPckJVSWpxTnIwTTZpdy1zSTdvUXFhVGtlaE82aTk4UFdyN1lfYXdOWllYZmo3Nm4zSi1MbFRUcnFSMmV6YnFkUDV6ZGxqVEtfbk5VUVZ5bFo5Y2VZQ3ZJTGpyeUJYbGZVOXJLbkVGUzk3eVk1VS1JNzkzRVFJTmNJeGRLd0NiNGFmU0JlekVnOXRFUQ?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
-        ],
-        "hit_tickers": []
-      },
-      {
-        "source": "GoogleNews_MacroRisk",
-        "title": "Gold, silver forecast 2027: Government debt, not US Fed rate moves, could become bigger price driver for yellow metal - Livemint",
-        "summary": "Gold, silver forecast 2027: Government debt, not US Fed rate moves, could become bigger price driver for yellow metal Livemint",
-        "published": "Fri, 25 Dec 2026 08:19:27 GMT",
-        "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNR29qWFVoTFJ1WUVLN0NHNVZreFBXYXBZZzNVcEdJZWNTbzg0RGE2SE43bXVocnNyRUd5Z29mN1VEaUcxdFdpLTUtMHRvdERzUnRYMlg3bXhyRU9EYzNuRXlTc3IxQ1Z1QV9mN3BhckpLMkZiLTVDTHJpbkZsblE2TmpYVjRfY252cGpxdWczRURmTm0tZlFIeFpwcWNTcDBSajMyNFFxV3lZMGwtc2lONnYyUWcxcXhVd1JRa01neHFDWUwxQ2xsUEVCWjdxLVFKNmlaaVlDX2tQRkNYWEEydlhBYWU0Yl9qdXZlVS11eHFHakxqd1hsR3RhRWxveDNuRG14TUV2U1NjZ1lGNlHSAZMCQVVfeXFMUEhweDVzckdNY1ROcFhPUi1mcU9vZS1XajJLZkNVODNLMTQ3Ujh4M3JaYkVOM1pha29JMnQ1Z1l3NEJaQ2xGaVdjTnZVZFJtXzl1eE5ZYVZZNmhpV0xmRlhaNWJRV1J1QnBlYXBMenpjUGRldmszSkoxdEZ5RS1tXzZGUUJfZmRodVNCbkZIVWFmVkZLUDQ4Q3ZwSDhzSlNwaXhLY2QzbUhldVlYSjhzMklPSEFJWjRHczNiT2RvYjlHSnRtUnpwZWhsemtCZU5naW1Qa3JRbk8tWGlaWno4N0gxd0hJMVJ4bnBkNHVuTDllX3ZXbGoyR2J2TE1vVDYzcEo5cDVOR1VGYzBSLUtRZ0c5Vms?oc=5",
-        "level": "YELLOW_WATCH",
-        "risk_score": 36,
-        "tags": [
-          "聯準會",
-          "黃金動態"
+          "利率政策",
+          "AI龍頭NVDA"
         ],
         "hit_tickers": []
       }
     ]
   },
   "institutional_tech_pro": {
-    "updated_at": "2026-12-25 16:50:27",
+    "updated_at": "2026-12-25 16:56:07",
     "watchlist_mode": "DYNAMIC_QUANT_COMPUTED",
     "backtest_20y_proof": "20Y CAGR +10.91% | MaxDD -22.40% | Sharpe 0.73 | Calmar 0.49 (vs Old Fixed-7% SL: +7.27%, -36.60%)",
     "total_scanned": 12,
@@ -1356,7 +1367,7 @@
   },
   "shadow_universe_scan": {
     "status": "SHADOW_ONLY_NO_TRADE",
-    "as_of": "2026-12-25 16:50:27",
+    "as_of": "2026-12-25 16:56:07",
     "source": "TWSE+TPEX_FULL_MARKET + market_history.db",
     "full_universe_scanned": 1962,
     "gpa_median_threshold": 15.0,
