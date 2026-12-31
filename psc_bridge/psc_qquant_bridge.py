@@ -447,11 +447,10 @@ def sync_all_260_and_report(push_tg=False):
                     shutil.copy2(SCAN_FILE, tmp_dst)
                     os.replace(tmp_dst, dst)
             for ef in extra_jsons:
-                src_ef = os.path.join(q_dir, ef)
-                if not os.path.exists(src_ef):
-                    src_ef = os.path.join(BASE_DIR, ef)
+                cands = [p for p in [os.path.join(BRIDGE_DIR, ef), os.path.join(BASE_DIR, ef), os.path.join(q_dir, ef)] if os.path.exists(p)]
+                src_ef = max(cands, key=os.path.getmtime) if cands else None
                 dst_ef = os.path.join(target_dir, ef)
-                if os.path.exists(src_ef) and os.path.abspath(src_ef) != os.path.abspath(dst_ef):
+                if src_ef and os.path.abspath(src_ef) != os.path.abspath(dst_ef):
                     tmp_ef = dst_ef + f'.tmp.{os.getpid()}'
                     shutil.copy2(src_ef, tmp_ef)
                     os.replace(tmp_ef, dst_ef)
@@ -565,7 +564,7 @@ def sync_all_260_and_report(push_tg=False):
                 add_candidates = [
                     'scan_results.json', 'live_portfolio.json',
                     'q_quant_888/scan_results.json', 'q_quant_888/live_portfolio.json',
-                    'q_quant_888/gen31_rsi_status.json',
+                    'gen31_rsi_status.json', 'q_quant_888/gen31_rsi_status.json', 'frontend/public/gen31_rsi_status.json', 'trading/gen31_rsi_status.json',
                     'q_quant_888/gen35_signals.json', 'frontend/public/gen35_signals.json',
                     'trend_health.json', 'q_quant_888/trend_health.json', 'frontend/public/trend_health.json',
                     'crash_light.json', 'q_quant_888/crash_light.json', 'frontend/public/crash_light.json',
