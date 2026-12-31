@@ -420,6 +420,13 @@ def sync_all_260_and_report(push_tg=False):
         if isinstance(foi, dict) and foi.get('close') is not None:
             scan_data['taifex_oi'] = int(round(float(foi['close'])))
 
+    # 影子閘門 v2（A級平行驗證，絕不動正式參數與方案C閘門）
+    try:
+        import shadow_gate_v2
+        shadow_gate_v2.evaluate_and_attach(scan_data)
+    except Exception as sg_err:
+        print(f"[ShadowGateV2] 略過: {sg_err}")
+
     # Atomic Write 原子寫入，徹底杜絕多進程寫入造成 JSON 損毀
     tmp_scan = SCAN_FILE + f'.tmp.{os.getpid()}'
     with open(tmp_scan, 'w', encoding='utf-8') as f:

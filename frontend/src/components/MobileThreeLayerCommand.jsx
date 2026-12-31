@@ -6,6 +6,8 @@ function parseAgeHours(tsStr) {
   const normalized = String(tsStr).replace(' +08:00', '').replace(' ', 'T');
   const d = new Date(normalized);
   if (Number.isNaN(d.getTime())) return 999;
+  const sg2 = liveData?.shadow_gate_v2 || null;
+
   return (Date.now() - d.getTime()) / 3600000;
 }
 
@@ -157,7 +159,9 @@ export default function MobileThreeLayerCommand({
     const hr = new Date().getHours();
     const min = new Date().getMinutes();
     const hm = hr * 60 + min;
-    return (hm >= 300 && hm < 1290) ? '收盤' : '盤中';
+    const sg2 = liveData?.shadow_gate_v2 || null;
+
+  return (hm >= 300 && hm < 1290) ? '收盤' : '盤中';
   })();
   const twSessionLabel = (() => {
     const d = new Date();
@@ -172,6 +176,8 @@ export default function MobileThreeLayerCommand({
   const twiiClose = liveIndices['加權指數']?.close ?? liveIndices['TWII']?.close ?? null;
   const twiiBias = cl?.conditions?.market_below_ma60?.tw_bias_ma60_pct ?? null;
   const twiiChg = cl?.conditions?.sharp_rebound?.tw_chg_1d_pct ?? null;
+
+  const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
@@ -223,20 +229,26 @@ export default function MobileThreeLayerCommand({
           {(() => {
             const audit = liveData?.dual_source_audit || stocks?.dual_source_audit;
             if (!audit) {
-              return (
+              const sg2 = liveData?.shadow_gate_v2 || null;
+
+  return (
                 <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border bg-white/5 border-white/10 text-gray-400">
                   <span>雙源核對：載入中...</span>
                 </div>
               );
             }
             if (audit.status === 'MISMATCH') {
-              return (
+              const sg2 = liveData?.shadow_gate_v2 || null;
+
+  return (
                 <div className="flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border bg-red-950/80 border-red-500 text-red-200 font-black animate-pulse">
                   <span>{audit.message}</span>
                 </div>
               );
             }
-            return (
+            const sg2 = liveData?.shadow_gate_v2 || null;
+
+  return (
               <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border bg-emerald-950/40 border-emerald-500/30 text-emerald-300">
                 <span>{audit.message}</span>
               </div>
@@ -453,6 +465,84 @@ export default function MobileThreeLayerCommand({
       </div>
       )}
 
+      {/* ── 影子閘門 v2 平行驗證卡（影子驗證、非正式規則） ── */}
+      {sg2 && (
+        <div className="rounded-2xl p-4 md:p-5 border border-purple-500/40 bg-[#151221] shadow-lg space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-sm md:text-base font-black text-purple-200">🧪 影子閘門 v2 對照</span>
+              <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/40 text-purple-200">
+                {sg2.badge || '影子驗證、非正式規則'}
+              </span>
+            </div>
+            <span className="text-[11px] font-mono text-amber-300">
+              {sg2.conflict_policy || '衝突時以正式方案 C 為準'} ｜ 更新：{sg2.updated_at || '--'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+            {/* 1. 燈號與部位對照 */}
+            <div className="p-3 rounded-xl bg-black/30 border border-white/10 space-y-1">
+              <div className="text-gray-400 font-bold">現行方案 C vs 影子 v2 部位</div>
+              <div className="text-sm font-black text-white">
+                正式：<span className="text-rose-400">{sg2.formal_light || '--'}</span> ｜ 影子：<span className={
+                  sg2.shadow_light === 'GREEN' ? 'text-emerald-400' : sg2.shadow_light === 'YELLOW' ? 'text-amber-300' : sg2.shadow_light === 'RED' ? 'text-rose-400' : 'text-gray-400'
+                }>{sg2.shadow_label || sg2.shadow_light}</span>
+              </div>
+              <div className="text-gray-300">
+                建議部位：<span className="font-bold text-purple-300">{sg2.final_pos_pct != null ? `${sg2.final_pos_pct}%` : '數據缺失'}</span>
+                {sg2.volatility?.vol_high && <span className="text-amber-300">（21日波動 {sg2.volatility.vol_21d_pct}% &gt; 20% 縮半）</span>}
+              </div>
+              <div className="text-gray-400">
+                趨勢(±1%緩衝)：{sg2.trend?.close ?? '--'} vs 60MA {sg2.trend?.ma60 ?? '--'} ({sg2.trend?.bias_pct != null ? `${sg2.trend.bias_pct}%` : '缺失'})
+              </div>
+            </div>
+
+            {/* 2. 外資對沖指標 */}
+            <div className="p-3 rounded-xl bg-black/30 border border-white/10 space-y-1">
+              <div className="text-gray-400 font-bold">外資動態＋現貨避險檢核</div>
+              <div className="text-gray-200">
+                淨OI：{sg2.foreign?.oi_latest != null ? sg2.foreign.oi_latest.toLocaleString() : '缺失'} 口
+                ｜ 5日：{sg2.foreign?.oi_5d_chg != null ? `${sg2.foreign.oi_5d_chg >= 0 ? '+' : ''}${sg2.foreign.oi_5d_chg.toLocaleString()}` : '缺失'}
+                ｜ Z60：{sg2.foreign?.oi_z60 ?? '缺失'}
+              </div>
+              <div className="text-gray-200">
+                現貨買賣超：{sg2.foreign?.spot_net_yi != null ? `${sg2.foreign.spot_net_yi >= 0 ? '+' : ''}${sg2.foreign.spot_net_yi} 億` : '數據缺失'}
+              </div>
+              <div className="text-cyan-300">{sg2.foreign?.note || '數據缺失（不補值）'}</div>
+            </div>
+
+            {/* 3. 美股防禦名單獨立兩日站穩 */}
+            <div className="p-3 rounded-xl bg-black/30 border border-white/10 space-y-1.5">
+              <div className="text-gray-400 font-bold">美股防禦名單獨立站穩季線2日（不受台指連坐）</div>
+              <div className="flex flex-wrap gap-1.5">
+                {(sg2.us_defense_2d || []).map((u) => (
+                  <span
+                    key={u.symbol}
+                    className={`px-2 py-0.5 rounded border ${
+                      u.status === 'PASS_2D'
+                        ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                        : u.status === 'MISSING'
+                        ? 'bg-gray-600/20 border-gray-500/40 text-gray-400'
+                        : 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                    }`}
+                  >
+                    {u.status === 'PASS_2D' ? '✅' : u.status === 'MISSING' ? '⚪' : '⏳'} {u.symbol} ({u.days_above_ma60 ?? '--'}d)
+                  </span>
+                ))}
+              </div>
+              <div className="text-[11px] text-gray-400">
+                已追蹤 {sg2.summary_1m?.tracked_days ?? 1} 天｜正式鎖倉期間影子開倉 {sg2.summary_1m?.shadow_open_while_formal_locked ?? 0} 次
+              </div>
+            </div>
+          </div>
+
+          <div className="text-xs text-gray-300 bg-black/25 rounded-lg px-3 py-2 border border-white/5">
+            <span className="font-bold text-purple-300">差異原因：</span>{sg2.diff_reason || '--'}
+          </div>
+        </div>
+      )}
+
       {/* ==================== 第二層：核心持股警示（接近警戒線自動變色） ==================== */}
       <div className="rounded-2xl p-4 md:p-5 border border-white/10 bg-[#12161A] shadow-lg space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -499,7 +589,9 @@ export default function MobileThreeLayerCommand({
               const shares406 = etf406Ledger?.shares ?? (etf406Lots != null ? etf406Lots * 1000 : 7000);
               const pnl406 = (etf406Price !== null && totalCost406 != null) ? (etf406Price * shares406 - totalCost406) : null;
               const ret406Pct = (pnl406 !== null && totalCost406 > 0) ? (pnl406 / totalCost406 * 100) : null;
-              return (
+              const sg2 = liveData?.shadow_gate_v2 || null;
+
+  return (
                 <div className="mt-2 text-sm text-gray-200 font-mono space-y-0.5">
                   <div>
                     現價 <span className="font-black text-white">{etf406Price !== null ? `$${etf406Price.toFixed(2)}` : '--'}</span> ｜ 均價 <span className="text-cyan-300">{costAvg406 != null ? `$${Number(costAvg406).toFixed(2)}` : '--'}</span> ｜ 成本 <span className="text-gray-300">{totalCost406 != null ? `NT$${Number(totalCost406).toLocaleString()}` : '--'}</span>
@@ -561,7 +653,9 @@ export default function MobileThreeLayerCommand({
               const totVal = (vtiP !== null && diaP !== null) ? (vtiP * vtiSh + diaP * diaSh) : null;
               const totPnl = (totVal !== null && totCost !== null) ? (totVal - totCost) : null;
               const totRetPct = (totPnl !== null && totCost > 0) ? (totPnl / totCost * 100) : null;
-              return (
+              const sg2 = liveData?.shadow_gate_v2 || null;
+
+  return (
                 <>
                   <div className="mt-2 text-xs md:text-sm text-gray-200 font-mono space-y-1">
                     <div>

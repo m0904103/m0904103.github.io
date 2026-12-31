@@ -39338,5 +39338,102 @@
     "taiex_diff_pct": 0.0,
     "stock_mismatches": [],
     "message": "✓ 雙源核對一致：加權 39,075.91 vs 證交所 39,075.91（差 0.00%）"
+  },
+  "shadow_gate_v2": {
+    "badge": "影子驗證、非正式規則",
+    "conflict_policy": "衝突時以正式方案 C 為準顯示",
+    "updated_at": "2026-12-31 16:52:32",
+    "formal_light": "RED_LOCKED (0%)",
+    "shadow_light": "YELLOW",
+    "shadow_label": "🟡 黃燈（影子半倉基準）",
+    "base_pos_pct": 50.0,
+    "final_pos_pct": 25.0,
+    "trend": {
+      "state": "BEAR",
+      "close": 38835.27,
+      "ma60": 42014.23,
+      "bias_pct": -7.57,
+      "buffer_pct": 1.0
+    },
+    "volatility": {
+      "vol_21d_pct": 39.95,
+      "vol_high": true,
+      "threshold_pct": 20.0
+    },
+    "foreign": {
+      "state": "FOREIGN_CAUTION",
+      "oi_latest": -102910,
+      "oi_as_of": "2026-12-31",
+      "oi_5d_chg": -4307,
+      "oi_z60": -0.75,
+      "spot_date": "20261231",
+      "spot_net_yi": -214.71,
+      "note": "60日Z=-0.75 / 5日變化 -4,307 口 → 中性警戒"
+    },
+    "us_defense_2d": [
+      {
+        "symbol": "PGR",
+        "close": 231.75,
+        "ma60": 227.5,
+        "days_above_ma60": 5,
+        "status": "PASS_2D"
+      },
+      {
+        "symbol": "ITA",
+        "close": 74.83,
+        "ma60": 70.85,
+        "days_above_ma60": 5,
+        "status": "PASS_2D"
+      },
+      {
+        "symbol": "COST",
+        "close": 1053.83,
+        "ma60": 1024.2,
+        "days_above_ma60": 5,
+        "status": "PASS_2D"
+      },
+      {
+        "symbol": "V",
+        "close": 443.11,
+        "ma60": 417.56,
+        "days_above_ma60": 5,
+        "status": "PASS_2D"
+      },
+      {
+        "symbol": "MA",
+        "close": 676.52,
+        "ma60": 643.36,
+        "days_above_ma60": 5,
+        "status": "PASS_2D"
+      }
+    ],
+    "diff_reason": "廢除 -70,000 絕對口數門檻，60日Z值/5日變化未達雙重惡化；大盤季線乖離 -7.57% 處 ±1% 緩衝帶外偏空，外資未雙重惡化故為影子黃燈半倉（50%）；21日波動率 40.0% > 20%，部位再縮半至 25.0%",
+    "summary_1m": {
+      "tracked_days": 1,
+      "shadow_open_while_formal_locked": 1,
+      "period_twii_chg_pct": 0.0,
+      "note": "滿 1 個月自動結算：開幾次、躲掉跌幅、錯過漲幅"
+    },
+    "recent_log": [
+      {
+        "date": "2026-12-31",
+        "updated_at": "2026-12-31 16:52:32",
+        "formal_light": "RED_LOCKED (0%)",
+        "shadow_light": "YELLOW",
+        "shadow_pos_pct": 25.0,
+        "trend_state": "BEAR",
+        "twii_close": 38835.27,
+        "twii_ma60": 42014.23,
+        "twii_bias_pct": -7.57,
+        "vol_21d_pct": 39.95,
+        "vol_high": true,
+        "oi_latest": -102910,
+        "oi_5d_chg": -4307,
+        "oi_z60": -0.75,
+        "spot_net_yi": -214.71,
+        "foreign_state": "FOREIGN_CAUTION",
+        "diff_reason": "廢除 -70,000 絕對口數門檻，60日Z值/5日變化未達雙重惡化；大盤季線乖離 -7.57% 處 ±1% 緩衝帶外偏空，外資未雙重惡化故為影子黃燈半倉（50%）；21日波動率 40.0% > 20%，部位再縮半至 25.0%"
+      }
+    ]
   }
 }
