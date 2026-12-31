@@ -6,7 +6,6 @@ function parseAgeHours(tsStr) {
   const normalized = String(tsStr).replace(' +08:00', '').replace(' ', 'T');
   const d = new Date(normalized);
   if (Number.isNaN(d.getTime())) return 999;
-  const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (Date.now() - d.getTime()) / 3600000;
 }
@@ -96,6 +95,7 @@ export default function MobileThreeLayerCommand({
   };
 
   const ledger = liveData?.ledger_positions || null;
+  const sg2 = liveData?.shadow_gate_v2 || null;
   const etf406Ledger = ledger?.etf_00406a || null;
   const sgovLedger = ledger?.sgov || null;
   const jointLedger = ledger?.joint_vti_dia || null;
@@ -159,7 +159,6 @@ export default function MobileThreeLayerCommand({
     const hr = new Date().getHours();
     const min = new Date().getMinutes();
     const hm = hr * 60 + min;
-    const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (hm >= 300 && hm < 1290) ? '收盤' : '盤中';
   })();
@@ -177,7 +176,6 @@ export default function MobileThreeLayerCommand({
   const twiiBias = cl?.conditions?.market_below_ma60?.tw_bias_ma60_pct ?? null;
   const twiiChg = cl?.conditions?.sharp_rebound?.tw_chg_1d_pct ?? null;
 
-  const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
     <section aria-label="戰情室三層決策總覽" className="space-y-4">
@@ -229,7 +227,6 @@ export default function MobileThreeLayerCommand({
           {(() => {
             const audit = liveData?.dual_source_audit || stocks?.dual_source_audit;
             if (!audit) {
-              const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
                 <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border bg-white/5 border-white/10 text-gray-400">
@@ -238,7 +235,6 @@ export default function MobileThreeLayerCommand({
               );
             }
             if (audit.status === 'MISMATCH') {
-              const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
                 <div className="flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border bg-red-950/80 border-red-500 text-red-200 font-black animate-pulse">
@@ -246,7 +242,6 @@ export default function MobileThreeLayerCommand({
                 </div>
               );
             }
-            const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
               <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border bg-emerald-950/40 border-emerald-500/30 text-emerald-300">
@@ -589,7 +584,6 @@ export default function MobileThreeLayerCommand({
               const shares406 = etf406Ledger?.shares ?? (etf406Lots != null ? etf406Lots * 1000 : 7000);
               const pnl406 = (etf406Price !== null && totalCost406 != null) ? (etf406Price * shares406 - totalCost406) : null;
               const ret406Pct = (pnl406 !== null && totalCost406 > 0) ? (pnl406 / totalCost406 * 100) : null;
-              const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
                 <div className="mt-2 text-sm text-gray-200 font-mono space-y-0.5">
@@ -653,7 +647,6 @@ export default function MobileThreeLayerCommand({
               const totVal = (vtiP !== null && diaP !== null) ? (vtiP * vtiSh + diaP * diaSh) : null;
               const totPnl = (totVal !== null && totCost !== null) ? (totVal - totCost) : null;
               const totRetPct = (totPnl !== null && totCost > 0) ? (totPnl / totCost * 100) : null;
-              const sg2 = liveData?.shadow_gate_v2 || null;
 
   return (
                 <>
