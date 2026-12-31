@@ -108,7 +108,10 @@ export default function MobileThreeLayerCommand({
   const isEtf406Stale = Boolean(etf406AsOf && etf406AsOf !== todayLocal);
   const distP1 = (etf406Price !== null && remP1) ? ((etf406Price - remP1) / remP1 * 100).toFixed(1) : '--';
   const distP2 = (etf406Price !== null && remP2) ? ((etf406Price - remP2) / remP2 * 100).toFixed(1) : '--';
-  const etf406Alert = (etf406Price === null || !remP1 || !remP2)
+  const etf406Sold = etf406Ledger?.status === 'SOLD' || etf406Lots === 0;
+  const etf406Alert = etf406Sold
+    ? 'sold'
+    : (etf406Price === null || !remP1 || !remP2)
     ? 'gray'
     : etf406Price <= remP2
     ? 'red'
@@ -480,12 +483,17 @@ export default function MobileThreeLayerCommand({
                 00406A（{etf406Lots !== null ? `${etf406Lots} 張` : '未同步'}）
               </span>
               <span className={`text-xs font-black px-2 py-0.5 rounded-full ${
-                etf406Alert === 'red' ? 'bg-red-500/30 text-red-200' : etf406Alert === 'amber' ? 'bg-amber-500/30 text-amber-200' : etf406Alert === 'gray' ? 'bg-gray-600/30 text-gray-300' : 'bg-emerald-500/20 text-emerald-300'
+                etf406Alert === 'sold' ? 'bg-slate-600/40 text-slate-200' : etf406Alert === 'red' ? 'bg-red-500/30 text-red-200' : etf406Alert === 'amber' ? 'bg-amber-500/30 text-amber-200' : etf406Alert === 'gray' ? 'bg-gray-600/30 text-gray-300' : 'bg-emerald-500/20 text-emerald-300'
               }`}>
-                {etf406Alert === 'red' ? `🔴 觸及 ${remP2}` : etf406Alert === 'amber' ? `🟡 低於 ${remP1}` : etf406Alert === 'gray' ? '⚪ 無報價/未同步' : '🟢 領息續抱'}
+                {etf406Alert === 'sold' ? '✅ 已清倉停損' : etf406Alert === 'red' ? `🔴 觸及 ${remP2}` : etf406Alert === 'amber' ? `🟡 低於 ${remP1}` : etf406Alert === 'gray' ? '⚪ 無報價/未同步' : '🟢 領息續抱'}
               </span>
             </div>
-            {(() => {
+            {etf406Sold ? (
+              <div className="mt-2 text-xs text-slate-300 font-mono space-y-1">
+                <div>賣出價 <span className="font-bold text-white">${etf406Ledger?.sell_price ?? '6.26'}</span> ｜ 結算日期 <span className="text-cyan-300">{etf406Ledger?.sell_date ?? '2026-12-31'}</span></div>
+                <div className="text-slate-400">{etf406Ledger?.note ?? '已全數清倉停損，收回現金'}</div>
+              </div>
+            ) : (() => {
               const costAvg406 = etf406Ledger?.cost_avg ?? null;
               const totalCost406 = etf406Ledger?.total_cost_twd ?? null;
               const shares406 = etf406Ledger?.shares ?? (etf406Lots != null ? etf406Lots * 1000 : 7000);
@@ -504,9 +512,11 @@ export default function MobileThreeLayerCommand({
                 </div>
               );
             })()}
-            <div className="mt-1 text-xs text-gray-300 font-mono">
-              {remP1 ?? '--'}(減碼警戒一) 距 <span className="text-amber-300">{distP1}%</span> ｜ {remP2 ?? '--'}(清倉停損二) 距 <span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
-            </div>
+            {!etf406Sold && (
+              <div className="mt-1 text-xs text-gray-300 font-mono">
+                {remP1 ?? '--'}(減碼警戒一) 距 <span className="text-amber-300">{distP1}%</span> ｜ {remP2 ?? '--'}(清倉停損二) 距 <span className="text-emerald-300">{distP2 !== '--' ? `${Number(distP2) >= 0 ? '+' : ''}${distP2}%` : '--'}</span>
+              </div>
+            )}
             <div className="mt-1 text-xs text-gray-400 font-mono">
               報價日：{etf406AsOf || '未更新'}{isEtf406Stale ? ' ⚠️ 非當日' : etf406AsOf ? `（台股${twSessionLabel}）` : ''}
             </div>
